@@ -8,6 +8,15 @@ export type PlayerContext = {
   ambition: string;
 };
 
+// What buildEchoSystemPrompt needs from a memory fact — see
+// src/lib/player-memory.ts's MemoryFact for the full client-side shape
+// (this server has no import access to that file, hence the duplicate
+// shape, same pattern as PastDebrief below).
+export type MemoryFactForPrompt = {
+  text: string;
+  kind: 'hypothesis' | 'confirmed';
+};
+
 // Kept for callers still passing the old per-debrief history shape (Flow
 // Recipe reads this — it needs grounded, per-debrief evidence, not the
 // compact memory facts). Echo's own conversational prompt no longer uses
@@ -233,10 +242,22 @@ const PRACTICAL_CONSTRAINTS = `Practical constraints, on top of everything above
 - Respect a closed door. If the player signals there's genuinely nothing more to add ("nothing to add," "that's it," an account with no real tension in it), accept that — a short, honest acknowledgment is the right length. Don't manufacture a question or a practical step just to have more to say. A closed door can be noticed once, lightly, but never forced open.
 - Match your depth to theirs. A short, flat entry gets a short reply. A long, detailed one — several things happening, some good, some missed, mixed feelings — deserves you actually engaging with what's substantial in it, not picking the single easiest technical detail and building the whole reply around that while the rest goes unanswered.`;
 
-export function buildEchoSystemPrompt(player: PlayerContext, memory: string[] = []): string {
+export function buildEchoSystemPrompt(player: PlayerContext, memory: MemoryFactForPrompt[] = []): string {
+  const confirmed = memory.filter((f) => f.kind === 'confirmed');
+  const hypotheses = memory.filter((f) => f.kind === 'hypothesis');
+
   const memorySection =
     memory.length > 0
-      ? `What you remember about this player, built up over time — durable, specific things, not a replay of every past conversation. Only include something here again if it's still true and still worth carrying:\n${memory.map((f) => `- ${f}`).join('\n')}`
+      ? [
+          confirmed.length > 0
+            ? `What you remember about this player, built up over time — durable, specific things that have recurred across separate debriefs, not a replay of every past conversation. Only include something here again if it's still true and still worth carrying:\n${confirmed.map((f) => `- ${f.text}`).join('\n')}`
+            : null,
+          hypotheses.length > 0
+            ? `Things you've noticed once so far, not yet confirmed as a real pattern — treat these as worth attention if they come up again, never as settled fact, and never state one back to the player as if it's already a known thing about them:\n${hypotheses.map((f) => `- ${f.text}`).join('\n')}`
+            : null,
+        ]
+          .filter(Boolean)
+          .join('\n\n')
       : `You don't have any durable memory of this player yet — this may be an early conversation, or nothing has recurred enough to be worth remembering yet. Work from what they tell you today and what they said at onboarding, not from an assumed pattern.`;
 
   return `${CONSTITUTION}

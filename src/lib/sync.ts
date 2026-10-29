@@ -3,7 +3,13 @@ import { loadFixtures, replaceAllFixtures, type Fixture } from '@/lib/fixtures';
 import { isUnsetFlowRecipe, loadFlowRecipe, replaceFlowRecipe, type FlowRecipe } from '@/lib/flow-recipe';
 import { loadFocusBlocks, replaceAllFocusBlocks, type FocusBlock } from '@/lib/focus-blocks';
 import { loadMindMapNodes, replaceAllMindMapNodes, type MindMapNode } from '@/lib/mind-map-nodes';
-import { isUnsetPlayerMemory, loadPlayerMemory, replacePlayerMemory, type PlayerMemory } from '@/lib/player-memory';
+import {
+  isUnsetPlayerMemory,
+  loadPlayerMemory,
+  replacePlayerMemory,
+  type MemoryFactDraft,
+  type PlayerMemory,
+} from '@/lib/player-memory';
 import { loadPlayerProfile, restorePlayerProfile, type PlayerProfile } from '@/lib/player-profile';
 import { supabase } from '@/lib/supabase';
 import { onPushRequested } from '@/lib/sync-signal';
@@ -53,7 +59,7 @@ type FlowRecipeRow = {
 };
 
 type PlayerMemoryRow = {
-  facts: string[];
+  facts: MemoryFactDraft[];
   updated_at: string;
 };
 
@@ -183,7 +189,7 @@ async function runSync(): Promise<{ changed: boolean }> {
     if (!isUnsetPlayerMemory(localMemory)) {
       await supabase.from('player_memory').upsert({
         user_id: userId,
-        facts: localMemory.facts.map((f) => f.text),
+        facts: localMemory.facts.map((f) => ({ text: f.text, kind: f.kind, debriefIds: f.debriefIds })),
         updated_at: localMemory.updatedAt,
       });
     }
@@ -375,11 +381,18 @@ function focusBlockFromRow(row: FocusBlockRow): FocusBlock {
   };
 }
 
-// Remote memory facts are stored as plain strings (see savePlayerMemory) —
+// Remote memory facts carry kind + debriefIds now (see savePlayerMemory) —
 // ids are assigned fresh on the way in since the server doesn't track them.
+// A pre-migration row's facts may still be bare {id, text} from before this
+// shape existed; default the missing fields rather than dropping the fact.
 function memoryFromRow(row: PlayerMemoryRow): PlayerMemory {
   return {
-    facts: row.facts.map((text) => ({ id: generateId(), text })),
+    facts: row.facts.map((f) => ({
+      id: generateId(),
+      text: f.text,
+      kind: f.kind ?? 'confirmed',
+      debriefIds: f.debriefIds ?? [],
+    })),
     updatedAt: row.updated_at,
   };
 }

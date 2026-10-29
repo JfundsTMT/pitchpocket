@@ -2,7 +2,7 @@ import type { VercelRequest, VercelResponse } from '@vercel/node';
 import OpenAI from 'openai';
 
 import { CRISIS_RESPONSE, containsCrisisSignal } from '../lib/crisis-check.js';
-import { buildEchoSystemPrompt, type PlayerContext } from '../lib/echo-prompt.js';
+import { buildEchoSystemPrompt, type MemoryFactForPrompt, type PlayerContext } from '../lib/echo-prompt.js';
 
 const openai = new OpenAI();
 
@@ -56,12 +56,18 @@ function toConversationTurns(value: unknown): ConversationTurn[] {
 const MEMORY_LIMIT = 20;
 const MEMORY_FACT_CHAR_LIMIT = 200;
 
-function toMemoryFacts(value: unknown): string[] {
+function isMemoryFactForPrompt(value: unknown): value is MemoryFactForPrompt {
+  if (!value || typeof value !== 'object') return false;
+  const f = value as Record<string, unknown>;
+  return typeof f.text === 'string' && (f.kind === 'hypothesis' || f.kind === 'confirmed');
+}
+
+function toMemoryFacts(value: unknown): MemoryFactForPrompt[] {
   if (!Array.isArray(value)) return [];
   return value
-    .filter((f): f is string => typeof f === 'string')
+    .filter(isMemoryFactForPrompt)
     .slice(0, MEMORY_LIMIT)
-    .map((f) => f.slice(0, MEMORY_FACT_CHAR_LIMIT));
+    .map((f) => ({ text: f.text.slice(0, MEMORY_FACT_CHAR_LIMIT), kind: f.kind }));
 }
 
 // Optional tool so Echo can emit a structured, pinnable label alongside its

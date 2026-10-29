@@ -1,3 +1,4 @@
+import { BlurView } from 'expo-blur';
 import { router } from 'expo-router';
 import {
   RecordingPresets,
@@ -7,19 +8,19 @@ import {
   useAudioRecorderState,
 } from 'expo-audio';
 import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, TextInput } from 'react-native';
+import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { AnimatedPressable } from '@/components/animated-pressable';
 import { AudioWaveform } from '@/components/audio-waveform';
 import { PrimaryButton } from '@/components/primary-button';
 import { ScreenHeader } from '@/components/screen-header';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
+import { CareerTheme } from '@/constants/career-theme';
+import { Hub } from '@/constants/hub-palette';
 import { ECHO_THINKING_PHRASES, FOCUS_PLAN_PHRASES, TRANSCRIBING_PHRASES } from '@/constants/loading-phrases';
 import { Spacing } from '@/constants/theme';
 import { resolvePlayerContext } from '@/features/debrief/resolve-player-context';
 import { useLoadingPhrase } from '@/hooks/use-loading-phrase';
-import { useTheme } from '@/hooks/use-theme';
 import {
   appendDebriefTurn,
   buildRecentDebriefContext,
@@ -34,7 +35,7 @@ import { draftFocusPlan, getEchoResponse, summarizeDebrief, transcribeAudio, upd
 import { createFocusBlock } from '@/lib/focus-blocks';
 import { loadFixtures, type Fixture } from '@/lib/fixtures';
 import { createMindMapNode } from '@/lib/mind-map-nodes';
-import { isUnsetPlayerMemory, loadPlayerMemory, savePlayerMemory } from '@/lib/player-memory';
+import { isUnsetPlayerMemory, loadPlayerMemory, savePlayerMemory, type MemoryFactDraft } from '@/lib/player-memory';
 import { loadPlayerProfile, type PlayerProfile } from '@/lib/player-profile';
 
 // Soft warning threshold shown in the UI. The real limit is enforced
@@ -79,7 +80,7 @@ type FocusPromptState =
 
 export function DebriefScreen({ fixtureId }: DebriefScreenProps) {
   const [profile, setProfile] = useState<PlayerProfile | null>(null);
-  const [memoryFacts, setMemoryFacts] = useState<string[]>([]);
+  const [memoryFacts, setMemoryFacts] = useState<MemoryFactDraft[]>([]);
   const [fixture, setFixture] = useState<Fixture | null>(null);
   const [turns, setTurns] = useState<DebriefTurn[]>([]);
   const [focusPrompts, setFocusPrompts] = useState<Record<number, FocusPromptState>>({});
@@ -97,7 +98,7 @@ export function DebriefScreen({ fixtureId }: DebriefScreenProps) {
     Promise.all([loadPlayerProfile(), loadFixtures(), loadPlayerMemory(), loadDebriefHistory()]).then(
       ([loadedProfile, loadedFixtures, loadedMemory, loadedHistory]) => {
         setProfile(loadedProfile);
-        setMemoryFacts(loadedMemory.facts.map((f) => f.text));
+        setMemoryFacts(loadedMemory.facts.map((f) => ({ text: f.text, kind: f.kind, debriefIds: f.debriefIds })));
         setFixture(fixtureId ? (loadedFixtures.find((f) => f.id === fixtureId) ?? null) : null);
         setState(loadedProfile ? { phase: 'composing' } : { phase: 'no_profile' });
 
@@ -331,7 +332,7 @@ export function DebriefScreen({ fixtureId }: DebriefScreenProps) {
   async function regenerateMemory(currentProfile: PlayerProfile) {
     const [freshHistory, currentMemory] = await Promise.all([loadDebriefHistory(), loadPlayerMemory()]);
     const recentDebriefs = buildRecentDebriefContext(freshHistory);
-    const existingFacts = currentMemory.facts.map((f) => f.text);
+    const existingFacts = currentMemory.facts.map((f) => ({ text: f.text, kind: f.kind, debriefIds: f.debriefIds }));
     const result = await updateMemory(resolvePlayerContext(currentProfile), existingFacts, recentDebriefs);
     if (result.ok) {
       await savePlayerMemory(result.data.facts);
@@ -343,7 +344,7 @@ export function DebriefScreen({ fixtureId }: DebriefScreenProps) {
   const thinkingPhrase = useLoadingPhrase(state.phase === 'thinking', ECHO_THINKING_PHRASES);
 
   return (
-    <ThemedView style={styles.container}>
+    <View style={styles.root}>
       <SafeAreaView style={styles.safeArea}>
         <ScreenHeader title="Debrief with Echo" hideBack={hideHeaderBack} />
         <KeyboardAvoidingView
@@ -352,9 +353,11 @@ export function DebriefScreen({ fixtureId }: DebriefScreenProps) {
           keyboardVerticalOffset={Platform.select({ ios: 12, default: 0 })}>
           <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
             {fixture ? (
-              <ThemedText type="default" themeColor="textSecondary" style={styles.fixtureContext}>
-                vs {fixture.opponent} — {formatFixtureDate(fixture.date)}
-              </ThemedText>
+              <View style={styles.fixtureChip}>
+                <Text style={styles.fixtureChipText}>
+                  vs {fixture.opponent} — {formatFixtureDate(fixture.date)}
+                </Text>
+              </View>
             ) : null}
 
             {turns.length > 0 ? (
@@ -387,7 +390,7 @@ export function DebriefScreen({ fixtureId }: DebriefScreenProps) {
           </ScrollView>
         </KeyboardAvoidingView>
       </SafeAreaView>
-    </ThemedView>
+    </View>
   );
 }
 
@@ -411,44 +414,46 @@ type BodyHandlers = {
 function renderBody(state: ScreenState, handlers: BodyHandlers) {
   switch (state.phase) {
     case 'loading_profile':
-      return <ActivityIndicator />;
+      return <ActivityIndicator color={CareerTheme.accent} />;
     case 'no_profile':
-      return <ThemedText type="default">Complete onboarding first — no player profile found.</ThemedText>;
+      return <Text style={styles.plainText}>Complete onboarding first — no player profile found.</Text>;
     case 'composing':
       return <Composer {...handlers} />;
     case 'recording':
       return (
-        <>
+        <View style={styles.recordingCard}>
           {handlers.draft.trim().length > 0 ? (
-            <ThemedView type="backgroundElement" style={styles.draftPreview}>
-              <ThemedText type="small" themeColor="textSecondary" numberOfLines={3}>
+            <View style={styles.draftPreview}>
+              <Text style={styles.draftPreviewText} numberOfLines={3}>
                 {handlers.draft}
-              </ThemedText>
-            </ThemedView>
+              </Text>
+            </View>
           ) : null}
-          <ThemedText type="default" style={styles.status}>
-            Recording — {formatDuration(handlers.elapsedSeconds)}
-          </ThemedText>
+          <View style={styles.recordingStatusRow}>
+            <View style={styles.recordingDot} />
+            <Text style={styles.recordingStatusText}>Recording — {formatDuration(handlers.elapsedSeconds)}</Text>
+          </View>
           <AudioWaveform metering={handlers.meteringDb} active />
           {handlers.elapsedSeconds >= RECORDING_WARNING_SECONDS ? (
-            <ThemedText type="small" themeColor="textSecondary" style={styles.status}>
-              Getting long — auto-sends at 10:00 so nothing gets lost.
-            </ThemedText>
+            <Text style={styles.recordingWarning}>Getting long — auto-sends at 10:00 so nothing gets lost.</Text>
           ) : null}
           <PrimaryButton label="Stop" onPress={handlers.onStopRecording} />
-          <Pressable
+          <AnimatedPressable
             onPress={handlers.onDiscardRecording}
             style={styles.discardLink}
             accessibilityRole="button"
             accessibilityLabel="Discard recording">
-            <ThemedText type="small" themeColor="textSecondary">
-              Discard
-            </ThemedText>
-          </Pressable>
-        </>
+            <Text style={styles.linkText}>Discard</Text>
+          </AnimatedPressable>
+        </View>
       );
     case 'transcribing':
-      return <ThemedText type="default">{handlers.transcribingPhrase}</ThemedText>;
+      return (
+        <View style={styles.loadingCard}>
+          <ActivityIndicator color={CareerTheme.accent} />
+          <Text style={styles.loadingText}>{handlers.transcribingPhrase}</Text>
+        </View>
+      );
     case 'transcribe_error':
       return (
         <ErrorState
@@ -459,9 +464,10 @@ function renderBody(state: ScreenState, handlers: BodyHandlers) {
       );
     case 'thinking':
       return (
-        <ThemedText type="default" style={styles.status}>
-          {handlers.thinkingPhrase}
-        </ThemedText>
+        <View style={styles.loadingCard}>
+          <ActivityIndicator color={CareerTheme.accent} />
+          <Text style={styles.loadingText}>{handlers.thinkingPhrase}</Text>
+        </View>
       );
     case 'echo_error':
       return <ErrorState message={state.error.message} onRetry={handlers.onRetryEcho} onReset={handlers.onDismissError} />;
@@ -469,13 +475,13 @@ function renderBody(state: ScreenState, handlers: BodyHandlers) {
       return (
         <>
           <Composer {...handlers} />
-          <Pressable
+          <AnimatedPressable
             onPress={handlers.onDone}
             style={styles.finishLink}
             accessibilityRole="button"
             accessibilityLabel="Finish debrief">
-            <ThemedText type="link">Finish & back to home</ThemedText>
-          </Pressable>
+            <Text style={styles.finishLinkText}>FINISH & BACK TO HOME</Text>
+          </AnimatedPressable>
         </>
       );
     default:
@@ -483,31 +489,33 @@ function renderBody(state: ScreenState, handlers: BodyHandlers) {
   }
 }
 
+// Same light-glass compose bar family as Central's "talk to Echo" prompt —
+// here it's the real, always-visible composer rather than a nav shortcut.
 function Composer({ draft, onChangeDraft, onStartRecording, onSend }: BodyHandlers) {
-  const theme = useTheme();
   const canSend = draft.trim().length > 0;
   return (
-    <ThemedView type="backgroundElement" style={styles.composer}>
+    <BlurView intensity={30} tint="light" style={styles.composer}>
+      <View style={styles.cardTint} />
       <TextInput
         value={draft}
         onChangeText={onChangeDraft}
         placeholder="Type your debrief, or tap the mic to speak it…"
-        placeholderTextColor={theme.textSecondary}
+        placeholderTextColor={Hub.cardSubtle}
         multiline
-        style={[styles.composerInput, { color: theme.text }]}
+        style={styles.composerInput}
         accessibilityLabel="Debrief message"
       />
-      <ThemedView style={styles.composerActions}>
-        <Pressable
+      <View style={styles.composerActions}>
+        <AnimatedPressable
           onPress={onStartRecording}
-          style={[styles.micButton, { borderColor: theme.text }]}
+          style={styles.micButton}
           accessibilityRole="button"
           accessibilityLabel="Record voice message">
-          <ThemedText type="smallBold">Mic</ThemedText>
-        </Pressable>
+          <View style={styles.micBody} />
+        </AnimatedPressable>
         <PrimaryButton label="Send" onPress={onSend} disabled={!canSend} style={styles.sendButton} />
-      </ThemedView>
-    </ThemedView>
+      </View>
+    </BlurView>
   );
 }
 
@@ -527,135 +535,109 @@ function ConversationThread({
   onSkipFocus: (turnIndex: number) => void;
 }) {
   return (
-    <ThemedView style={styles.thread}>
+    <View style={styles.thread}>
       {turns.map((turn, index) => (
-        <ThemedView key={index} style={styles.threadTurn}>
-          <ThemedView type="backgroundElement" style={styles.transcriptCard}>
-            <ThemedText type="small" themeColor="textSecondary">
-              YOU
-            </ThemedText>
-            <ThemedText type="small" style={styles.transcriptText}>
-              {turn.transcript}
-            </ThemedText>
-          </ThemedView>
-          <ThemedView type="backgroundElement" style={styles.responseCard}>
-            <ThemedText type="small" themeColor="textSecondary">
-              ECHO
-            </ThemedText>
-            <ThemedText type="default">{turn.echoResponse}</ThemedText>
-          </ThemedView>
+        <View key={index} style={styles.threadTurn}>
+          <View style={styles.transcriptCard}>
+            <Text style={styles.transcriptLabel}>YOU</Text>
+            <Text style={styles.transcriptText}>{turn.transcript}</Text>
+          </View>
+          <BlurView intensity={40} tint="dark" style={styles.responseCard}>
+            <Text style={styles.responseLabel}>ECHO</Text>
+            <Text style={styles.responseText}>{turn.echoResponse}</Text>
+          </BlurView>
           {turn.nodeOffer?.status === 'pending' ? (
-            <NodeOfferPrompt
-              offer={turn.nodeOffer}
-              onPin={() => onPinNode(index)}
-              onSkip={() => onSkipNode(index)}
-            />
+            <NodeOfferPrompt offer={turn.nodeOffer} onPin={() => onPinNode(index)} onSkip={() => onSkipNode(index)} />
           ) : turn.nodeOffer?.status === 'accepted' ? (
             <>
-              <ThemedText type="small" themeColor="textSecondary" style={styles.pinnedLabel}>
-                Pinned to your mind map
-              </ThemedText>
+              <Text style={styles.pinnedLabel}>Pinned to your mind map</Text>
               {focusPrompts[index] ? (
-                <FocusBlockPrompt
-                  state={focusPrompts[index]}
-                  onStart={() => onStartFocus(index)}
-                  onSkip={() => onSkipFocus(index)}
-                />
+                <FocusBlockPrompt state={focusPrompts[index]} onStart={() => onStartFocus(index)} onSkip={() => onSkipFocus(index)} />
               ) : null}
             </>
           ) : null}
-        </ThemedView>
+        </View>
       ))}
-    </ThemedView>
+    </View>
   );
 }
 
-function FocusBlockPrompt({
-  state,
-  onStart,
-  onSkip,
-}: {
-  state: FocusPromptState;
-  onStart: () => void;
-  onSkip: () => void;
-}) {
+function FocusBlockPrompt({ state, onStart, onSkip }: { state: FocusPromptState; onStart: () => void; onSkip: () => void }) {
   const draftingPhrase = useLoadingPhrase(state.phase === 'drafting', FOCUS_PLAN_PHRASES);
 
   if (state.phase === 'skipped') return null;
 
   if (state.phase === 'drafting') {
     return (
-      <ThemedView type="backgroundElement" style={styles.focusCard}>
-        <ActivityIndicator />
-        <ThemedText type="small" themeColor="textSecondary">
-          {draftingPhrase}
-        </ThemedText>
-      </ThemedView>
+      <View style={styles.promptCard}>
+        <ActivityIndicator color={CareerTheme.accent} />
+        <Text style={styles.promptBody}>{draftingPhrase}</Text>
+      </View>
     );
   }
 
   if (state.phase === 'started') {
     return (
-      <ThemedView type="backgroundSelected" style={styles.focusCard}>
-        <ThemedText type="smallBold">Added to your focus</ThemedText>
+      <View style={[styles.promptCard, styles.promptCardSuccess]}>
+        <Text style={styles.promptTitle}>Added to your focus</Text>
         {state.plan.map((line, i) => (
-          <ThemedText key={i} type="small" style={styles.focusLine}>
+          <Text key={i} style={styles.focusLine}>
             {'•'} {line}
-          </ThemedText>
+          </Text>
         ))}
-      </ThemedView>
+      </View>
     );
   }
 
   if (state.phase === 'error') {
     return (
-      <ThemedView type="backgroundElement" style={styles.focusCard}>
-        <ThemedText type="small">{state.message}</ThemedText>
-        <Pressable onPress={onStart} accessibilityRole="button" accessibilityLabel="Retry drafting focus plan">
-          <ThemedText type="link">Try again</ThemedText>
-        </Pressable>
-      </ThemedView>
+      <View style={styles.promptCard}>
+        <Text style={styles.promptBody}>{state.message}</Text>
+        <AnimatedPressable onPress={onStart} accessibilityRole="button" accessibilityLabel="Retry drafting focus plan">
+          <Text style={styles.linkText}>Try again</Text>
+        </AnimatedPressable>
+      </View>
     );
   }
 
   return (
-    <ThemedView type="backgroundElement" style={styles.focusCard}>
-      <ThemedText type="small">Want to actively train on this?</ThemedText>
-      <ThemedView style={styles.nodeOfferActions}>
-        <PrimaryButton label="Start focus" onPress={onStart} style={styles.pinButton} />
-        <Pressable onPress={onSkip} accessibilityRole="button" accessibilityLabel="Not now">
-          <ThemedText type="link">Not now</ThemedText>
-        </Pressable>
-      </ThemedView>
-    </ThemedView>
+    <View style={styles.promptCard}>
+      <Text style={styles.promptBody}>Want to actively train on this?</Text>
+      <View style={styles.promptActions}>
+        <PrimaryButton label="Start focus" onPress={onStart} style={styles.promptButton} />
+        <AnimatedPressable onPress={onSkip} accessibilityRole="button" accessibilityLabel="Not now">
+          <Text style={styles.linkText}>Not now</Text>
+        </AnimatedPressable>
+      </View>
+    </View>
   );
 }
 
 function NodeOfferPrompt({ offer, onPin, onSkip }: { offer: NodeOffer; onPin: () => void; onSkip: () => void }) {
   return (
-    <ThemedView type="backgroundSelected" style={styles.nodeOfferCard}>
-      <ThemedText type="smallBold">Pin this: {offer.label}</ThemedText>
-      <ThemedView style={styles.nodeOfferActions}>
-        <PrimaryButton label="Pin it" onPress={onPin} style={styles.pinButton} />
-        <Pressable onPress={onSkip} accessibilityRole="button" accessibilityLabel="Skip this insight">
-          <ThemedText type="link">Not now</ThemedText>
-        </Pressable>
-      </ThemedView>
-    </ThemedView>
+    <View style={styles.offerCard}>
+      <Text style={styles.offerTitle}>Pin this: {offer.label}</Text>
+      <View style={styles.promptActions}>
+        <PrimaryButton label="Pin it" onPress={onPin} style={styles.promptButton} />
+        <AnimatedPressable onPress={onSkip} accessibilityRole="button" accessibilityLabel="Skip this insight">
+          <Text style={styles.linkText}>Not now</Text>
+        </AnimatedPressable>
+      </View>
+    </View>
   );
 }
 
 function ErrorState({ message, onRetry, onReset }: { message: string; onRetry?: () => void; onReset: () => void }) {
   return (
-    <ThemedView type="backgroundElement" style={styles.errorCard}>
-      <ThemedText type="default">{message}</ThemedText>
-      <ThemedView style={styles.errorActions}>
+    <View style={styles.errorCard}>
+      <Text style={styles.errorText}>{message}</Text>
+      <View style={styles.promptActions}>
         {onRetry ? <PrimaryButton label="Retry" onPress={onRetry} /> : null}
-        <Pressable onPress={onReset} accessibilityRole="button" accessibilityLabel="Dismiss">
-          <ThemedText type="link">Dismiss</ThemedText>
-        </Pressable>
-      </ThemedView>
-    </ThemedView>
+        <AnimatedPressable onPress={onReset} accessibilityRole="button" accessibilityLabel="Dismiss">
+          <Text style={styles.linkText}>Dismiss</Text>
+        </AnimatedPressable>
+      </View>
+    </View>
   );
 }
 
@@ -670,8 +652,9 @@ function formatFixtureDate(iso: string): string {
 }
 
 const styles = StyleSheet.create({
-  container: {
+  root: {
     flex: 1,
+    backgroundColor: CareerTheme.background,
   },
   safeArea: {
     flex: 1,
@@ -680,12 +663,36 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   content: {
-    padding: Spacing.four,
+    padding: Spacing.three,
     gap: Spacing.three,
     paddingBottom: Spacing.six,
   },
-  fixtureContext: {
-    marginBottom: Spacing.one,
+  plainText: {
+    color: CareerTheme.text,
+    fontSize: 15,
+  },
+  fixtureChip: {
+    alignSelf: 'flex-start',
+    backgroundColor: CareerTheme.surface,
+    borderRadius: 999,
+    paddingVertical: 5,
+    paddingHorizontal: Spacing.three,
+  },
+  fixtureChipText: {
+    color: CareerTheme.textSecondary,
+    fontSize: 12,
+    fontWeight: '600',
+  },
+  // BlurView's "light" tint blurs whatever dark content sits behind it, so
+  // without an opaque-ish layer under the content it reads dull grey rather
+  // than genuinely light — same fix as every other light-glass card.
+  cardTint: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: 'rgba(238,241,248,0.88)',
   },
   status: {
     marginBottom: Spacing.one,
@@ -696,12 +703,24 @@ const styles = StyleSheet.create({
   },
   finishLink: {
     alignItems: 'center',
-    padding: Spacing.two,
+    padding: Spacing.three,
+  },
+  finishLinkText: {
+    color: CareerTheme.textSecondary,
+    fontSize: 12,
+    fontWeight: '800',
+    letterSpacing: 1,
+  },
+  linkText: {
+    color: CareerTheme.accent,
+    fontSize: 14,
+    fontWeight: '700',
   },
   composer: {
-    borderRadius: Spacing.three,
+    borderRadius: 22,
     padding: Spacing.three,
     gap: Spacing.two,
+    overflow: 'hidden',
   },
   composerInput: {
     minHeight: 90,
@@ -709,30 +728,80 @@ const styles = StyleSheet.create({
     fontSize: 16,
     lineHeight: 22,
     textAlignVertical: 'top',
+    color: Hub.cardInk,
   },
   composerActions: {
     flexDirection: 'row',
+    alignItems: 'center',
     justifyContent: 'flex-end',
     gap: Spacing.two,
   },
   micButton: {
-    borderWidth: 1,
-    borderRadius: Spacing.three,
-    paddingVertical: Spacing.two,
-    paddingHorizontal: Spacing.four,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: Hub.cardInk,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  micBody: {
+    width: 9,
+    height: 15,
+    borderRadius: 5,
+    backgroundColor: Hub.cardLight,
   },
   sendButton: {
-    borderRadius: Spacing.three,
+    borderRadius: 22,
     paddingVertical: Spacing.two,
     paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    justifyContent: 'center',
+  },
+  recordingCard: {
+    backgroundColor: CareerTheme.surface,
+    borderRadius: 22,
+    padding: Spacing.three,
+    gap: Spacing.two,
   },
   draftPreview: {
+    backgroundColor: CareerTheme.surfaceRaised,
     padding: Spacing.two,
-    borderRadius: Spacing.two,
+    borderRadius: 12,
+  },
+  draftPreviewText: {
+    color: CareerTheme.textSecondary,
+    fontSize: 13,
+    lineHeight: 18,
+  },
+  recordingStatusRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.two,
+  },
+  recordingDot: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    backgroundColor: Hub.badgeRed,
+  },
+  recordingStatusText: {
+    color: CareerTheme.text,
+    fontSize: 15,
+    fontWeight: '700',
+  },
+  recordingWarning: {
+    color: CareerTheme.textSecondary,
+    fontSize: 12,
+  },
+  loadingCard: {
+    backgroundColor: CareerTheme.surface,
+    borderRadius: 18,
+    padding: Spacing.four,
+    alignItems: 'center',
+    gap: Spacing.two,
+  },
+  loadingText: {
+    color: CareerTheme.textSecondary,
+    fontSize: 14,
+    textAlign: 'center',
   },
   thread: {
     gap: Spacing.three,
@@ -740,53 +809,108 @@ const styles = StyleSheet.create({
   threadTurn: {
     gap: Spacing.two,
   },
-  responseCard: {
-    padding: Spacing.three,
-    borderRadius: Spacing.three,
-    gap: Spacing.two,
-  },
-  errorCard: {
-    padding: Spacing.three,
-    borderRadius: Spacing.three,
-    gap: Spacing.two,
-  },
-  errorActions: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: Spacing.three,
-  },
   transcriptCard: {
+    backgroundColor: CareerTheme.surface,
     padding: Spacing.three,
-    borderRadius: Spacing.three,
+    borderRadius: 18,
     gap: Spacing.one,
   },
+  transcriptLabel: {
+    color: CareerTheme.textMuted,
+    fontSize: 11,
+    fontWeight: '800',
+    letterSpacing: 1,
+  },
   transcriptText: {
+    color: CareerTheme.text,
+    fontSize: 14,
     lineHeight: 20,
   },
-  nodeOfferCard: {
+  // Echo's own reply — the one card in the thread with a gold edge, so it
+  // reads as a distinct voice rather than another transcript bubble.
+  responseCard: {
     padding: Spacing.three,
-    borderRadius: Spacing.three,
+    borderRadius: 18,
     gap: Spacing.two,
+    overflow: 'hidden',
+    borderLeftWidth: 3,
+    borderLeftColor: CareerTheme.accent,
   },
-  nodeOfferActions: {
+  responseLabel: {
+    color: CareerTheme.accent,
+    fontSize: 11,
+    fontWeight: '900',
+    letterSpacing: 1,
+  },
+  responseText: {
+    color: CareerTheme.text,
+    fontSize: 15,
+    lineHeight: 21,
+  },
+  errorCard: {
+    backgroundColor: CareerTheme.surface,
+    padding: Spacing.three,
+    borderRadius: 18,
+    gap: Spacing.two,
+    borderLeftWidth: 3,
+    borderLeftColor: Hub.badgeRed,
+  },
+  errorText: {
+    color: CareerTheme.text,
+    fontSize: 14,
+    lineHeight: 20,
+  },
+  promptActions: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: Spacing.three,
   },
-  pinButton: {
+  offerCard: {
+    backgroundColor: CareerTheme.surface,
+    padding: Spacing.three,
+    borderRadius: 18,
+    gap: Spacing.two,
+    borderWidth: 1,
+    borderColor: CareerTheme.accent,
+  },
+  offerTitle: {
+    color: CareerTheme.text,
+    fontSize: 14,
+    fontWeight: '800',
+  },
+  promptButton: {
     paddingVertical: Spacing.two,
     paddingHorizontal: Spacing.three,
-    borderRadius: Spacing.two,
+    borderRadius: 14,
   },
   pinnedLabel: {
+    color: CareerTheme.textSecondary,
+    fontSize: 12,
     fontStyle: 'italic',
   },
-  focusCard: {
+  promptCard: {
+    backgroundColor: CareerTheme.surface,
     padding: Spacing.three,
-    borderRadius: Spacing.three,
+    borderRadius: 18,
     gap: Spacing.two,
   },
+  promptCardSuccess: {
+    borderWidth: 1,
+    borderColor: CareerTheme.accent,
+  },
+  promptTitle: {
+    color: CareerTheme.text,
+    fontSize: 14,
+    fontWeight: '800',
+  },
+  promptBody: {
+    color: CareerTheme.textSecondary,
+    fontSize: 14,
+    lineHeight: 20,
+  },
   focusLine: {
+    color: CareerTheme.text,
+    fontSize: 13,
     lineHeight: 20,
   },
 });

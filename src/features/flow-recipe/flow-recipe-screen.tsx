@@ -1,17 +1,16 @@
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { ActivityIndicator, Alert, Pressable, ScrollView, StyleSheet, TextInput } from 'react-native';
+import { ActivityIndicator, Alert, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { PrimaryButton } from '@/components/primary-button';
+import { AnimatedPressable } from '@/components/animated-pressable';
 import { ScreenHeader } from '@/components/screen-header';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
+import { CareerTheme } from '@/constants/career-theme';
 import { FLOW_RECIPE_PHRASES } from '@/constants/loading-phrases';
+import { Hub } from '@/constants/hub-palette';
 import { Spacing } from '@/constants/theme';
 import { resolvePlayerContext } from '@/features/debrief/resolve-player-context';
 import { useLoadingPhrase } from '@/hooks/use-loading-phrase';
-import { useTheme } from '@/hooks/use-theme';
 import { buildRecentDebriefContext, loadDebriefHistory } from '@/lib/debrief-history';
 import { synthesizeFlowRecipe } from '@/lib/echo-api';
 import { loadFlowRecipe, newFlowItem, saveFlowRecipe, type FlowItem } from '@/lib/flow-recipe';
@@ -83,7 +82,7 @@ export function FlowRecipeScreen() {
       return;
     }
     if (result.data.items.length === 0) {
-      setSynthesizeError("Nothing clear enough yet — debrief a bit more and try again.");
+      setSynthesizeError('Nothing clear enough yet — debrief a bit more and try again.');
       return;
     }
     // Additive: never overwrite what the player already kept, skip exact
@@ -99,123 +98,145 @@ export function FlowRecipeScreen() {
     await persist([...items, ...fresh]);
   }
 
-  const theme = useTheme();
   const synthesizingPhrase = useLoadingPhrase(synthesizing, FLOW_RECIPE_PHRASES);
 
   if (!loaded) {
     return (
-      <ThemedView style={[styles.container, styles.centered]}>
-        <ActivityIndicator />
-      </ThemedView>
+      <View style={[styles.root, styles.centered]}>
+        <ActivityIndicator color={CareerTheme.accent} />
+      </View>
     );
   }
 
   return (
-    <ThemedView style={styles.container}>
+    <View style={styles.root}>
       <SafeAreaView style={styles.safeArea}>
         <ScreenHeader title="Flow Recipe" />
         <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-          <ThemedText type="default" themeColor="textSecondary" style={styles.subtitle}>
+          <Text style={styles.subtitle}>
             Your personal conditions for your best football — not advice, evidence from your own performances. Add,
             edit, or remove anything; it&apos;s yours.
-          </ThemedText>
+          </Text>
 
           {items.length === 0 ? (
-            <ThemedText type="small" themeColor="textSecondary">
-              Nothing here yet. Add your own, or let Echo draft a starting point from your debriefs.
-            </ThemedText>
+            <Text style={styles.emptyText}>Nothing here yet. Add your own, or let Echo draft a starting point from your debriefs.</Text>
           ) : (
             items.map((item) =>
               editingId === item.id ? (
-                <ThemedView key={item.id} type="backgroundElement" style={styles.itemCard}>
+                <View key={item.id} style={styles.itemCard}>
                   <TextInput
                     value={editingText}
                     onChangeText={setEditingText}
                     autoFocus
                     onSubmitEditing={handleCommitEdit}
                     onBlur={handleCommitEdit}
-                    style={[styles.editInput, { color: theme.text }]}
+                    style={styles.editInput}
                     accessibilityLabel="Edit reminder"
                   />
-                </ThemedView>
+                </View>
               ) : (
-                <ThemedView key={item.id} type="backgroundElement" style={styles.itemCard}>
-                  <Pressable onPress={() => handleStartEdit(item)} style={styles.itemTextArea}>
-                    <ThemedText type="default">{item.label}</ThemedText>
-                    {item.evidence ? (
-                      <ThemedText type="small" themeColor="textSecondary" style={styles.evidenceText}>
-                        {item.evidence}
-                      </ThemedText>
-                    ) : null}
-                  </Pressable>
-                  <Pressable
+                <View key={item.id} style={styles.itemCard}>
+                  <AnimatedPressable onPress={() => handleStartEdit(item)} style={styles.itemTextArea}>
+                    <Text style={styles.itemLabel}>{item.label}</Text>
+                    {item.evidence ? <Text style={styles.evidenceText}>{item.evidence}</Text> : null}
+                  </AnimatedPressable>
+                  <AnimatedPressable
                     onPress={() => handleDelete(item)}
                     hitSlop={8}
                     accessibilityRole="button"
                     accessibilityLabel={`Remove: ${item.label}`}>
-                    <ThemedText type="small" themeColor="textSecondary" style={styles.removeLink}>
-                      Remove
-                    </ThemedText>
-                  </Pressable>
-                </ThemedView>
+                    <Text style={styles.removeLink}>Remove</Text>
+                  </AnimatedPressable>
+                </View>
               ),
             )
           )}
 
-          <ThemedView style={styles.addRow}>
+          <View style={styles.addRow}>
             <TextInput
               value={newItemText}
               onChangeText={setNewItemText}
               placeholder="Add your own reminder…"
-              placeholderTextColor={theme.textSecondary}
+              placeholderTextColor={CareerTheme.textMuted}
               onSubmitEditing={handleAdd}
-              style={[styles.addInput, { color: theme.text, backgroundColor: theme.backgroundElement }]}
+              style={styles.addInput}
               accessibilityLabel="New reminder"
             />
-            <PrimaryButton label="Add" onPress={handleAdd} style={styles.addButton} />
-          </ThemedView>
+            <AnimatedPressable onPress={handleAdd} style={styles.addButton} accessibilityRole="button" accessibilityLabel="Add reminder">
+              <Text style={styles.addButtonText}>Add</Text>
+            </AnimatedPressable>
+          </View>
 
-          {synthesizeError ? (
-            <ThemedText type="small" themeColor="textSecondary">
-              {synthesizeError}
-            </ThemedText>
-          ) : null}
+          {synthesizeError ? <Text style={styles.errorText}>{synthesizeError}</Text> : null}
 
-          <Pressable
+          <AnimatedPressable
             onPress={handleSynthesize}
             disabled={synthesizing}
-            style={[styles.synthesizeButton, { borderColor: theme.text, opacity: synthesizing ? 0.5 : 1 }]}
+            style={[styles.synthesizeButton, { opacity: synthesizing ? 0.5 : 1 }]}
             accessibilityRole="button"
             accessibilityLabel="Let Echo draft suggestions">
-            <ThemedText type="smallBold">{synthesizing ? synthesizingPhrase : 'Let Echo draft suggestions'}</ThemedText>
-          </Pressable>
+            <Text style={styles.synthesizeButtonText}>{synthesizing ? synthesizingPhrase : 'LET ECHO DRAFT SUGGESTIONS'}</Text>
+          </AnimatedPressable>
         </ScrollView>
       </SafeAreaView>
-    </ThemedView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1 },
+  root: {
+    flex: 1,
+    backgroundColor: CareerTheme.background,
+  },
   centered: { alignItems: 'center', justifyContent: 'center' },
   safeArea: { flex: 1 },
   content: {
-    padding: Spacing.four,
+    padding: Spacing.three,
     gap: Spacing.two,
     paddingBottom: Spacing.six,
   },
-  subtitle: { marginBottom: Spacing.two, lineHeight: 20 },
+  subtitle: {
+    color: CareerTheme.textSecondary,
+    fontSize: 14,
+    lineHeight: 20,
+    marginBottom: Spacing.one,
+  },
+  emptyText: {
+    color: CareerTheme.textSecondary,
+    fontSize: 13,
+    lineHeight: 19,
+  },
   itemCard: {
     flexDirection: 'row',
     alignItems: 'center',
+    backgroundColor: CareerTheme.surface,
     padding: Spacing.three,
-    borderRadius: Spacing.three,
+    borderRadius: 16,
     gap: Spacing.two,
   },
   itemTextArea: { flex: 1, gap: 2 },
-  evidenceText: { fontStyle: 'italic' },
-  removeLink: { textDecorationLine: 'underline' },
-  editInput: { flex: 1, fontSize: 16, paddingVertical: 2 },
+  itemLabel: {
+    color: CareerTheme.text,
+    fontSize: 14,
+    fontWeight: '600',
+  },
+  evidenceText: {
+    color: CareerTheme.textMuted,
+    fontSize: 12,
+    fontStyle: 'italic',
+  },
+  removeLink: {
+    color: CareerTheme.textMuted,
+    fontSize: 12,
+    fontWeight: '600',
+    textDecorationLine: 'underline',
+  },
+  editInput: {
+    flex: 1,
+    color: CareerTheme.text,
+    fontSize: 15,
+    paddingVertical: 2,
+  },
   addRow: {
     flexDirection: 'row',
     gap: Spacing.two,
@@ -223,22 +244,43 @@ const styles = StyleSheet.create({
   },
   addInput: {
     flex: 1,
-    borderRadius: Spacing.three,
+    backgroundColor: CareerTheme.surface,
+    borderWidth: 1,
+    borderColor: CareerTheme.border,
+    borderRadius: 14,
     paddingHorizontal: Spacing.three,
     paddingVertical: Spacing.two,
     fontSize: 15,
+    color: CareerTheme.text,
   },
   addButton: {
-    borderRadius: Spacing.three,
-    paddingHorizontal: Spacing.three,
+    backgroundColor: CareerTheme.accent,
+    borderRadius: 14,
+    paddingHorizontal: Spacing.four,
     alignItems: 'center',
     justifyContent: 'center',
   },
+  addButtonText: {
+    color: CareerTheme.accentText,
+    fontSize: 14,
+    fontWeight: '800',
+  },
+  errorText: {
+    color: Hub.badgeRed,
+    fontSize: 13,
+  },
   synthesizeButton: {
-    marginTop: Spacing.three,
+    marginTop: Spacing.two,
     borderWidth: 1,
-    borderRadius: Spacing.three,
+    borderColor: CareerTheme.accent,
+    borderRadius: 14,
     paddingVertical: Spacing.three,
     alignItems: 'center',
+  },
+  synthesizeButtonText: {
+    color: CareerTheme.accent,
+    fontSize: 12,
+    fontWeight: '800',
+    letterSpacing: 0.8,
   },
 });

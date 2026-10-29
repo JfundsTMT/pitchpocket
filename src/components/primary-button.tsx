@@ -1,5 +1,6 @@
-import { ActivityIndicator, Pressable, StyleSheet, Text, type StyleProp, type ViewStyle } from 'react-native';
+import { ActivityIndicator, StyleSheet, Text, type StyleProp, type ViewStyle } from 'react-native';
 
+import { AnimatedPressable } from '@/components/animated-pressable';
 import { CareerTheme } from '@/constants/career-theme';
 import { Spacing } from '@/constants/theme';
 
@@ -19,7 +20,7 @@ type PrimaryButtonProps = {
 export function PrimaryButton({ label, onPress, disabled, busy, style }: PrimaryButtonProps) {
   const isDisabled = disabled || busy;
   return (
-    <Pressable
+    <AnimatedPressable
       onPress={onPress}
       disabled={isDisabled}
       style={[styles.button, { opacity: isDisabled ? 0.4 : 1 }, style]}
@@ -27,7 +28,7 @@ export function PrimaryButton({ label, onPress, disabled, busy, style }: Primary
       accessibilityLabel={label}
       accessibilityState={{ disabled: isDisabled }}>
       {busy ? <ActivityIndicator color={CareerTheme.accentText} /> : <Text style={styles.label}>{label}</Text>}
-    </Pressable>
+    </AnimatedPressable>
   );
 }
 

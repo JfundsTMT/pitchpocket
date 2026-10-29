@@ -122,7 +122,8 @@ export function MindMapScreen() {
   return (
     <View style={styles.root}>
       <SafeAreaView style={styles.safeArea}>
-        <ScreenHeader title="Mind Map" />
+        {/* Now a bottom-tab root, not a pushed screen — no back target */}
+        <ScreenHeader title="Mind Map" hideBack />
 
         <View style={styles.tabRow}>
           <Pressable

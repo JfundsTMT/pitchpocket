@@ -1,11 +1,13 @@
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { AnimatedPressable } from '@/components/animated-pressable';
 import { PrimaryButton } from '@/components/primary-button';
 import { ScreenHeader } from '@/components/screen-header';
 import { CareerTheme } from '@/constants/career-theme';
+import { Hub } from '@/constants/hub-palette';
 import { Spacing } from '@/constants/theme';
 import { useOnboardingGate } from '@/features/onboarding/onboarding-gate';
 import { clearAllDebriefs } from '@/lib/debrief-history';
@@ -250,7 +252,7 @@ export function AccountScreen() {
               ) : null}
 
               {mode !== 'status' ? (
-                <Pressable
+                <AnimatedPressable
                   onPress={() => {
                     setMode('status');
                     setError(null);
@@ -261,11 +263,11 @@ export function AccountScreen() {
                   accessibilityRole="button"
                   accessibilityLabel="Cancel">
                   <Text style={styles.ghostLinkText}>Cancel</Text>
-                </Pressable>
+                </AnimatedPressable>
               ) : null}
 
               {mode === 'status' ? (
-                <Pressable
+                <AnimatedPressable
                   onPress={() => {
                     setError(null);
                     setNotice(null);
@@ -279,7 +281,7 @@ export function AccountScreen() {
                       ? 'Sign into a different account'
                       : 'Already have a career on another phone? Restore it'}
                   </Text>
-                </Pressable>
+                </AnimatedPressable>
               ) : null}
             </>
           )}
@@ -306,7 +308,7 @@ const styles = StyleSheet.create({
     backgroundColor: CareerTheme.surface,
     borderLeftWidth: 4,
     borderLeftColor: CareerTheme.accent,
-    borderRadius: 8,
+    borderRadius: 16,
     padding: Spacing.three,
     gap: Spacing.one,
   },
@@ -326,12 +328,14 @@ const styles = StyleSheet.create({
     fontSize: 13,
   },
   error: {
-    color: '#E5484D',
+    color: Hub.badgeRed,
     fontSize: 13,
   },
   input: {
     backgroundColor: CareerTheme.surface,
-    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: CareerTheme.border,
+    borderRadius: 14,
     padding: Spacing.three,
     color: CareerTheme.text,
     fontSize: 16,

@@ -1,12 +1,12 @@
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { ActivityIndicator, Alert, Pressable, ScrollView, StyleSheet } from 'react-native';
+import { ActivityIndicator, Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { AnimatedPressable } from '@/components/animated-pressable';
 import { PrimaryButton } from '@/components/primary-button';
 import { ScreenHeader } from '@/components/screen-header';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
+import { CareerTheme } from '@/constants/career-theme';
 import { Spacing } from '@/constants/theme';
 import { loadDebriefHistory, type DebriefRecord } from '@/lib/debrief-history';
 import { deleteFixture, loadFixtures, type Fixture } from '@/lib/fixtures';
@@ -42,9 +42,9 @@ export function FixturesListScreen() {
 
   if (!loaded) {
     return (
-      <ThemedView style={[styles.container, styles.centered]}>
-        <ActivityIndicator />
-      </ThemedView>
+      <View style={[styles.root, styles.centered]}>
+        <ActivityIndicator color={CareerTheme.accent} />
+      </View>
     );
   }
 
@@ -58,87 +58,78 @@ export function FixturesListScreen() {
     .sort((a, b) => b.date.localeCompare(a.date));
 
   return (
-    <ThemedView style={styles.container}>
+    <View style={styles.root}>
       <SafeAreaView style={styles.safeArea}>
         <ScreenHeader title="Fixtures" />
         <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
           <PrimaryButton label="Add a fixture" onPress={() => router.push('/add-fixture')} />
 
-          <ThemedText type="smallBold" themeColor="textSecondary" style={styles.sectionLabel}>
-            UPCOMING
-          </ThemedText>
+          <Text style={styles.sectionLabel}>UPCOMING</Text>
           {upcoming.length === 0 ? (
-            <ThemedText type="small" themeColor="textSecondary">
-              Nothing booked yet.
-            </ThemedText>
+            <Text style={styles.emptyText}>Nothing booked yet.</Text>
           ) : (
             upcoming.map((fixture) => (
-              <ThemedView key={fixture.id} type="backgroundElement" style={styles.row}>
-                <ThemedText type="default">
-                  vs {fixture.opponent} — {formatFixtureDate(fixture.date)}
-                </ThemedText>
-                {fixture.competition ? (
-                  <ThemedText type="small" themeColor="textSecondary">
-                    {fixture.competition}
-                  </ThemedText>
-                ) : null}
-                <Pressable
-                  onPress={() => confirmDelete(fixture)}
-                  accessibilityRole="button"
-                  accessibilityLabel={`Delete fixture vs ${fixture.opponent}`}>
-                  <ThemedText type="small" themeColor="textSecondary" style={styles.deleteLink}>
-                    Delete
-                  </ThemedText>
-                </Pressable>
-              </ThemedView>
+              <View key={fixture.id} style={styles.row}>
+                <View style={styles.rowTop}>
+                  <View style={styles.rowMain}>
+                    <Text style={styles.rowTitle}>vs {fixture.opponent}</Text>
+                    <Text style={styles.rowDate}>{formatFixtureDate(fixture.date)}</Text>
+                    {fixture.competition ? <Text style={styles.rowMeta}>{fixture.competition}</Text> : null}
+                  </View>
+                  <AnimatedPressable
+                    onPress={() => confirmDelete(fixture)}
+                    hitSlop={8}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Delete fixture vs ${fixture.opponent}`}>
+                    <Text style={styles.deleteLink}>Delete</Text>
+                  </AnimatedPressable>
+                </View>
+              </View>
             ))
           )}
 
-          <ThemedText type="smallBold" themeColor="textSecondary" style={styles.sectionLabel}>
-            PAST
-          </ThemedText>
+          <Text style={styles.sectionLabel}>PAST</Text>
           {past.length === 0 ? (
-            <ThemedText type="small" themeColor="textSecondary">
-              No past fixtures yet.
-            </ThemedText>
+            <Text style={styles.emptyText}>No past fixtures yet.</Text>
           ) : (
             past.map((fixture) => {
               const debriefed = debriefedFixtureIds.has(fixture.id);
               return (
-                <ThemedView key={fixture.id} type="backgroundElement" style={styles.row}>
-                  <ThemedText type="default">
-                    vs {fixture.opponent} — {formatFixtureDate(fixture.date)}
-                  </ThemedText>
-                  {fixture.competition ? (
-                    <ThemedText type="small" themeColor="textSecondary">
-                      {fixture.competition}
-                    </ThemedText>
-                  ) : null}
+                <View key={fixture.id} style={styles.row}>
+                  <View style={styles.rowTop}>
+                    <View style={styles.rowMain}>
+                      <Text style={styles.rowTitle}>vs {fixture.opponent}</Text>
+                      <Text style={styles.rowDate}>{formatFixtureDate(fixture.date)}</Text>
+                      {fixture.competition ? <Text style={styles.rowMeta}>{fixture.competition}</Text> : null}
+                    </View>
+                    <AnimatedPressable
+                      onPress={() => confirmDelete(fixture)}
+                      hitSlop={8}
+                      accessibilityRole="button"
+                      accessibilityLabel={`Delete fixture vs ${fixture.opponent}`}>
+                      <Text style={styles.deleteLink}>Delete</Text>
+                    </AnimatedPressable>
+                  </View>
                   {debriefed ? (
-                    <ThemedText type="small" themeColor="textSecondary">
-                      Debriefed
-                    </ThemedText>
+                    <View style={styles.debriefedTag}>
+                      <Text style={styles.debriefedTagText}>DEBRIEFED</Text>
+                    </View>
                   ) : (
-                    <PrimaryButton
-                      label="Debrief with Echo"
+                    <AnimatedPressable
                       onPress={() => router.push({ pathname: '/debrief', params: { fixtureId: fixture.id } })}
-                    />
+                      style={styles.debriefButton}
+                      accessibilityRole="button"
+                      accessibilityLabel={`Debrief vs ${fixture.opponent} with Echo`}>
+                      <Text style={styles.debriefButtonText}>DEBRIEF WITH ECHO</Text>
+                    </AnimatedPressable>
                   )}
-                  <Pressable
-                    onPress={() => confirmDelete(fixture)}
-                    accessibilityRole="button"
-                    accessibilityLabel={`Delete fixture vs ${fixture.opponent}`}>
-                    <ThemedText type="small" themeColor="textSecondary" style={styles.deleteLink}>
-                      Delete
-                    </ThemedText>
-                  </Pressable>
-                </ThemedView>
+                </View>
               );
             })
           )}
         </ScrollView>
       </SafeAreaView>
-    </ThemedView>
+    </View>
   );
 }
 
@@ -147,25 +138,88 @@ function formatFixtureDate(iso: string): string {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1 },
+  root: {
+    flex: 1,
+    backgroundColor: CareerTheme.background,
+  },
   centered: { alignItems: 'center', justifyContent: 'center' },
   safeArea: { flex: 1 },
   content: {
-    padding: Spacing.four,
+    padding: Spacing.three,
     gap: Spacing.two,
     paddingBottom: Spacing.six,
   },
   sectionLabel: {
-    letterSpacing: 0.5,
+    color: CareerTheme.textMuted,
+    fontSize: 11,
+    fontWeight: '800',
+    letterSpacing: 1,
     marginTop: Spacing.three,
+    marginBottom: Spacing.one,
+  },
+  emptyText: {
+    color: CareerTheme.textSecondary,
+    fontSize: 13,
   },
   row: {
+    backgroundColor: CareerTheme.surface,
+    borderRadius: 16,
     padding: Spacing.three,
-    borderRadius: Spacing.three,
-    gap: Spacing.one,
+    gap: Spacing.two,
+  },
+  rowTop: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    justifyContent: 'space-between',
+  },
+  rowMain: {
+    flex: 1,
+    gap: 2,
+  },
+  rowTitle: {
+    color: CareerTheme.text,
+    fontSize: 15,
+    fontWeight: '800',
+  },
+  rowDate: {
+    color: CareerTheme.textSecondary,
+    fontSize: 13,
+    fontWeight: '600',
+  },
+  rowMeta: {
+    color: CareerTheme.textMuted,
+    fontSize: 12,
   },
   deleteLink: {
+    color: CareerTheme.textMuted,
+    fontSize: 12,
+    fontWeight: '600',
     textDecorationLine: 'underline',
-    marginTop: Spacing.half,
+  },
+  debriefedTag: {
+    alignSelf: 'flex-start',
+    borderWidth: 1,
+    borderColor: CareerTheme.border,
+    borderRadius: 999,
+    paddingVertical: 3,
+    paddingHorizontal: Spacing.two,
+  },
+  debriefedTagText: {
+    color: CareerTheme.textSecondary,
+    fontSize: 10,
+    fontWeight: '800',
+    letterSpacing: 0.8,
+  },
+  debriefButton: {
+    backgroundColor: CareerTheme.accent,
+    borderRadius: 12,
+    paddingVertical: Spacing.two,
+    alignItems: 'center',
+  },
+  debriefButtonText: {
+    color: CareerTheme.accentText,
+    fontSize: 12,
+    fontWeight: '900',
+    letterSpacing: 0.8,
   },
 });

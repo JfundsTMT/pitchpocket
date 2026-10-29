@@ -11,9 +11,27 @@ const STORAGE_KEY = 'pitchpocket.playerMemory.v1';
 // last-write-wins by updatedAt) rather than an append-only record
 // collection — there's nothing to merge, the server derives the complete
 // current set each time.
+//
+// kind distinguishes something noticed once ('hypothesis') from something
+// that's recurred across separate debriefs ('confirmed') — previously
+// single occurrences were silently dropped rather than tracked. debriefIds
+// is minimal provenance: which debriefs evidenced this fact, so it's never
+// just an assertion with nothing behind it.
+export type MemoryFactKind = 'hypothesis' | 'confirmed';
+
 export type MemoryFact = {
   id: string;
   text: string;
+  kind: MemoryFactKind;
+  debriefIds: string[];
+};
+
+// What the server returns / the client sends back for regeneration — same
+// shape minus `id`, which is a local-only concern (see savePlayerMemory).
+export type MemoryFactDraft = {
+  text: string;
+  kind: MemoryFactKind;
+  debriefIds: string[];
 };
 
 export type PlayerMemory = {
@@ -34,7 +52,13 @@ export function isUnsetPlayerMemory(memory: PlayerMemory): boolean {
 function isMemoryFact(value: unknown): value is MemoryFact {
   if (!value || typeof value !== 'object') return false;
   const f = value as Record<string, unknown>;
-  return typeof f.id === 'string' && typeof f.text === 'string';
+  return (
+    typeof f.id === 'string' &&
+    typeof f.text === 'string' &&
+    (f.kind === 'hypothesis' || f.kind === 'confirmed') &&
+    Array.isArray(f.debriefIds) &&
+    f.debriefIds.every((d) => typeof d === 'string')
+  );
 }
 
 export async function loadPlayerMemory(): Promise<PlayerMemory> {
@@ -45,11 +69,12 @@ export async function loadPlayerMemory(): Promise<PlayerMemory> {
   return { facts: m.facts.filter(isMemoryFact), updatedAt: m.updatedAt };
 }
 
-// The server returns the complete current set of facts (plain strings); we
-// assign ids on the way in since the server doesn't track them.
-export async function savePlayerMemory(factTexts: string[]): Promise<PlayerMemory> {
+// The server returns the complete current set of facts; we assign ids on
+// the way in since the server doesn't track them (fresh ids every save —
+// there's nothing to merge, see the type comment above).
+export async function savePlayerMemory(factDrafts: MemoryFactDraft[]): Promise<PlayerMemory> {
   const memory: PlayerMemory = {
-    facts: factTexts.map((text) => ({ id: generateId(), text })),
+    facts: factDrafts.map((draft) => ({ id: generateId(), ...draft })),
     updatedAt: new Date().toISOString(),
   };
   await writeJson(STORAGE_KEY, memory);

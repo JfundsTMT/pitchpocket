@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
+import { AnimatedPressable } from '@/components/animated-pressable';
 import { CareerTheme } from '@/constants/career-theme';
 import { Spacing } from '@/constants/theme';
 
@@ -30,14 +31,14 @@ export function ScreenHeader({ title, onBack, hideBack }: ScreenHeaderProps) {
       {hideBack ? (
         <View style={styles.backButton} />
       ) : (
-        <Pressable
+        <AnimatedPressable
           onPress={onBack ?? (() => router.back())}
           hitSlop={12}
           accessibilityRole="button"
           accessibilityLabel="Back"
           style={styles.backButton}>
           <Text style={styles.backText}>‹ Back</Text>
-        </Pressable>
+        </AnimatedPressable>
       )}
       <Text style={styles.title} numberOfLines={1}>
         {title}

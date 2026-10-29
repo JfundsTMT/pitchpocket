@@ -186,6 +186,7 @@ function generateId(): string {
 }
 
 export type PastDebrief = {
+  id: string;
   date: string;
   summary: string;
   signals: string[];
@@ -210,6 +211,7 @@ export function buildRecentDebriefContext(history: DebriefRecord[]): PastDebrief
     .map((record) => {
       if (record.summary) {
         return {
+          id: record.id,
           date: record.createdAt,
           summary: truncate(record.summary.text),
           signals: record.summary.signals.slice(0, SIGNALS_LIMIT),
@@ -219,6 +221,7 @@ export function buildRecentDebriefContext(history: DebriefRecord[]): PastDebrief
       // summarization never completed — degrade to a raw-transcript
       // excerpt rather than dropping the debrief from history entirely.
       return {
+        id: record.id,
         date: record.createdAt,
         summary: truncate(record.turns.map((t) => t.transcript).join(' … ')),
         signals: [],

@@ -2,6 +2,7 @@ import { File } from 'expo-file-system';
 
 import { getDeviceId } from '@/lib/device-id';
 import type { DebriefTurn, PastDebrief } from '@/lib/debrief-history';
+import type { MemoryFactDraft } from '@/lib/player-memory';
 
 const BASE_URL = process.env.EXPO_PUBLIC_ECHO_API_BASE_URL ?? 'https://pitchpocket-server.vercel.app';
 
@@ -39,7 +40,7 @@ export async function getEchoResponse(
   turnsSoFar: DebriefTurn[],
   transcript: string,
   player: PlayerContext,
-  memory: string[],
+  memory: MemoryFactDraft[],
 ): Promise<EchoApiResult<{ echoResponse: string; nodeOffer?: { label: string } }>> {
   return postJson<{ echoResponse: string; nodeOffer?: { label: string } }>('/api/debrief-response', {
     turns: turnsSoFar,
@@ -74,10 +75,10 @@ export async function summarizeDebrief(
 // synthesis over recent history rather than a per-turn record.
 export async function updateMemory(
   player: PlayerContext,
-  existingMemory: string[],
+  existingMemory: MemoryFactDraft[],
   recentDebriefs: PastDebrief[],
-): Promise<EchoApiResult<{ facts: string[] }>> {
-  return postJson<{ facts: string[] }>('/api/update-memory', { player, existingMemory, recentDebriefs });
+): Promise<EchoApiResult<{ facts: MemoryFactDraft[] }>> {
+  return postJson<{ facts: MemoryFactDraft[] }>('/api/update-memory', { player, existingMemory, recentDebriefs });
 }
 
 // Drafts a short, concrete focus plan for a node the player just chose to
