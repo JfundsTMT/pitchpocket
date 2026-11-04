@@ -1,5 +1,5 @@
 import { loadDebriefHistory, replaceAllDebriefs, type DebriefRecord, type DebriefTurn } from '@/lib/debrief-history';
-import { loadFixtures, replaceAllFixtures, type Fixture } from '@/lib/fixtures';
+import { loadFixtures, migrateFixture, replaceAllFixtures, type Fixture } from '@/lib/fixtures';
 import { isUnsetFlowRecipe, loadFlowRecipe, replaceFlowRecipe, type FlowRecipe } from '@/lib/flow-recipe';
 import { loadFocusBlocks, replaceAllFocusBlocks, type FocusBlock } from '@/lib/focus-blocks';
 import { loadMindMapNodes, replaceAllMindMapNodes, type MindMapNode } from '@/lib/mind-map-nodes';
@@ -10,7 +10,7 @@ import {
   type MemoryFactDraft,
   type PlayerMemory,
 } from '@/lib/player-memory';
-import { loadPlayerProfile, restorePlayerProfile, type PlayerProfile } from '@/lib/player-profile';
+import { loadPlayerProfile, migrateProfile, restorePlayerProfile, type PlayerProfile } from '@/lib/player-profile';
 import { supabase } from '@/lib/supabase';
 import { onPushRequested } from '@/lib/sync-signal';
 import { clearTombstones, loadTombstones } from '@/lib/sync-tombstones';
@@ -23,8 +23,11 @@ import { clearTombstones, loadTombstones } from '@/lib/sync-tombstones';
 
 type FixtureRow = {
   id: string;
-  opponent: string;
+  type: string;
+  opponent: string | null;
   match_date: string;
+  end_date: string | null;
+  location: string | null;
   competition: string | null;
   created_at: string;
 };
@@ -133,8 +136,11 @@ async function runSync(): Promise<{ changed: boolean }> {
         localFixtures.map((f) => ({
           id: f.id,
           user_id: userId,
-          opponent: f.opponent,
+          type: f.type,
+          opponent: f.opponent ?? null,
           match_date: f.date,
+          end_date: f.endDate ?? null,
+          location: f.location ?? null,
           competition: f.competition ?? null,
           created_at: f.createdAt,
         })),
@@ -280,11 +286,14 @@ export async function pullCareerAfterRestore(): Promise<PlayerProfile | null> {
   ]);
   void syncResult;
 
-  const remoteProfile = (profileRow?.profile ?? null) as PlayerProfile | null;
-  if (remoteProfile && remoteProfile.onboardingComplete) {
+  const remoteRaw = (profileRow?.profile ?? null) as Record<string, unknown> | null;
+  if (remoteRaw && remoteRaw.onboardingComplete) {
     // An explicit restore always takes the cloud copy — the caller has
     // already decided this account's career is the one this phone should
-    // hold.
+    // hold. Migrate first: this blob came straight from Supabase, not
+    // through loadPlayerProfile, so an old-shape record would otherwise
+    // reach the UI unnormalized.
+    const remoteProfile = migrateProfile(remoteRaw);
     await restorePlayerProfile(remoteProfile);
     return remoteProfile;
   }
@@ -342,13 +351,16 @@ function mergeFocusBlocks(local: FocusBlock[], remote: FocusBlock[]): FocusBlock
 }
 
 function fixtureFromRow(row: FixtureRow): Fixture {
-  return {
+  return migrateFixture({
     id: row.id,
-    opponent: row.opponent,
+    type: row.type,
+    opponent: row.opponent ?? undefined,
     date: row.match_date,
+    endDate: row.end_date ?? undefined,
+    location: row.location ?? undefined,
     competition: row.competition ?? undefined,
     createdAt: row.created_at,
-  };
+  });
 }
 
 function debriefFromRow(row: DebriefRow): DebriefRecord {

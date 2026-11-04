@@ -18,6 +18,13 @@ export function resolvePlayerContext(profile: PlayerProfile): PlayerContext {
     archetypeDescription: archetype?.description ?? 'Plays their own way.',
     biggestStrength: strength?.label ?? profile.biggestStrengthId,
     greatestWeakness: weakness?.label ?? profile.greatestWeaknessId,
-    ambition: profile.ambition,
+    ambition: joinAmbitions(profile.ambitions),
   };
+}
+
+function joinAmbitions(ambitions: string[] | undefined): string {
+  if (!ambitions || ambitions.length === 0) return 'Not sure yet';
+  if (ambitions.length === 1) return ambitions[0];
+  if (ambitions.length === 2) return `${ambitions[0]} and ${ambitions[1]}`;
+  return `${ambitions.slice(0, -1).join(', ')}, and ${ambitions[ambitions.length - 1]}`;
 }

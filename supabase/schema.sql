@@ -16,11 +16,18 @@ create table if not exists public.player_profiles (
   updated_at timestamptz not null default now()
 );
 
+-- type: 'training' | 'casual' | 'competitive' — only a competitive match
+-- requires an opponent; training/casual sessions can leave it null.
+-- end_date is nullable: a single point-in-time fixture (no known duration)
+-- just omits it, the client falls back to showing match_date alone.
 create table if not exists public.fixtures (
   id text primary key,
   user_id uuid not null references auth.users (id) on delete cascade,
-  opponent text not null,
+  type text not null default 'competitive',
+  opponent text,
   match_date timestamptz not null,
+  end_date timestamptz,
+  location text,
   competition text,
   created_at timestamptz not null,
   deleted boolean not null default false

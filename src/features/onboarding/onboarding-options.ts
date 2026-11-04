@@ -40,3 +40,19 @@ export const FEET: { id: FootId; label: string }[] = [
   { id: 'right', label: 'Right' },
   { id: 'both', label: 'Both' },
 ];
+
+// Onboarding's Ambitions checklist — matches 05_Ambitions.png exactly,
+// including its one deliberately different row: "Dominate the game" is the
+// only option with a subtitle, rendered as a featured checkbox card (same
+// squircle-badge language as the archetype cards); every other option is a
+// plain selectable text row. No "Other"/free-text option in this reference.
+export const AMBITIONS: { label: string; subtitle?: string }[] = [
+  { label: 'Dominate the game', subtitle: 'Be more influential on the pitch' },
+  { label: 'Improve technical ability' },
+  { label: 'Make better decisions' },
+  { label: 'Be more consistent' },
+  { label: 'Increase confidence' },
+  { label: 'Improve physical fitness' },
+  { label: 'Play at a higher level' },
+  { label: 'Enjoy the game more' },
+];

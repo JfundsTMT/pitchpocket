@@ -13,6 +13,10 @@ export function useLoadingPhrase(active: boolean, phrases: string[], intervalMs 
   useEffect(() => {
     if (!active) {
       indexRef.current = 0;
+      // Synchronizing internal state with `active` transitioning to false
+      // is a legitimate effect, not derivable during render — the stricter
+      // react-hooks/set-state-in-effect rule flags it anyway.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setIndex(0);
       return;
     }

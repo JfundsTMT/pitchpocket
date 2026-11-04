@@ -1,4 +1,4 @@
-import { BlurView } from 'expo-blur';
+import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import {
   RecordingPresets,
@@ -7,16 +7,14 @@ import {
   useAudioRecorder,
   useAudioRecorderState,
 } from 'expo-audio';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AnimatedPressable } from '@/components/animated-pressable';
 import { AudioWaveform } from '@/components/audio-waveform';
 import { PrimaryButton } from '@/components/primary-button';
-import { ScreenHeader } from '@/components/screen-header';
-import { CareerTheme } from '@/constants/career-theme';
-import { Hub } from '@/constants/hub-palette';
+import { CareerTheme, CategoryColor } from '@/constants/career-theme';
 import { ECHO_THINKING_PHRASES, FOCUS_PLAN_PHRASES, TRANSCRIBING_PHRASES } from '@/constants/loading-phrases';
 import { Spacing } from '@/constants/theme';
 import { resolvePlayerContext } from '@/features/debrief/resolve-player-context';
@@ -37,6 +35,8 @@ import { loadFixtures, type Fixture } from '@/lib/fixtures';
 import { createMindMapNode } from '@/lib/mind-map-nodes';
 import { isUnsetPlayerMemory, loadPlayerMemory, savePlayerMemory, type MemoryFactDraft } from '@/lib/player-memory';
 import { loadPlayerProfile, type PlayerProfile } from '@/lib/player-profile';
+import { SESSION_TYPES } from '@/lib/session-types';
+import { useThemeVersion } from '@/providers/theme-context';
 
 // Soft warning threshold shown in the UI. The real limit is enforced
 // server-side (see server/api/transcribe.ts MAX_AUDIO_BYTES) — recordings
@@ -93,6 +93,8 @@ export function DebriefScreen({ fixtureId }: DebriefScreenProps) {
   // exchange completes, then every reply appends to the same record instead
   // of creating a new one.
   const recordId = useRef<string | null>(null);
+  const themeVersion = useThemeVersion();
+  const styles = useMemo(() => createStyles(themeVersion), [themeVersion]);
 
   useEffect(() => {
     Promise.all([loadPlayerProfile(), loadFixtures(), loadPlayerMemory(), loadDebriefHistory()]).then(
@@ -153,18 +155,6 @@ export function DebriefScreen({ fixtureId }: DebriefScreenProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [turns.length, state.phase]);
 
-  // Hard auto-stop: past this point the upload would be rejected anyway, so
-  // send what we have rather than letting the player lose the whole debrief.
-  // The ref guards against re-entry while the async stop is in flight.
-  useEffect(() => {
-    const elapsed = recorderState.durationMillis ? recorderState.durationMillis / 1000 : 0;
-    if (state.phase === 'recording' && elapsed >= RECORDING_HARD_STOP_SECONDS && !autoStopFired.current) {
-      autoStopFired.current = true;
-      handleStopRecording();
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [state.phase, recorderState.durationMillis]);
-
   async function handleStartRecording() {
     const permission = await requestRecordingPermissionsAsync();
     if (!permission.granted) {
@@ -201,6 +191,18 @@ export function DebriefScreen({ fixtureId }: DebriefScreenProps) {
     setState({ phase: 'composing' });
   }
 
+  // Hard auto-stop: past this point the upload would be rejected anyway, so
+  // send what we have rather than letting the player lose the whole debrief.
+  // The ref guards against re-entry while the async stop is in flight.
+  useEffect(() => {
+    const elapsed = recorderState.durationMillis ? recorderState.durationMillis / 1000 : 0;
+    if (state.phase === 'recording' && elapsed >= RECORDING_HARD_STOP_SECONDS && !autoStopFired.current) {
+      autoStopFired.current = true;
+      handleStopRecording();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state.phase, recorderState.durationMillis]);
+
   async function runTranscription(fileUri: string) {
     setState({ phase: 'transcribing', fileUri });
     const result = await transcribeAudio(fileUri);
@@ -236,6 +238,15 @@ export function DebriefScreen({ fixtureId }: DebriefScreenProps) {
     if (!text) return;
     setDraft('');
     runEchoResponse(text);
+  }
+
+  // A suggested starter sends immediately rather than just prefilling the
+  // composer — same real pipeline as typing it and hitting Send, just a
+  // lower-friction way in. Never logged as a fabricated prior exchange;
+  // it only exists once the player actually taps it.
+  function handleStarterTap(message: string) {
+    if (state.phase !== 'composing') return;
+    runEchoResponse(message);
   }
 
   async function runEchoResponse(pendingTranscript: string) {
@@ -346,7 +357,7 @@ export function DebriefScreen({ fixtureId }: DebriefScreenProps) {
   return (
     <View style={styles.root}>
       <SafeAreaView style={styles.safeArea}>
-        <ScreenHeader title="Debrief with Echo" hideBack={hideHeaderBack} />
+        <ChatHeader hideBack={hideHeaderBack} />
         <KeyboardAvoidingView
           style={styles.flex}
           behavior={Platform.OS === 'ios' ? 'padding' : undefined}
@@ -355,7 +366,7 @@ export function DebriefScreen({ fixtureId }: DebriefScreenProps) {
             {fixture ? (
               <View style={styles.fixtureChip}>
                 <Text style={styles.fixtureChipText}>
-                  vs {fixture.opponent} — {formatFixtureDate(fixture.date)}
+                  {fixture.opponent ? `vs ${fixture.opponent}` : titleForFixtureType(fixture.type)} — {formatFixtureDate(fixture.date)}
                 </Text>
               </View>
             ) : null}
@@ -369,9 +380,17 @@ export function DebriefScreen({ fixtureId }: DebriefScreenProps) {
                 onStartFocus={handleStartFocusBlock}
                 onSkipFocus={handleSkipFocusBlock}
               />
+            ) : state.phase === 'composing' ? (
+              <EmptyStateIntro onStarterTap={handleStarterTap} />
             ) : null}
+          </ScrollView>
 
-            {renderBody(state, {
+          {/* Fixed to the bottom of the screen, like the reference's input
+              bar — not just the last item in the scrolling thread. Also the
+              one slot that shows recording/transcribing/thinking/error UI,
+              since those replace the composer rather than living above it. */}
+          <View style={styles.bottomBar}>
+            {renderBody(state, styles, {
               draft,
               onChangeDraft: setDraft,
               onStartRecording: handleStartRecording,
@@ -387,9 +406,83 @@ export function DebriefScreen({ fixtureId }: DebriefScreenProps) {
               transcribingPhrase,
               thinkingPhrase,
             })}
-          </ScrollView>
+          </View>
         </KeyboardAvoidingView>
       </SafeAreaView>
+    </View>
+  );
+}
+
+// Echo Chat's own header — distinct from ScreenHeader's generic utility-page
+// chrome: a circular back button (not a text chevron), the companion's name
+// plus its one-line identity, and a settings shortcut on the right.
+function ChatHeader({ hideBack }: { hideBack: boolean }) {
+  const themeVersion = useThemeVersion();
+  const styles = useMemo(() => createStyles(themeVersion), [themeVersion]);
+  return (
+    <View style={styles.chatHeader}>
+      {hideBack ? (
+        <View style={styles.chatHeaderIconButton} />
+      ) : (
+        <AnimatedPressable
+          onPress={() => router.back()}
+          style={styles.chatHeaderIconButton}
+          accessibilityRole="button"
+          accessibilityLabel="Back">
+          <Ionicons name="arrow-back" size={22} color={CareerTheme.text} />
+        </AnimatedPressable>
+      )}
+      <View style={styles.chatHeaderTitleBlock}>
+        <Text style={styles.chatHeaderTitle}>Echo</Text>
+        <Text style={styles.chatHeaderSubtitle}>Your football development companion.</Text>
+      </View>
+      <View style={styles.chatHeaderIconButton}>
+        <Ionicons name="settings-outline" size={20} color={CareerTheme.textSecondary} />
+      </View>
+    </View>
+  );
+}
+
+const STARTERS = [
+  { label: 'Talk about a recent game', message: 'I want to talk about a recent game.' },
+  { label: 'Ask for advice', message: "I'd like some advice." },
+  { label: 'Create a development plan', message: 'Can you help me create a development plan?' },
+  { label: 'Explore a specific challenge', message: "I want to explore a specific challenge I'm having." },
+];
+
+// Echo's first-time empty state (08_Echo_Chat.png) — shown only before any
+// real exchange exists, never logged as part of the conversation itself.
+// Tapping a starter sends that exact line through the same pipeline as
+// typing it, so nothing here is a fabricated prior exchange.
+function EmptyStateIntro({ onStarterTap }: { onStarterTap: (message: string) => void }) {
+  const themeVersion = useThemeVersion();
+  const styles = useMemo(() => createStyles(themeVersion), [themeVersion]);
+  return (
+    <View style={styles.introContainer}>
+      <View style={styles.introBadge}>
+        <Ionicons name="sparkles-outline" size={32} color={CareerTheme.accent} />
+      </View>
+
+      <View style={styles.introCard}>
+        <Text style={styles.introTitle}>Hey, I&apos;m Echo.</Text>
+        <Text style={styles.introBody}>I&apos;m here to help you understand your game, improve and reach your potential.</Text>
+      </View>
+
+      <Text style={styles.introPrompt}>What would you like to talk about?</Text>
+
+      {STARTERS.map((starter) => (
+        <AnimatedPressable
+          key={starter.label}
+          onPress={() => onStarterTap(starter.message)}
+          style={styles.starterRow}
+          accessibilityRole="button"
+          accessibilityLabel={starter.label}>
+          <View style={styles.starterIcon}>
+            <Ionicons name="chevron-forward" size={16} color={CareerTheme.accent} />
+          </View>
+          <Text style={styles.starterLabel}>{starter.label}</Text>
+        </AnimatedPressable>
+      ))}
     </View>
   );
 }
@@ -411,7 +504,7 @@ type BodyHandlers = {
   thinkingPhrase: string;
 };
 
-function renderBody(state: ScreenState, handlers: BodyHandlers) {
+function renderBody(state: ScreenState, styles: ReturnType<typeof createStyles>, handlers: BodyHandlers) {
   switch (state.phase) {
     case 'loading_profile':
       return <ActivityIndicator color={CareerTheme.accent} />;
@@ -489,33 +582,35 @@ function renderBody(state: ScreenState, handlers: BodyHandlers) {
   }
 }
 
-// Same light-glass compose bar family as Central's "talk to Echo" prompt —
-// here it's the real, always-visible composer rather than a nav shortcut.
+// The reference's pill input bar: a single rounded text field with the mic
+// button living outside it, to the right. The button itself swaps between
+// mic (start a voice recording) and send (there's text to send) rather than
+// showing both at once — same two actions as before, Apple-Messages layout.
 function Composer({ draft, onChangeDraft, onStartRecording, onSend }: BodyHandlers) {
   const canSend = draft.trim().length > 0;
+  const themeVersion = useThemeVersion();
+  const styles = useMemo(() => createStyles(themeVersion), [themeVersion]);
   return (
-    <BlurView intensity={30} tint="light" style={styles.composer}>
-      <View style={styles.cardTint} />
-      <TextInput
-        value={draft}
-        onChangeText={onChangeDraft}
-        placeholder="Type your debrief, or tap the mic to speak it…"
-        placeholderTextColor={Hub.cardSubtle}
-        multiline
-        style={styles.composerInput}
-        accessibilityLabel="Debrief message"
-      />
-      <View style={styles.composerActions}>
-        <AnimatedPressable
-          onPress={onStartRecording}
-          style={styles.micButton}
-          accessibilityRole="button"
-          accessibilityLabel="Record voice message">
-          <View style={styles.micBody} />
-        </AnimatedPressable>
-        <PrimaryButton label="Send" onPress={onSend} disabled={!canSend} style={styles.sendButton} />
+    <View style={styles.composerRow}>
+      <View style={styles.composerPill}>
+        <TextInput
+          value={draft}
+          onChangeText={onChangeDraft}
+          placeholder="Message Echo…"
+          placeholderTextColor={CareerTheme.textMuted}
+          multiline
+          style={styles.composerInput}
+          accessibilityLabel="Debrief message"
+        />
       </View>
-    </BlurView>
+      <AnimatedPressable
+        onPress={canSend ? onSend : onStartRecording}
+        style={styles.composerActionButton}
+        accessibilityRole="button"
+        accessibilityLabel={canSend ? 'Send' : 'Record voice message'}>
+        <Ionicons name={canSend ? 'arrow-up' : 'mic'} size={20} color={CareerTheme.text} />
+      </AnimatedPressable>
+    </View>
   );
 }
 
@@ -534,18 +629,25 @@ function ConversationThread({
   onStartFocus: (turnIndex: number) => void;
   onSkipFocus: (turnIndex: number) => void;
 }) {
+  const themeVersion = useThemeVersion();
+  const styles = useMemo(() => createStyles(themeVersion), [themeVersion]);
   return (
     <View style={styles.thread}>
       {turns.map((turn, index) => (
         <View key={index} style={styles.threadTurn}>
-          <View style={styles.transcriptCard}>
-            <Text style={styles.transcriptLabel}>YOU</Text>
-            <Text style={styles.transcriptText}>{turn.transcript}</Text>
+          <View style={styles.userBubbleRow}>
+            <View style={styles.userBubble}>
+              <Text style={styles.userBubbleText}>{turn.transcript}</Text>
+            </View>
           </View>
-          <BlurView intensity={40} tint="dark" style={styles.responseCard}>
-            <Text style={styles.responseLabel}>ECHO</Text>
-            <Text style={styles.responseText}>{turn.echoResponse}</Text>
-          </BlurView>
+          <View style={styles.echoBubbleRow}>
+            <View style={styles.echoAvatar}>
+              <Ionicons name="pulse" size={16} color={CareerTheme.accent} />
+            </View>
+            <View style={styles.echoBubble}>
+              <Text style={styles.echoBubbleText}>{turn.echoResponse}</Text>
+            </View>
+          </View>
           {turn.nodeOffer?.status === 'pending' ? (
             <NodeOfferPrompt offer={turn.nodeOffer} onPin={() => onPinNode(index)} onSkip={() => onSkipNode(index)} />
           ) : turn.nodeOffer?.status === 'accepted' ? (
@@ -564,6 +666,8 @@ function ConversationThread({
 
 function FocusBlockPrompt({ state, onStart, onSkip }: { state: FocusPromptState; onStart: () => void; onSkip: () => void }) {
   const draftingPhrase = useLoadingPhrase(state.phase === 'drafting', FOCUS_PLAN_PHRASES);
+  const themeVersion = useThemeVersion();
+  const styles = useMemo(() => createStyles(themeVersion), [themeVersion]);
 
   if (state.phase === 'skipped') return null;
 
@@ -614,6 +718,8 @@ function FocusBlockPrompt({ state, onStart, onSkip }: { state: FocusPromptState;
 }
 
 function NodeOfferPrompt({ offer, onPin, onSkip }: { offer: NodeOffer; onPin: () => void; onSkip: () => void }) {
+  const themeVersion = useThemeVersion();
+  const styles = useMemo(() => createStyles(themeVersion), [themeVersion]);
   return (
     <View style={styles.offerCard}>
       <Text style={styles.offerTitle}>Pin this: {offer.label}</Text>
@@ -628,6 +734,8 @@ function NodeOfferPrompt({ offer, onPin, onSkip }: { offer: NodeOffer; onPin: ()
 }
 
 function ErrorState({ message, onRetry, onReset }: { message: string; onRetry?: () => void; onReset: () => void }) {
+  const themeVersion = useThemeVersion();
+  const styles = useMemo(() => createStyles(themeVersion), [themeVersion]);
   return (
     <View style={styles.errorCard}>
       <Text style={styles.errorText}>{message}</Text>
@@ -651,7 +759,12 @@ function formatFixtureDate(iso: string): string {
   return new Date(iso).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' });
 }
 
-const styles = StyleSheet.create({
+function titleForFixtureType(type: Fixture['type']): string {
+  return SESSION_TYPES.find((t) => t.id === type)?.label ?? 'Session';
+}
+
+function createStyles(_themeVersion: number) {
+  return StyleSheet.create({
   root: {
     flex: 1,
     backgroundColor: CareerTheme.background,
@@ -665,7 +778,12 @@ const styles = StyleSheet.create({
   content: {
     padding: Spacing.three,
     gap: Spacing.three,
-    paddingBottom: Spacing.six,
+    paddingBottom: Spacing.two,
+  },
+  bottomBar: {
+    paddingHorizontal: Spacing.three,
+    paddingTop: Spacing.two,
+    paddingBottom: Spacing.three,
   },
   plainText: {
     color: CareerTheme.text,
@@ -683,19 +801,92 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '600',
   },
-  // BlurView's "light" tint blurs whatever dark content sits behind it, so
-  // without an opaque-ish layer under the content it reads dull grey rather
-  // than genuinely light — same fix as every other light-glass card.
-  cardTint: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    backgroundColor: 'rgba(238,241,248,0.88)',
+  chatHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.two,
+    paddingHorizontal: Spacing.three,
+    paddingVertical: Spacing.two,
   },
-  status: {
-    marginBottom: Spacing.one,
+  chatHeaderIconButton: {
+    width: 36,
+    height: 36,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  chatHeaderTitleBlock: {
+    flex: 1,
+  },
+  chatHeaderTitle: {
+    color: CareerTheme.text,
+    fontSize: 20,
+    fontWeight: '800',
+  },
+  chatHeaderSubtitle: {
+    color: CareerTheme.textMuted,
+    fontSize: 12,
+    marginTop: 1,
+  },
+  introContainer: {
+    gap: Spacing.three,
+    paddingTop: Spacing.four,
+  },
+  introBadge: {
+    alignSelf: 'center',
+    width: 132,
+    height: 132,
+    borderRadius: 66,
+    borderWidth: 1.5,
+    borderColor: CareerTheme.accent,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: Spacing.two,
+  },
+  introCard: {
+    backgroundColor: CareerTheme.surface,
+    borderRadius: 18,
+    padding: Spacing.four,
+    gap: Spacing.one,
+  },
+  introTitle: {
+    color: CareerTheme.text,
+    fontSize: 19,
+    fontWeight: '800',
+  },
+  introBody: {
+    color: CareerTheme.textSecondary,
+    fontSize: 14,
+    lineHeight: 20,
+  },
+  introPrompt: {
+    color: CareerTheme.text,
+    fontSize: 17,
+    fontWeight: '800',
+    marginTop: Spacing.two,
+  },
+  starterRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.three,
+    backgroundColor: CareerTheme.surface,
+    borderRadius: 16,
+    paddingVertical: 16,
+    paddingHorizontal: Spacing.three,
+  },
+  starterIcon: {
+    width: 32,
+    height: 32,
+    borderRadius: 10,
+    borderWidth: 1.5,
+    borderColor: CareerTheme.accent,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  starterLabel: {
+    flex: 1,
+    color: CareerTheme.text,
+    fontSize: 16,
+    fontWeight: '700',
   },
   discardLink: {
     alignItems: 'center',
@@ -716,44 +907,35 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '700',
   },
-  composer: {
-    borderRadius: 22,
-    padding: Spacing.three,
-    gap: Spacing.two,
-    overflow: 'hidden',
-  },
-  composerInput: {
-    minHeight: 90,
-    maxHeight: 220,
-    fontSize: 16,
-    lineHeight: 22,
-    textAlignVertical: 'top',
-    color: Hub.cardInk,
-  },
-  composerActions: {
+  composerRow: {
     flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'flex-end',
+    alignItems: 'flex-end',
     gap: Spacing.two,
   },
-  micButton: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    backgroundColor: Hub.cardInk,
-    alignItems: 'center',
+  composerPill: {
+    flex: 1,
+    backgroundColor: CareerTheme.surface,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: CareerTheme.border,
+    borderRadius: 24,
+    paddingHorizontal: Spacing.three,
+    paddingVertical: 10,
+    minHeight: 48,
     justifyContent: 'center',
   },
-  micBody: {
-    width: 9,
-    height: 15,
-    borderRadius: 5,
-    backgroundColor: Hub.cardLight,
+  composerInput: {
+    maxHeight: 140,
+    fontSize: 15,
+    lineHeight: 20,
+    color: CareerTheme.text,
   },
-  sendButton: {
-    borderRadius: 22,
-    paddingVertical: Spacing.two,
-    paddingHorizontal: Spacing.four,
+  composerActionButton: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    backgroundColor: CareerTheme.selfBubble,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   recordingCard: {
     backgroundColor: CareerTheme.surface,
@@ -780,7 +962,7 @@ const styles = StyleSheet.create({
     width: 8,
     height: 8,
     borderRadius: 4,
-    backgroundColor: Hub.badgeRed,
+    backgroundColor: CategoryColor.red,
   },
   recordingStatusText: {
     color: CareerTheme.text,
@@ -809,40 +991,51 @@ const styles = StyleSheet.create({
   threadTurn: {
     gap: Spacing.two,
   },
-  transcriptCard: {
-    backgroundColor: CareerTheme.surface,
-    padding: Spacing.three,
-    borderRadius: 18,
-    gap: Spacing.one,
+  // Right-aligned, blue fill — the player's own voice. selfBubble is the one
+  // place blue is used brand-wide (see career-theme.ts).
+  userBubbleRow: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
   },
-  transcriptLabel: {
-    color: CareerTheme.textMuted,
-    fontSize: 11,
-    fontWeight: '800',
-    letterSpacing: 1,
+  userBubble: {
+    maxWidth: '82%',
+    backgroundColor: CareerTheme.selfBubble,
+    paddingVertical: 10,
+    paddingHorizontal: Spacing.three,
+    borderRadius: 20,
+    borderBottomRightRadius: 6,
   },
-  transcriptText: {
-    color: CareerTheme.text,
-    fontSize: 14,
-    lineHeight: 20,
+  userBubbleText: {
+    color: '#FFFFFF',
+    fontSize: 15,
+    lineHeight: 21,
   },
-  // Echo's own reply — the one card in the thread with a gold edge, so it
-  // reads as a distinct voice rather than another transcript bubble.
-  responseCard: {
-    padding: Spacing.three,
-    borderRadius: 18,
+  // Left-aligned, dark card, small gold-ringed avatar — Echo's voice.
+  echoBubbleRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-end',
     gap: Spacing.two,
-    overflow: 'hidden',
-    borderLeftWidth: 3,
-    borderLeftColor: CareerTheme.accent,
+    maxWidth: '88%',
   },
-  responseLabel: {
-    color: CareerTheme.accent,
-    fontSize: 11,
-    fontWeight: '900',
-    letterSpacing: 1,
+  echoAvatar: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    backgroundColor: CareerTheme.accentMuted,
+    borderWidth: 1,
+    borderColor: CareerTheme.accent,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  responseText: {
+  echoBubble: {
+    flex: 1,
+    backgroundColor: CareerTheme.surface,
+    paddingVertical: 10,
+    paddingHorizontal: Spacing.three,
+    borderRadius: 20,
+    borderBottomLeftRadius: 6,
+  },
+  echoBubbleText: {
     color: CareerTheme.text,
     fontSize: 15,
     lineHeight: 21,
@@ -853,7 +1046,7 @@ const styles = StyleSheet.create({
     borderRadius: 18,
     gap: Spacing.two,
     borderLeftWidth: 3,
-    borderLeftColor: Hub.badgeRed,
+    borderLeftColor: CategoryColor.red,
   },
   errorText: {
     color: CareerTheme.text,
@@ -913,4 +1106,5 @@ const styles = StyleSheet.create({
     fontSize: 13,
     lineHeight: 20,
   },
-});
+  });
+}
