@@ -1,59 +1,25 @@
-import { Ionicons } from '@expo/vector-icons';
-import { BlurView } from 'expo-blur';
-import { Tabs } from 'expo-router';
-import { StyleSheet } from 'react-native';
+import { Tabs } from 'expo-router/js-tabs';
 
-import { CareerTheme } from '@/constants/career-theme';
+import { FloatingTabBar } from '@/components/floating-tab-bar';
 
-// The one persistent, native-feeling nav surface in the app — translucent,
-// icon + label, gold active state, matching iOS's own tab bar. Everything
-// else (Fixtures, Account, Debrief, Recipe) stays reachable as pushed stack
-// screens from within these tabs — the same mix Apple's own apps use.
+// Five tabs, matching the reference exactly — Central, My Pro, Mind Map,
+// Fixtures, Account. Debrief/Echo Chat, Add Fixture, Flow Recipe, and
+// Pre-Match Reset stay reachable as pushed stack screens from within these
+// tabs (entry points live on Central and My Pro), the same mix Apple's own
+// apps use.
+//
+// tabBar is fully custom (see floating-tab-bar.tsx — Strava's floating-pill
+// bottom nav, reproduced structurally), so per-screen tabBarIcon/tint
+// options aren't used here; FloatingTabBar owns its own icon map and reads
+// each screen's `title` directly for its label.
 export default function TabsLayout() {
   return (
-    <Tabs
-      screenOptions={{
-        headerShown: false,
-        tabBarActiveTintColor: CareerTheme.accent,
-        tabBarInactiveTintColor: CareerTheme.textSecondary,
-        tabBarStyle: {
-          backgroundColor: 'transparent',
-          borderTopColor: CareerTheme.border,
-          borderTopWidth: StyleSheet.hairlineWidth,
-        },
-        tabBarBackground: () => <BlurView tint="dark" intensity={80} style={StyleSheet.absoluteFill} />,
-        tabBarLabelStyle: {
-          fontSize: 11,
-          fontWeight: '700',
-        },
-      }}>
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Central',
-          tabBarIcon: ({ color, size, focused }) => (
-            <Ionicons name={focused ? 'home' : 'home-outline'} size={size} color={color} />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="my-pro"
-        options={{
-          title: 'My Pro',
-          tabBarIcon: ({ color, size, focused }) => (
-            <Ionicons name={focused ? 'person' : 'person-outline'} size={size} color={color} />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="mind-map"
-        options={{
-          title: 'Mind Map',
-          tabBarIcon: ({ color, size, focused }) => (
-            <Ionicons name={focused ? 'git-network' : 'git-network-outline'} size={size} color={color} />
-          ),
-        }}
-      />
+    <Tabs tabBar={(props) => <FloatingTabBar {...props} />} screenOptions={{ headerShown: false }}>
+      <Tabs.Screen name="index" options={{ title: 'Central' }} />
+      <Tabs.Screen name="my-pro" options={{ title: 'My Pro' }} />
+      <Tabs.Screen name="mind-map" options={{ title: 'Mind Map' }} />
+      <Tabs.Screen name="fixtures" options={{ title: 'Fixtures' }} />
+      <Tabs.Screen name="account" options={{ title: 'Account' }} />
     </Tabs>
   );
 }
