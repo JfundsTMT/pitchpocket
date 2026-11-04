@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { CareerTheme } from '@/constants/career-theme';
+import { useThemeVersion } from '@/providers/theme-context';
 
 type AudioWaveformProps = {
   // dB level from expo-audio's recorder state (isMeteringEnabled required on
@@ -19,9 +20,14 @@ const MAX_BAR_HEIGHT = 36;
 
 export function AudioWaveform({ metering, active }: AudioWaveformProps) {
   const [levels, setLevels] = useState<number[]>(() => Array(BAR_COUNT).fill(0));
+  const themeVersion = useThemeVersion();
+  const styles = useMemo(() => createStyles(themeVersion), [themeVersion]);
 
   useEffect(() => {
     if (!active) {
+      // Resetting to flat bars when recording stops is a legitimate
+      // external-state sync, not render-derivable.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setLevels(Array(BAR_COUNT).fill(0));
       return;
     }
@@ -42,17 +48,19 @@ export function AudioWaveform({ metering, active }: AudioWaveformProps) {
   );
 }
 
-const styles = StyleSheet.create({
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 3,
-    height: MAX_BAR_HEIGHT,
-  },
-  bar: {
-    width: 3,
-    borderRadius: 2,
-    backgroundColor: CareerTheme.accent,
-  },
-});
+function createStyles(_themeVersion: number) {
+  return StyleSheet.create({
+    row: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: 3,
+      height: MAX_BAR_HEIGHT,
+    },
+    bar: {
+      width: 3,
+      borderRadius: 2,
+      backgroundColor: CareerTheme.accent,
+    },
+  });
+}
