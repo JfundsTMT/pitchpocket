@@ -7,6 +7,11 @@ import { Motion } from '@/constants/motion';
 const AnimatedPressableBase = Animated.createAnimatedComponent(Pressable);
 
 type AnimatedPressableProps = Omit<PressableProps, 'style'> & {
+  // Plain styles only by type — a useAnimatedStyle() result can still be
+  // passed (PrimaryButton's disabled fade, SegmentedPills' selection
+  // colour both do), cast to ViewStyle at the call site: Reanimated's
+  // AnimatedStyleHandle<T> is invariant in T, so it won't structurally
+  // widen to ViewStyle on its own even though its shape is valid.
   style?: StyleProp<ViewStyle>;
 };
 
