@@ -41,8 +41,17 @@ export function SegmentedPills<T extends string>({ options, value, onChange }: S
 // A selection change is a status change, not a gesture — it eases between
 // the two states rather than springing, per the design skill's guidance
 // against instant colour jumps (the same reasoning as the dark/light
-// theme-change note). `_themeVersion` forces the worklet's CareerTheme
-// reads to refresh when the live theme toggles.
+// theme-change note).
+//
+// Critical: never reference CareerTheme itself inside a useAnimatedStyle
+// worklet. Reanimated converts any object a worklet closes over into an
+// immutable "Shareable" on native (not on web, which has no such step) —
+// and per Reanimated's own docs, once *any* property of an object is read
+// inside a worklet, the *entire* object is frozen, not just that property.
+// Since CareerTheme is one object mutated by applyThemeMode() and read by
+// styles across the whole app, a single worklet touching it silently broke
+// theme switching everywhere. Read the colours as plain strings in the
+// component body instead, so only primitives ever cross into the worklet.
 function Pill({
   label,
   selected,
@@ -56,6 +65,10 @@ function Pill({
 }) {
   const themeVersion = useThemeVersion();
   const progress = useSharedValue(selected ? 1 : 0);
+  const pillOffColor = CareerTheme.surface;
+  const pillOnColor = CareerTheme.accent;
+  const labelOffColor = CareerTheme.textSecondary;
+  const labelOnColor = CareerTheme.accentText;
 
   useEffect(() => {
     progress.value = withTiming(selected ? 1 : 0, { duration: 180 });
@@ -63,15 +76,15 @@ function Pill({
 
   const animatedPill = useAnimatedStyle(
     () => ({
-      backgroundColor: interpolateColor(progress.value, [0, 1], [CareerTheme.surface, CareerTheme.accent]),
+      backgroundColor: interpolateColor(progress.value, [0, 1], [pillOffColor, pillOnColor]),
     }),
-    [themeVersion],
+    [themeVersion, pillOffColor, pillOnColor],
   ) as unknown as ViewStyle;
   const animatedLabel = useAnimatedStyle(
     () => ({
-      color: interpolateColor(progress.value, [0, 1], [CareerTheme.textSecondary, CareerTheme.accentText]),
+      color: interpolateColor(progress.value, [0, 1], [labelOffColor, labelOnColor]),
     }),
-    [themeVersion],
+    [themeVersion, labelOffColor, labelOnColor],
   );
 
   return (
