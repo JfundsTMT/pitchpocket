@@ -1,0 +1,1350 @@
+{
+  "schema_version": 1,
+  "generated_from": "docs/implementation/README.md register labels + manual area mapping (Claude Code, 2026-12-24)",
+  "status_meaning": "register_status/category are historical stakeholder labels. code_verified is false for every plan until an implementation audit checks the code. code_to_audit lists files to inspect, not proof of implementation.",
+  "categories": {
+    "reported_built_unverified": "Reported built; not verified against code",
+    "partially_built_unverified": "Reported partially built; not verified",
+    "needs_verification": "Unclear whether anything exists",
+    "agreed_design": "Direction agreed; not implemented by default",
+    "unfinished_knowledge_work": "Knowledge design still in progress (knowledge-workspace)",
+    "planned": "Planned engineering capability; not started by default",
+    "needs_stakeholder_approval": "Future exploration; requires founder approval before any work"
+  },
+  "precedence": "Live Echo behaviour: docs/echo-framework.md (F-06). Football knowledge: knowledge-workspace/knowledge (canonical node.json files). Decisions: knowledge-workspace/vision/DECISIONS.md.",
+  "plans": [
+    {
+      "plan_id": "P-01",
+      "title": "Voice and text conversations",
+      "area": "echo_core_intelligence",
+      "file": "docs/implementation/echo_core_intelligence/01_voice_and_text_conversations.md",
+      "register_status": "Reported built",
+      "category": "reported_built_unverified",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/intelligence/ECHO_AND_MASTERY.md",
+        "knowledge-workspace/intelligence/echo/README.md",
+        "knowledge-workspace/vision/PRODUCT_VISION.md"
+      ],
+      "live_authority": [
+        "docs/echo-framework.md"
+      ],
+      "code_to_audit": [
+        "src/features/debrief/debrief-screen.tsx",
+        "server/api/transcribe.ts",
+        "server/api/speech.ts"
+      ],
+      "screens": [
+        "PitchPocket_15_Screens_Claude_Code_Pack/08_Echo_Chat_PROMPT.md"
+      ],
+      "decisions": []
+    },
+    {
+      "plan_id": "P-02",
+      "title": "Multi-turn football investigations",
+      "area": "echo_core_intelligence",
+      "file": "docs/implementation/echo_core_intelligence/02_multi_turn_football_investigations.md",
+      "register_status": "Reported built",
+      "category": "reported_built_unverified",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/intelligence/ECHO_AND_MASTERY.md",
+        "knowledge-workspace/intelligence/echo/README.md",
+        "knowledge-workspace/vision/PRODUCT_VISION.md"
+      ],
+      "live_authority": [
+        "docs/echo-framework.md"
+      ],
+      "code_to_audit": [
+        "server/api/debrief-response.ts",
+        "server/lib/echo-prompt.ts",
+        "src/features/debrief/debrief-screen.tsx"
+      ],
+      "screens": [],
+      "decisions": []
+    },
+    {
+      "plan_id": "P-03",
+      "title": "Persistent player memory",
+      "area": "echo_core_intelligence",
+      "file": "docs/implementation/echo_core_intelligence/03_persistent_player_memory.md",
+      "register_status": "Reported built",
+      "category": "reported_built_unverified",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/intelligence/ECHO_AND_MASTERY.md",
+        "knowledge-workspace/intelligence/echo/README.md",
+        "knowledge-workspace/vision/PRODUCT_VISION.md"
+      ],
+      "live_authority": [
+        "docs/echo-framework.md"
+      ],
+      "code_to_audit": [
+        "src/lib/player-memory.ts",
+        "server/api/update-memory.ts",
+        "server/api/summarize-debrief.ts",
+        "src/lib/debrief-history.ts"
+      ],
+      "screens": [],
+      "decisions": []
+    },
+    {
+      "plan_id": "P-04",
+      "title": "Structured football experience extraction",
+      "area": "echo_core_intelligence",
+      "file": "docs/implementation/echo_core_intelligence/04_structured_football_experience_extraction.md",
+      "register_status": "Needs verification",
+      "category": "needs_verification",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/intelligence/ECHO_AND_MASTERY.md",
+        "knowledge-workspace/intelligence/echo/README.md",
+        "knowledge-workspace/vision/PRODUCT_VISION.md"
+      ],
+      "live_authority": [
+        "docs/echo-framework.md"
+      ],
+      "code_to_audit": [
+        "server/api/summarize-debrief.ts"
+      ],
+      "screens": [],
+      "decisions": []
+    },
+    {
+      "plan_id": "P-05",
+      "title": "Evidence-backed pattern recognition",
+      "area": "echo_core_intelligence",
+      "file": "docs/implementation/echo_core_intelligence/05_evidence_backed_pattern_recognition.md",
+      "register_status": "Needs verification",
+      "category": "needs_verification",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/intelligence/ECHO_AND_MASTERY.md",
+        "knowledge-workspace/intelligence/echo/README.md",
+        "knowledge-workspace/vision/PRODUCT_VISION.md"
+      ],
+      "live_authority": [
+        "docs/echo-framework.md"
+      ],
+      "code_to_audit": [
+        "server/api/summarize-debrief.ts",
+        "server/lib/echo-prompt.ts"
+      ],
+      "screens": [],
+      "decisions": []
+    },
+    {
+      "plan_id": "P-06",
+      "title": "Targeted follow-up question selection",
+      "area": "echo_core_intelligence",
+      "file": "docs/implementation/echo_core_intelligence/06_targeted_follow_up_question_selection.md",
+      "register_status": "Needs verification",
+      "category": "needs_verification",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/intelligence/ECHO_AND_MASTERY.md",
+        "knowledge-workspace/intelligence/echo/README.md",
+        "knowledge-workspace/vision/PRODUCT_VISION.md"
+      ],
+      "live_authority": [
+        "docs/echo-framework.md"
+      ],
+      "code_to_audit": [
+        "server/api/debrief-response.ts",
+        "server/lib/echo-prompt.ts",
+        "src/features/debrief/debrief-screen.tsx"
+      ],
+      "screens": [],
+      "decisions": []
+    },
+    {
+      "plan_id": "P-07",
+      "title": "Hypothesis generation and testing",
+      "area": "echo_core_intelligence",
+      "file": "docs/implementation/echo_core_intelligence/07_hypothesis_generation_and_testing.md",
+      "register_status": "Agreed",
+      "category": "agreed_design",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/intelligence/ECHO_AND_MASTERY.md",
+        "knowledge-workspace/intelligence/echo/README.md",
+        "knowledge-workspace/vision/PRODUCT_VISION.md"
+      ],
+      "live_authority": [
+        "docs/echo-framework.md"
+      ],
+      "code_to_audit": [
+        "server/api/debrief-response.ts",
+        "server/lib/echo-prompt.ts",
+        "src/features/debrief/debrief-screen.tsx"
+      ],
+      "screens": [],
+      "decisions": []
+    },
+    {
+      "plan_id": "P-08",
+      "title": "Recognition of uncertainty",
+      "area": "echo_core_intelligence",
+      "file": "docs/implementation/echo_core_intelligence/08_recognition_of_uncertainty.md",
+      "register_status": "Agreed",
+      "category": "agreed_design",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/intelligence/ECHO_AND_MASTERY.md",
+        "knowledge-workspace/intelligence/echo/README.md",
+        "knowledge-workspace/vision/PRODUCT_VISION.md"
+      ],
+      "live_authority": [
+        "docs/echo-framework.md"
+      ],
+      "code_to_audit": [
+        "server/api/debrief-response.ts",
+        "server/lib/echo-prompt.ts",
+        "src/features/debrief/debrief-screen.tsx"
+      ],
+      "screens": [],
+      "decisions": []
+    },
+    {
+      "plan_id": "P-09",
+      "title": "Player corrections and confirmations",
+      "area": "echo_core_intelligence",
+      "file": "docs/implementation/echo_core_intelligence/09_player_corrections_and_confirmations.md",
+      "register_status": "Agreed",
+      "category": "agreed_design",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/intelligence/ECHO_AND_MASTERY.md",
+        "knowledge-workspace/intelligence/echo/README.md",
+        "knowledge-workspace/vision/PRODUCT_VISION.md"
+      ],
+      "live_authority": [
+        "docs/echo-framework.md"
+      ],
+      "code_to_audit": [
+        "server/api/debrief-response.ts",
+        "server/lib/echo-prompt.ts",
+        "src/features/debrief/debrief-screen.tsx"
+      ],
+      "screens": [],
+      "decisions": []
+    },
+    {
+      "plan_id": "P-10",
+      "title": "Practical development actions",
+      "area": "echo_core_intelligence",
+      "file": "docs/implementation/echo_core_intelligence/10_practical_development_actions.md",
+      "register_status": "Partially built",
+      "category": "partially_built_unverified",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/intelligence/ECHO_AND_MASTERY.md",
+        "knowledge-workspace/intelligence/echo/README.md",
+        "knowledge-workspace/vision/PRODUCT_VISION.md",
+        "knowledge-workspace/development/implementation/PRACTICAL_DEVELOPMENT_ACTIONS.md",
+        "knowledge-workspace/development/implementation/PRACTICAL_DEVELOPMENT_ACTIONS_HIGH_LEVEL.md"
+      ],
+      "live_authority": [
+        "docs/echo-framework.md"
+      ],
+      "code_to_audit": [
+        "src/lib/focus-blocks.ts",
+        "server/api/focus-plan.ts"
+      ],
+      "screens": [],
+      "decisions": []
+    },
+    {
+      "plan_id": "P-11",
+      "title": "Reviewing actions after future sessions",
+      "area": "echo_core_intelligence",
+      "file": "docs/implementation/echo_core_intelligence/11_reviewing_actions_after_future_sessions.md",
+      "register_status": "Needs verification",
+      "category": "needs_verification",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/intelligence/ECHO_AND_MASTERY.md",
+        "knowledge-workspace/intelligence/echo/README.md",
+        "knowledge-workspace/vision/PRODUCT_VISION.md",
+        "knowledge-workspace/development/implementation/PRACTICAL_DEVELOPMENT_ACTIONS.md"
+      ],
+      "live_authority": [
+        "docs/echo-framework.md"
+      ],
+      "code_to_audit": [
+        "src/lib/focus-blocks.ts"
+      ],
+      "screens": [],
+      "decisions": []
+    },
+    {
+      "plan_id": "P-12",
+      "title": "Knowledge-guided conversation",
+      "area": "echo_conversational_behaviour",
+      "file": "docs/implementation/echo_conversational_behaviour/12_knowledge_guided_conversation.md",
+      "register_status": "Agreed",
+      "category": "agreed_design",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/intelligence/ECHO_AND_MASTERY.md",
+        "knowledge-workspace/intelligence/echo/README.md",
+        "knowledge-workspace/development/EVALUATION.md",
+        "knowledge-workspace/knowledge/node.json",
+        "knowledge-workspace/tools/kb.py"
+      ],
+      "live_authority": [
+        "docs/echo-framework.md"
+      ],
+      "code_to_audit": [
+        "server/lib/echo-prompt.ts",
+        "server/api/debrief-response.ts"
+      ],
+      "screens": [],
+      "decisions": []
+    },
+    {
+      "plan_id": "P-13",
+      "title": "Purposeful Curiosity",
+      "area": "echo_conversational_behaviour",
+      "file": "docs/implementation/echo_conversational_behaviour/13_purposeful_curiosity.md",
+      "register_status": "Agreed",
+      "category": "agreed_design",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/intelligence/ECHO_AND_MASTERY.md",
+        "knowledge-workspace/intelligence/echo/README.md",
+        "knowledge-workspace/development/EVALUATION.md"
+      ],
+      "live_authority": [
+        "docs/echo-framework.md"
+      ],
+      "code_to_audit": [
+        "server/lib/echo-prompt.ts",
+        "server/api/debrief-response.ts"
+      ],
+      "screens": [],
+      "decisions": []
+    },
+    {
+      "plan_id": "P-14",
+      "title": "Adaptive Explanatory Questioning",
+      "area": "echo_conversational_behaviour",
+      "file": "docs/implementation/echo_conversational_behaviour/14_adaptive_explanatory_questioning.md",
+      "register_status": "Agreed",
+      "category": "agreed_design",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/intelligence/ECHO_AND_MASTERY.md",
+        "knowledge-workspace/intelligence/echo/README.md",
+        "knowledge-workspace/development/EVALUATION.md"
+      ],
+      "live_authority": [
+        "docs/echo-framework.md"
+      ],
+      "code_to_audit": [
+        "server/lib/echo-prompt.ts",
+        "server/api/debrief-response.ts"
+      ],
+      "screens": [],
+      "decisions": []
+    },
+    {
+      "plan_id": "P-15",
+      "title": "Adaptive Visual Explanation",
+      "area": "echo_conversational_behaviour",
+      "file": "docs/implementation/echo_conversational_behaviour/15_adaptive_visual_explanation.md",
+      "register_status": "Agreed",
+      "category": "agreed_design",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/intelligence/ECHO_AND_MASTERY.md",
+        "knowledge-workspace/intelligence/echo/README.md",
+        "knowledge-workspace/development/EVALUATION.md"
+      ],
+      "live_authority": [
+        "docs/echo-framework.md"
+      ],
+      "code_to_audit": [
+        "server/lib/echo-prompt.ts",
+        "server/api/debrief-response.ts"
+      ],
+      "screens": [],
+      "decisions": []
+    },
+    {
+      "plan_id": "P-16",
+      "title": "Encouraging honest reflection without judgement",
+      "area": "echo_conversational_behaviour",
+      "file": "docs/implementation/echo_conversational_behaviour/16_encouraging_honest_reflection_without_judgement.md",
+      "register_status": "Agreed",
+      "category": "agreed_design",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/intelligence/ECHO_AND_MASTERY.md",
+        "knowledge-workspace/intelligence/echo/README.md",
+        "knowledge-workspace/development/EVALUATION.md"
+      ],
+      "live_authority": [
+        "docs/echo-framework.md"
+      ],
+      "code_to_audit": [
+        "server/lib/echo-prompt.ts",
+        "server/api/debrief-response.ts"
+      ],
+      "screens": [],
+      "decisions": []
+    },
+    {
+      "plan_id": "P-17",
+      "title": "Distinguishing player beliefs from evidence",
+      "area": "echo_conversational_behaviour",
+      "file": "docs/implementation/echo_conversational_behaviour/17_distinguishing_player_beliefs_from_evidence.md",
+      "register_status": "Agreed",
+      "category": "agreed_design",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/intelligence/ECHO_AND_MASTERY.md",
+        "knowledge-workspace/intelligence/echo/README.md",
+        "knowledge-workspace/development/EVALUATION.md"
+      ],
+      "live_authority": [
+        "docs/echo-framework.md"
+      ],
+      "code_to_audit": [
+        "server/lib/echo-prompt.ts",
+        "server/api/debrief-response.ts"
+      ],
+      "screens": [],
+      "decisions": []
+    },
+    {
+      "plan_id": "P-18",
+      "title": "Explaining why questions are relevant",
+      "area": "echo_conversational_behaviour",
+      "file": "docs/implementation/echo_conversational_behaviour/18_explaining_why_questions_are_relevant.md",
+      "register_status": "Agreed",
+      "category": "agreed_design",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/intelligence/ECHO_AND_MASTERY.md",
+        "knowledge-workspace/intelligence/echo/README.md",
+        "knowledge-workspace/development/EVALUATION.md"
+      ],
+      "live_authority": [
+        "docs/echo-framework.md"
+      ],
+      "code_to_audit": [
+        "server/lib/echo-prompt.ts",
+        "server/api/debrief-response.ts"
+      ],
+      "screens": [],
+      "decisions": []
+    },
+    {
+      "plan_id": "P-19",
+      "title": "Recognising when to stop asking questions",
+      "area": "echo_conversational_behaviour",
+      "file": "docs/implementation/echo_conversational_behaviour/19_recognising_when_to_stop_asking_questions.md",
+      "register_status": "Agreed",
+      "category": "agreed_design",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/intelligence/ECHO_AND_MASTERY.md",
+        "knowledge-workspace/intelligence/echo/README.md",
+        "knowledge-workspace/development/EVALUATION.md"
+      ],
+      "live_authority": [
+        "docs/echo-framework.md"
+      ],
+      "code_to_audit": [
+        "server/lib/echo-prompt.ts",
+        "server/api/debrief-response.ts"
+      ],
+      "screens": [],
+      "decisions": []
+    },
+    {
+      "plan_id": "P-20",
+      "title": "Adapting to the player's football understanding",
+      "area": "echo_conversational_behaviour",
+      "file": "docs/implementation/echo_conversational_behaviour/20_adapting_to_the_player_s_football_understanding.md",
+      "register_status": "Agreed",
+      "category": "agreed_design",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/intelligence/ECHO_AND_MASTERY.md",
+        "knowledge-workspace/intelligence/echo/README.md",
+        "knowledge-workspace/development/EVALUATION.md"
+      ],
+      "live_authority": [
+        "docs/echo-framework.md"
+      ],
+      "code_to_audit": [
+        "server/lib/echo-prompt.ts",
+        "server/api/debrief-response.ts"
+      ],
+      "screens": [],
+      "decisions": []
+    },
+    {
+      "plan_id": "P-21",
+      "title": "Unified Football Knowledge Pyramid",
+      "area": "football_knowledge_system",
+      "file": "docs/implementation/football_knowledge_system/21_unified_football_knowledge_pyramid.md",
+      "register_status": "In design",
+      "category": "unfinished_knowledge_work",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/knowledge/node.json",
+        "knowledge-workspace/vision/KNOWLEDGE_STANDARD.md",
+        "knowledge-workspace/relationships/cross_links.json",
+        "knowledge-workspace/sources/sources.json",
+        "knowledge-workspace/tools/kb.py"
+      ],
+      "live_authority": [],
+      "code_to_audit": [],
+      "screens": [],
+      "decisions": []
+    },
+    {
+      "plan_id": "P-22",
+      "title": "Six major football knowledge domains",
+      "area": "football_knowledge_system",
+      "file": "docs/implementation/football_knowledge_system/22_six_major_football_knowledge_domains.md",
+      "register_status": "In design",
+      "category": "unfinished_knowledge_work",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/knowledge/node.json",
+        "knowledge-workspace/vision/KNOWLEDGE_STANDARD.md",
+        "knowledge-workspace/relationships/cross_links.json",
+        "knowledge-workspace/sources/sources.json",
+        "knowledge-workspace/tools/kb.py"
+      ],
+      "live_authority": [],
+      "code_to_audit": [],
+      "screens": [],
+      "decisions": []
+    },
+    {
+      "plan_id": "P-23",
+      "title": "Detailed concept definitions and boundaries",
+      "area": "football_knowledge_system",
+      "file": "docs/implementation/football_knowledge_system/23_detailed_concept_definitions_and_boundaries.md",
+      "register_status": "In design",
+      "category": "unfinished_knowledge_work",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/knowledge/node.json",
+        "knowledge-workspace/vision/KNOWLEDGE_STANDARD.md",
+        "knowledge-workspace/relationships/cross_links.json",
+        "knowledge-workspace/sources/sources.json",
+        "knowledge-workspace/tools/kb.py"
+      ],
+      "live_authority": [],
+      "code_to_audit": [],
+      "screens": [],
+      "decisions": []
+    },
+    {
+      "plan_id": "P-24",
+      "title": "Typed cross-domain relationships",
+      "area": "football_knowledge_system",
+      "file": "docs/implementation/football_knowledge_system/24_typed_cross_domain_relationships.md",
+      "register_status": "Planned",
+      "category": "unfinished_knowledge_work",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/knowledge/node.json",
+        "knowledge-workspace/vision/KNOWLEDGE_STANDARD.md",
+        "knowledge-workspace/relationships/cross_links.json",
+        "knowledge-workspace/sources/sources.json",
+        "knowledge-workspace/tools/kb.py"
+      ],
+      "live_authority": [],
+      "code_to_audit": [],
+      "screens": [],
+      "decisions": []
+    },
+    {
+      "plan_id": "P-25",
+      "title": "Shared knowledge across Echo, Mind Map and Mastery",
+      "area": "football_knowledge_system",
+      "file": "docs/implementation/football_knowledge_system/25_shared_knowledge_across_echo_mind_map_and_mastery.md",
+      "register_status": "Agreed",
+      "category": "agreed_design",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/knowledge/node.json",
+        "knowledge-workspace/vision/KNOWLEDGE_STANDARD.md",
+        "knowledge-workspace/relationships/cross_links.json",
+        "knowledge-workspace/sources/sources.json",
+        "knowledge-workspace/tools/kb.py"
+      ],
+      "live_authority": [],
+      "code_to_audit": [],
+      "screens": [],
+      "decisions": []
+    },
+    {
+      "plan_id": "P-26",
+      "title": "Structured player-specific evidence",
+      "area": "football_knowledge_system",
+      "file": "docs/implementation/football_knowledge_system/26_structured_player_specific_evidence.md",
+      "register_status": "Needs verification",
+      "category": "needs_verification",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/knowledge/node.json",
+        "knowledge-workspace/vision/KNOWLEDGE_STANDARD.md",
+        "knowledge-workspace/relationships/cross_links.json",
+        "knowledge-workspace/sources/sources.json",
+        "knowledge-workspace/tools/kb.py",
+        "knowledge-workspace/intelligence/ECHO_AND_MASTERY.md"
+      ],
+      "live_authority": [],
+      "code_to_audit": [
+        "src/lib/player-memory.ts",
+        "supabase/schema.sql"
+      ],
+      "screens": [],
+      "decisions": [
+        "F-04"
+      ]
+    },
+    {
+      "plan_id": "P-27",
+      "title": "Emerging patterns and conflicting evidence",
+      "area": "football_knowledge_system",
+      "file": "docs/implementation/football_knowledge_system/27_emerging_patterns_and_conflicting_evidence.md",
+      "register_status": "Agreed",
+      "category": "agreed_design",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/knowledge/node.json",
+        "knowledge-workspace/vision/KNOWLEDGE_STANDARD.md",
+        "knowledge-workspace/relationships/cross_links.json",
+        "knowledge-workspace/sources/sources.json",
+        "knowledge-workspace/tools/kb.py",
+        "knowledge-workspace/intelligence/ECHO_AND_MASTERY.md"
+      ],
+      "live_authority": [],
+      "code_to_audit": [
+        "src/lib/player-memory.ts"
+      ],
+      "screens": [],
+      "decisions": []
+    },
+    {
+      "plan_id": "P-28",
+      "title": "Master Player Map",
+      "area": "mind_map",
+      "file": "docs/implementation/mind_map/28_master_player_map.md",
+      "register_status": "Agreed",
+      "category": "agreed_design",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/vision/PRODUCT_VISION.md",
+        "knowledge-workspace/knowledge/node.json",
+        "knowledge-workspace/relationships/cross_links.json"
+      ],
+      "live_authority": [
+        "CLAUDE.md"
+      ],
+      "code_to_audit": [
+        "src/features/mind-map/master-map-screen.tsx",
+        "src/features/mind-map/mind-map-categories.ts",
+        "src/lib/mind-map-nodes.ts"
+      ],
+      "screens": [
+        "PitchPocket_15_Screens_Claude_Code_Pack/12_Mind_Map_PROMPT.md"
+      ],
+      "decisions": [
+        "F-04"
+      ]
+    },
+    {
+      "plan_id": "P-29",
+      "title": "Individual concept subgraphs",
+      "area": "mind_map",
+      "file": "docs/implementation/mind_map/29_individual_concept_subgraphs.md",
+      "register_status": "Agreed",
+      "category": "agreed_design",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/vision/PRODUCT_VISION.md",
+        "knowledge-workspace/knowledge/node.json",
+        "knowledge-workspace/relationships/cross_links.json"
+      ],
+      "live_authority": [
+        "CLAUDE.md"
+      ],
+      "code_to_audit": [
+        "src/features/mind-map/master-map-screen.tsx",
+        "src/features/mind-map/mind-map-categories.ts",
+        "src/lib/mind-map-nodes.ts"
+      ],
+      "screens": [
+        "PitchPocket_15_Screens_Claude_Code_Pack/12_Mind_Map_PROMPT.md"
+      ],
+      "decisions": [
+        "F-04"
+      ]
+    },
+    {
+      "plan_id": "P-30",
+      "title": "Obsidian-style interactive graph",
+      "area": "mind_map",
+      "file": "docs/implementation/mind_map/30_obsidian_style_interactive_graph.md",
+      "register_status": "Agreed",
+      "category": "agreed_design",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/vision/PRODUCT_VISION.md",
+        "knowledge-workspace/knowledge/node.json",
+        "knowledge-workspace/relationships/cross_links.json"
+      ],
+      "live_authority": [
+        "CLAUDE.md"
+      ],
+      "code_to_audit": [
+        "src/features/mind-map/master-map-screen.tsx",
+        "src/features/mind-map/mind-map-categories.ts",
+        "src/lib/mind-map-nodes.ts"
+      ],
+      "screens": [
+        "PitchPocket_15_Screens_Claude_Code_Pack/12_Mind_Map_PROMPT.md"
+      ],
+      "decisions": [
+        "F-04"
+      ]
+    },
+    {
+      "plan_id": "P-31",
+      "title": "Insight List view",
+      "area": "mind_map",
+      "file": "docs/implementation/mind_map/31_insight_list_view.md",
+      "register_status": "Agreed",
+      "category": "agreed_design",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/vision/PRODUCT_VISION.md",
+        "knowledge-workspace/knowledge/node.json",
+        "knowledge-workspace/relationships/cross_links.json"
+      ],
+      "live_authority": [
+        "CLAUDE.md"
+      ],
+      "code_to_audit": [
+        "src/features/mind-map/master-map-screen.tsx",
+        "src/features/mind-map/mind-map-categories.ts",
+        "src/lib/mind-map-nodes.ts"
+      ],
+      "screens": [
+        "PitchPocket_15_Screens_Claude_Code_Pack/12_Mind_Map_PROMPT.md"
+      ],
+      "decisions": [
+        "F-04"
+      ]
+    },
+    {
+      "plan_id": "P-32",
+      "title": "Structured but unpopulated new-player map",
+      "area": "mind_map",
+      "file": "docs/implementation/mind_map/32_structured_but_unpopulated_new_player_map.md",
+      "register_status": "Agreed",
+      "category": "agreed_design",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/vision/PRODUCT_VISION.md",
+        "knowledge-workspace/knowledge/node.json",
+        "knowledge-workspace/relationships/cross_links.json"
+      ],
+      "live_authority": [
+        "CLAUDE.md"
+      ],
+      "code_to_audit": [
+        "src/features/mind-map/master-map-screen.tsx",
+        "src/features/mind-map/mind-map-categories.ts",
+        "src/lib/mind-map-nodes.ts"
+      ],
+      "screens": [
+        "PitchPocket_15_Screens_Claude_Code_Pack/12_Mind_Map_PROMPT.md"
+      ],
+      "decisions": [
+        "F-04"
+      ]
+    },
+    {
+      "plan_id": "P-33",
+      "title": "Echo-generated node suggestions",
+      "area": "mind_map",
+      "file": "docs/implementation/mind_map/33_echo_generated_node_suggestions.md",
+      "register_status": "Reported built",
+      "category": "reported_built_unverified",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/vision/PRODUCT_VISION.md",
+        "knowledge-workspace/knowledge/node.json",
+        "knowledge-workspace/relationships/cross_links.json"
+      ],
+      "live_authority": [
+        "CLAUDE.md"
+      ],
+      "code_to_audit": [
+        "server/api/debrief-response.ts",
+        "src/lib/mind-map-nodes.ts"
+      ],
+      "screens": [
+        "PitchPocket_15_Screens_Claude_Code_Pack/12_Mind_Map_PROMPT.md"
+      ],
+      "decisions": [
+        "F-04"
+      ]
+    },
+    {
+      "plan_id": "P-34",
+      "title": "Evidence linked to individual insights",
+      "area": "mind_map",
+      "file": "docs/implementation/mind_map/34_evidence_linked_to_individual_insights.md",
+      "register_status": "Needs verification",
+      "category": "needs_verification",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/vision/PRODUCT_VISION.md",
+        "knowledge-workspace/knowledge/node.json",
+        "knowledge-workspace/relationships/cross_links.json"
+      ],
+      "live_authority": [
+        "CLAUDE.md"
+      ],
+      "code_to_audit": [
+        "src/features/mind-map/master-map-screen.tsx",
+        "src/features/mind-map/mind-map-categories.ts",
+        "src/lib/mind-map-nodes.ts"
+      ],
+      "screens": [
+        "PitchPocket_15_Screens_Claude_Code_Pack/12_Mind_Map_PROMPT.md"
+      ],
+      "decisions": [
+        "F-04"
+      ]
+    },
+    {
+      "plan_id": "P-35",
+      "title": "Temporary investigation maps",
+      "area": "mind_map",
+      "file": "docs/implementation/mind_map/35_temporary_investigation_maps.md",
+      "register_status": "Agreed",
+      "category": "agreed_design",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/vision/PRODUCT_VISION.md",
+        "knowledge-workspace/knowledge/node.json",
+        "knowledge-workspace/relationships/cross_links.json"
+      ],
+      "live_authority": [
+        "CLAUDE.md"
+      ],
+      "code_to_audit": [
+        "src/features/mind-map/master-map-screen.tsx",
+        "src/features/mind-map/mind-map-categories.ts",
+        "src/lib/mind-map-nodes.ts"
+      ],
+      "screens": [
+        "PitchPocket_15_Screens_Claude_Code_Pack/12_Mind_Map_PROMPT.md"
+      ],
+      "decisions": [
+        "F-04"
+      ]
+    },
+    {
+      "plan_id": "P-36",
+      "title": "Evolving player knowledge over time",
+      "area": "mind_map",
+      "file": "docs/implementation/mind_map/36_evolving_player_knowledge_over_time.md",
+      "register_status": "Agreed",
+      "category": "agreed_design",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/vision/PRODUCT_VISION.md",
+        "knowledge-workspace/knowledge/node.json",
+        "knowledge-workspace/relationships/cross_links.json"
+      ],
+      "live_authority": [
+        "CLAUDE.md"
+      ],
+      "code_to_audit": [
+        "src/features/mind-map/master-map-screen.tsx",
+        "src/features/mind-map/mind-map-categories.ts",
+        "src/lib/mind-map-nodes.ts"
+      ],
+      "screens": [
+        "PitchPocket_15_Screens_Claude_Code_Pack/12_Mind_Map_PROMPT.md"
+      ],
+      "decisions": [
+        "F-04"
+      ]
+    },
+    {
+      "plan_id": "P-37",
+      "title": "Structured football learning paths",
+      "area": "mastery",
+      "file": "docs/implementation/mastery/37_structured_football_learning_paths.md",
+      "register_status": "Agreed",
+      "category": "agreed_design",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/intelligence/mastery/README.md",
+        "knowledge-workspace/intelligence/ECHO_AND_MASTERY.md",
+        "knowledge-workspace/knowledge/node.json"
+      ],
+      "live_authority": [],
+      "code_to_audit": [],
+      "screens": [],
+      "decisions": []
+    },
+    {
+      "plan_id": "P-38",
+      "title": "Free exploration of football knowledge",
+      "area": "mastery",
+      "file": "docs/implementation/mastery/38_free_exploration_of_football_knowledge.md",
+      "register_status": "Agreed",
+      "category": "agreed_design",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/intelligence/mastery/README.md",
+        "knowledge-workspace/intelligence/ECHO_AND_MASTERY.md",
+        "knowledge-workspace/knowledge/node.json"
+      ],
+      "live_authority": [],
+      "code_to_audit": [],
+      "screens": [],
+      "decisions": []
+    },
+    {
+      "plan_id": "P-39",
+      "title": "Player-selected mastery objectives",
+      "area": "mastery",
+      "file": "docs/implementation/mastery/39_player_selected_mastery_objectives.md",
+      "register_status": "Agreed",
+      "category": "agreed_design",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/intelligence/mastery/README.md",
+        "knowledge-workspace/intelligence/ECHO_AND_MASTERY.md",
+        "knowledge-workspace/knowledge/node.json"
+      ],
+      "live_authority": [],
+      "code_to_audit": [],
+      "screens": [],
+      "decisions": []
+    },
+    {
+      "plan_id": "P-40",
+      "title": "Exploring existing strengths and interests",
+      "area": "mastery",
+      "file": "docs/implementation/mastery/40_exploring_existing_strengths_and_interests.md",
+      "register_status": "Agreed",
+      "category": "agreed_design",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/intelligence/mastery/README.md",
+        "knowledge-workspace/intelligence/ECHO_AND_MASTERY.md",
+        "knowledge-workspace/knowledge/node.json"
+      ],
+      "live_authority": [],
+      "code_to_audit": [],
+      "screens": [],
+      "decisions": []
+    },
+    {
+      "plan_id": "P-41",
+      "title": "Connections to personalised Mind Map",
+      "area": "mastery",
+      "file": "docs/implementation/mastery/41_connections_to_personalised_mind_map.md",
+      "register_status": "Agreed",
+      "category": "agreed_design",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/intelligence/mastery/README.md",
+        "knowledge-workspace/intelligence/ECHO_AND_MASTERY.md",
+        "knowledge-workspace/knowledge/node.json"
+      ],
+      "live_authority": [],
+      "code_to_audit": [],
+      "screens": [],
+      "decisions": [
+        "F-04"
+      ]
+    },
+    {
+      "plan_id": "P-42",
+      "title": "Practical learning and application",
+      "area": "mastery",
+      "file": "docs/implementation/mastery/42_practical_learning_and_application.md",
+      "register_status": "Agreed",
+      "category": "agreed_design",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/intelligence/mastery/README.md",
+        "knowledge-workspace/intelligence/ECHO_AND_MASTERY.md",
+        "knowledge-workspace/knowledge/node.json"
+      ],
+      "live_authority": [],
+      "code_to_audit": [],
+      "screens": [],
+      "decisions": []
+    },
+    {
+      "plan_id": "P-43",
+      "title": "Shared football illustration engine",
+      "area": "mastery",
+      "file": "docs/implementation/mastery/43_shared_football_illustration_engine.md",
+      "register_status": "Planned",
+      "category": "planned",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/intelligence/mastery/README.md",
+        "knowledge-workspace/intelligence/ECHO_AND_MASTERY.md",
+        "knowledge-workspace/knowledge/node.json"
+      ],
+      "live_authority": [],
+      "code_to_audit": [],
+      "screens": [],
+      "decisions": []
+    },
+    {
+      "plan_id": "P-44",
+      "title": "Reusable football pitch renderer",
+      "area": "visual_intelligence",
+      "file": "docs/implementation/visual_intelligence/44_reusable_football_pitch_renderer.md",
+      "register_status": "Planned",
+      "category": "planned",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/intelligence/scenarios/README.md",
+        "knowledge-workspace/intelligence/ECHO_AND_MASTERY.md"
+      ],
+      "live_authority": [],
+      "code_to_audit": [],
+      "screens": [],
+      "decisions": []
+    },
+    {
+      "plan_id": "P-45",
+      "title": "Dynamic GPT-generated illustration instructions",
+      "area": "visual_intelligence",
+      "file": "docs/implementation/visual_intelligence/45_dynamic_gpt_generated_illustration_instructions.md",
+      "register_status": "Planned",
+      "category": "planned",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/intelligence/scenarios/README.md",
+        "knowledge-workspace/intelligence/ECHO_AND_MASTERY.md"
+      ],
+      "live_authority": [],
+      "code_to_audit": [],
+      "screens": [],
+      "decisions": []
+    },
+    {
+      "plan_id": "P-46",
+      "title": "Player positions, arrows, zones and labels",
+      "area": "visual_intelligence",
+      "file": "docs/implementation/visual_intelligence/46_player_positions_arrows_zones_and_labels.md",
+      "register_status": "Planned",
+      "category": "planned",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/intelligence/scenarios/README.md",
+        "knowledge-workspace/intelligence/ECHO_AND_MASTERY.md"
+      ],
+      "live_authority": [],
+      "code_to_audit": [],
+      "screens": [],
+      "decisions": []
+    },
+    {
+      "plan_id": "P-47",
+      "title": "Side-by-side football comparisons",
+      "area": "visual_intelligence",
+      "file": "docs/implementation/visual_intelligence/47_side_by_side_football_comparisons.md",
+      "register_status": "Planned",
+      "category": "planned",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/intelligence/scenarios/README.md",
+        "knowledge-workspace/intelligence/ECHO_AND_MASTERY.md"
+      ],
+      "live_authority": [],
+      "code_to_audit": [],
+      "screens": [],
+      "decisions": []
+    },
+    {
+      "plan_id": "P-48",
+      "title": "Automatic recognition of visual explanation opportunities",
+      "area": "visual_intelligence",
+      "file": "docs/implementation/visual_intelligence/48_automatic_recognition_of_visual_explanation_opportunities.md",
+      "register_status": "Agreed",
+      "category": "agreed_design",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/intelligence/scenarios/README.md",
+        "knowledge-workspace/intelligence/ECHO_AND_MASTERY.md"
+      ],
+      "live_authority": [],
+      "code_to_audit": [],
+      "screens": [],
+      "decisions": []
+    },
+    {
+      "plan_id": "P-49",
+      "title": "Interactive tactical illustrations",
+      "area": "visual_intelligence",
+      "file": "docs/implementation/visual_intelligence/49_interactive_tactical_illustrations.md",
+      "register_status": "Future exploration",
+      "category": "needs_stakeholder_approval",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/intelligence/scenarios/README.md",
+        "knowledge-workspace/intelligence/ECHO_AND_MASTERY.md"
+      ],
+      "live_authority": [],
+      "code_to_audit": [],
+      "screens": [],
+      "decisions": []
+    },
+    {
+      "plan_id": "P-50",
+      "title": "Animated football scenarios",
+      "area": "visual_intelligence",
+      "file": "docs/implementation/visual_intelligence/50_animated_football_scenarios.md",
+      "register_status": "Future exploration",
+      "category": "needs_stakeholder_approval",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/intelligence/scenarios/README.md",
+        "knowledge-workspace/intelligence/ECHO_AND_MASTERY.md"
+      ],
+      "live_authority": [],
+      "code_to_audit": [],
+      "screens": [],
+      "decisions": []
+    },
+    {
+      "plan_id": "P-51",
+      "title": "Central dashboard",
+      "area": "existing_product_and_development_loop",
+      "file": "docs/implementation/existing_product_and_development_loop/51_central_dashboard.md",
+      "register_status": "Reported built",
+      "category": "reported_built_unverified",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/vision/PRODUCT_VISION.md"
+      ],
+      "live_authority": [
+        "CLAUDE.md"
+      ],
+      "code_to_audit": [
+        "src/app/(tabs)/index.tsx"
+      ],
+      "screens": [
+        "PitchPocket_15_Screens_Claude_Code_Pack/07_Central_Home_PROMPT.md"
+      ],
+      "decisions": []
+    },
+    {
+      "plan_id": "P-52",
+      "title": "My Pro",
+      "area": "existing_product_and_development_loop",
+      "file": "docs/implementation/existing_product_and_development_loop/52_my_pro.md",
+      "register_status": "Reported built",
+      "category": "reported_built_unverified",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/vision/PRODUCT_VISION.md"
+      ],
+      "live_authority": [
+        "CLAUDE.md"
+      ],
+      "code_to_audit": [
+        "src/features/my-pro/my-pro-screen.tsx",
+        "src/features/my-pro/overview-screen.tsx"
+      ],
+      "screens": [
+        "PitchPocket_15_Screens_Claude_Code_Pack/09_My_Pro_PROMPT.md",
+        "PitchPocket_15_Screens_Claude_Code_Pack/10_Development_PROMPT.md",
+        "PitchPocket_15_Screens_Claude_Code_Pack/11_Health_Recovery_PROMPT.md"
+      ],
+      "decisions": []
+    },
+    {
+      "plan_id": "P-53",
+      "title": "Fixtures",
+      "area": "existing_product_and_development_loop",
+      "file": "docs/implementation/existing_product_and_development_loop/53_fixtures.md",
+      "register_status": "Reported built",
+      "category": "reported_built_unverified",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/vision/PRODUCT_VISION.md"
+      ],
+      "live_authority": [
+        "CLAUDE.md"
+      ],
+      "code_to_audit": [
+        "src/features/fixtures/fixtures-list-screen.tsx",
+        "src/features/fixtures/add-fixture-screen.tsx",
+        "src/lib/fixtures.ts"
+      ],
+      "screens": [
+        "PitchPocket_15_Screens_Claude_Code_Pack/13_Fixtures_PROMPT.md"
+      ],
+      "decisions": []
+    },
+    {
+      "plan_id": "P-54",
+      "title": "Pre-Match Reset",
+      "area": "existing_product_and_development_loop",
+      "file": "docs/implementation/existing_product_and_development_loop/54_pre_match_reset.md",
+      "register_status": "Reported built",
+      "category": "reported_built_unverified",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/vision/PRODUCT_VISION.md"
+      ],
+      "live_authority": [
+        "CLAUDE.md"
+      ],
+      "code_to_audit": [
+        "src/features/flow-guide/flow-guide-screen.tsx"
+      ],
+      "screens": [
+        "PitchPocket_15_Screens_Claude_Code_Pack/14_Flow_Guide_PROMPT.md"
+      ],
+      "decisions": []
+    },
+    {
+      "plan_id": "P-55",
+      "title": "Flow Recipe",
+      "area": "existing_product_and_development_loop",
+      "file": "docs/implementation/existing_product_and_development_loop/55_flow_recipe.md",
+      "register_status": "Reported built",
+      "category": "reported_built_unverified",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/vision/PRODUCT_VISION.md"
+      ],
+      "live_authority": [
+        "CLAUDE.md"
+      ],
+      "code_to_audit": [
+        "src/features/flow-recipe/flow-recipe-screen.tsx",
+        "src/lib/flow-recipe.ts",
+        "server/api/flow-recipe.ts"
+      ],
+      "screens": [
+        "PitchPocket_15_Screens_Claude_Code_Pack/14_Flow_Guide_PROMPT.md"
+      ],
+      "decisions": []
+    },
+    {
+      "plan_id": "P-56",
+      "title": "Focus Blocks",
+      "area": "existing_product_and_development_loop",
+      "file": "docs/implementation/existing_product_and_development_loop/56_focus_blocks.md",
+      "register_status": "Partially built",
+      "category": "partially_built_unverified",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/vision/PRODUCT_VISION.md",
+        "knowledge-workspace/development/implementation/PRACTICAL_DEVELOPMENT_ACTIONS.md"
+      ],
+      "live_authority": [
+        "CLAUDE.md"
+      ],
+      "code_to_audit": [
+        "src/lib/focus-blocks.ts",
+        "server/api/focus-plan.ts",
+        "src/features/my-pro/development-screen.tsx"
+      ],
+      "screens": [
+        "PitchPocket_15_Screens_Claude_Code_Pack/10_Development_PROMPT.md"
+      ],
+      "decisions": []
+    },
+    {
+      "plan_id": "P-57",
+      "title": "Personalised onboarding",
+      "area": "existing_product_and_development_loop",
+      "file": "docs/implementation/existing_product_and_development_loop/57_personalised_onboarding.md",
+      "register_status": "Needs verification",
+      "category": "needs_verification",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/vision/PRODUCT_VISION.md"
+      ],
+      "live_authority": [
+        "CLAUDE.md"
+      ],
+      "code_to_audit": [
+        "src/features/onboarding/onboarding-flow.tsx",
+        "src/features/onboarding/archetypes.ts"
+      ],
+      "screens": [
+        "PitchPocket_15_Screens_Claude_Code_Pack/01_Splash_PROMPT.md",
+        "PitchPocket_15_Screens_Claude_Code_Pack/02_Welcome_PROMPT.md",
+        "PitchPocket_15_Screens_Claude_Code_Pack/03_Player_Info_PROMPT.md",
+        "PitchPocket_15_Screens_Claude_Code_Pack/04_Player_Archetype_PROMPT.md",
+        "PitchPocket_15_Screens_Claude_Code_Pack/05_Ambitions_PROMPT.md",
+        "PitchPocket_15_Screens_Claude_Code_Pack/06_First_Experience_PROMPT.md"
+      ],
+      "decisions": []
+    },
+    {
+      "plan_id": "P-58",
+      "title": "Voice reflection and self-assessment",
+      "area": "existing_product_and_development_loop",
+      "file": "docs/implementation/existing_product_and_development_loop/58_voice_reflection_and_self_assessment.md",
+      "register_status": "Partially built",
+      "category": "partially_built_unverified",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/vision/PRODUCT_VISION.md"
+      ],
+      "live_authority": [
+        "CLAUDE.md"
+      ],
+      "code_to_audit": [
+        "src/features/debrief/debrief-screen.tsx",
+        "server/api/transcribe.ts"
+      ],
+      "screens": [
+        "PitchPocket_15_Screens_Claude_Code_Pack/08_Echo_Chat_PROMPT.md"
+      ],
+      "decisions": []
+    },
+    {
+      "plan_id": "P-59",
+      "title": "Development across casual, training and competitive football",
+      "area": "existing_product_and_development_loop",
+      "file": "docs/implementation/existing_product_and_development_loop/59_development_across_casual_training_and_competitive_football.md",
+      "register_status": "Agreed",
+      "category": "agreed_design",
+      "code_verified": false,
+      "workspace_files": [
+        "knowledge-workspace/vision/PRODUCT_VISION.md"
+      ],
+      "live_authority": [
+        "CLAUDE.md"
+      ],
+      "code_to_audit": [
+        "src/lib/session-types.ts"
+      ],
+      "screens": [],
+      "decisions": []
+    }
+  ]
+}

@@ -29,3 +29,13 @@
 - Updated T-002 to awaiting review; T-003 is the next independent ready task.
 - Archived the original saved and continuation snapshots for migration proof. The new generated export is derived, not a competing authority.
 - No app repository, 59-plan pack or screen pack inspected; no runtime agent deployed.
+
+## 2026-12-24 — Repository integration (Claude Code, engineering)
+
+- Integrated this workspace into the app repository as `knowledge-workspace/` on branch `agent-integration` (base `feature/investor-deck-build`); `master` unchanged (F-02).
+- Verified before integration: all 535 node IDs, names, statuses, parent links and child order identical to the previous handover import; reference snapshots and Practical Development Actions specs byte-identical; D-001 identical.
+- Retired the earlier `knowledge-agent/` import. Its only unique content was a Claude-authored alternative D-002 (seven children, including Defensive Approach & Engagement Height and Defending Chance Creation & Dangerous Zones; 16 candidate edges, 4 sources) and run R-001 notes. Preserved in Git history at commit `913e395` for comparison when D-002 is reviewed; not an active proposal (F-03).
+- Recorded founder decisions F-01 to F-06 in vision/DECISIONS.md.
+- Added `docs/implementation/PLAN_REGISTER.json` (repo level) linking the 59 plans and screen pack to workspace files and engineering areas. Statuses are register labels, not code verification.
+- Regenerated exports with `tools/kb.py build`: output identical to the supplied files. `tools/kb.py check` PASS; unit tests 6/6 OK.
+- No knowledge content created, promoted, merged or deleted. No app UI or production code changed. Queue unchanged: D-001 and D-002 await review; T-003 is next.
