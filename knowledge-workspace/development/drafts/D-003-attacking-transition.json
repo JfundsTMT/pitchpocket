@@ -73,11 +73,20 @@
       "name": "Transitional Movement & Support",
       "status": "proposed",
       "definition": "Create options and coordinate movement with the ball carrier as opposition recover.",
-      "illustrative_subtopics": [],
-      "discussion_status": "outline only; awaiting collaborative breakdown",
+      "illustrative_subtopics": [
+        "Depth & Penetrative Runs",
+        "Width & Defensive Stretching",
+        "Support & Connection",
+        "Decoy & Manipulative Movement",
+        "Movement Timing & Synchronisation",
+        "Transitional Balance"
+      ],
+      "discussion_status": "discussed; pending formal review",
       "source_refs": [
         "S-D003-02",
-        "S-D003-04"
+        "S-D003-04",
+        "S-D003-05",
+        "S-D003-06"
       ]
     },
     {
@@ -315,6 +324,30 @@
         "Timing, coordination, pass weight and receiver movement"
       ],
       "limitations": "Practice examples; does not establish universal causal effect."
+    },
+    {
+      "source_id": "S-D003-05",
+      "title": "Centre-forwards heading attacks",
+      "organisation": "FIFA Training Centre",
+      "url": "https://www.fifatrainingcentre.com/en/game/tournaments/2023-u20-fwc/centre-forwards-heading-attacks.php",
+      "date_accessed": "2026-12-24",
+      "type": "tournament tactical analysis",
+      "supports": [
+        "Decoy movement can displace defenders; subsequent movement may exploit newly available space"
+      ],
+      "limitations": "Elite youth tournament coaching observations, not a universal causal claim."
+    },
+    {
+      "source_id": "S-D003-06",
+      "title": "Offering to receive",
+      "organisation": "FIFA Training Centre",
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/in-possession/offering-to-receive/index.php",
+      "date_accessed": "2026-12-24",
+      "type": "football-language framework",
+      "supports": [
+        "Offering to receive can include decoy movement even when the player does not receive possession"
+      ],
+      "limitations": "Event terminology, not a player performance score."
     }
   ],
   "founder_inspired_analysis": [
@@ -335,6 +368,22 @@
         "S-D003-04"
       ],
       "status": "discussion-supported candidate analysis; no canonical node or relationship approved"
+    },
+    {
+      "topic": "Indirect Attacking Influence and opportunity re-entry",
+      "description": "A credible attacking threat can create a dilemma: if a defender tracks the runner a teammate may gain space; if the defender stays, the runner may become a viable receiver. After creating an opportunity for others, a player can reassess the changed structure and use a subsequent movement to exploit space themselves. Recognise space, influence the available space, then reassess and exploit the changed conditions.",
+      "distinction": "The conventional spare/free player is an available receiving option; the proposed Attacking Enabler is a situational capability, not a permanent archetype, and can influence play without receiving. Movement alone is not proof of impact. Outcomes depend on defender response, team coordination, timing and credible options.",
+      "candidate_related_concepts": [
+        "kp_a0da1b4e52dc692f",
+        "kp_b7c16d0962ca4bc3",
+        "kp_f1d3737cb9d3e7c5",
+        "kp_439dbf0df99b2602"
+      ],
+      "source_refs": [
+        "S-D003-05",
+        "S-D003-06"
+      ],
+      "status": "collaborative exploration; no canonical promotion"
     }
   ],
   "product_opportunity_candidates": [
@@ -350,6 +399,21 @@
         "Should player information and actual reachability be optional layers, toggled only when useful?"
       ],
       "status": "proposed; founder agreed to capture the candidate, not an engineering commitment"
+    },
+    {
+      "id": "D-003:PO-02",
+      "title": "Internalising football knowledge through discovery",
+      "trigger": "Founder recognises that exploring interconnected concepts, visualising situations and trying them on the pitch can progressively build a personal mental model of football.",
+      "player_problem": "A player may receive useful tips or a populated external map without developing their own ability to recognise, connect and apply football concepts in changing situations.",
+      "possible_capability": "Treat the knowledge pyramid and Echo as scaffolding for player understanding: begin with a real question or situation, reveal a relevant distinction, demonstrate it in a concrete scenario, let the player explore connected concepts, and optionally choose something to notice or try. Later invite them to describe what they recognised or learned. Mastery can support progression from recognising to creating and exploiting opportunities; no mandatory study routine, invented mastery score, or additional feature required.",
+      "example": "Indirect attacking influence: the player learns that drawing a defender away can create an opportunity for a teammate and potentially a subsequent opportunity for themselves; explore two counterfactual defender responses, then notice similar moments in their own play if they choose.",
+      "questions": [
+        "Can Echo facilitate a realisation instead of merely correcting the player?",
+        "How can we assess whether players can recognise, explain and apply a concept to a new situation without imposing quizzes or excessive journaling?",
+        "How should the personal map reflect the player's own discoveries without equating reading with mastery?"
+      ],
+      "scope": "Sharpen the existing Mind Map, Echo and Mastery experience rather than create another product surface. This is a design hypothesis based on founder experience; validate with players.",
+      "status": "proposed for collaborative product discovery; not an implementation requirement"
     }
   ],
   "overlap_notes": [
