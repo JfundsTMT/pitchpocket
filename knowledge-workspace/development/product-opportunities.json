@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "description": "Product opportunities and founder discovery checkpoints; proposals only, not implementation requirements.",
+  "automation_gate": {
+    "state": "ready",
+    "initial_task_id": "T-003",
+    "pause_reason": null,
+    "note": "No prior automated checkpoint. D-001 and D-002 remain pending taxonomy review; first cycle may draft T-003. No scheduler is activated by this file."
+  },
+  "opportunities": [],
+  "checkpoints": []
+}
