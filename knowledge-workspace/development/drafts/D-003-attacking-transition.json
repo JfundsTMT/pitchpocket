@@ -1,0 +1,370 @@
+{
+  "draft_id": "D-003",
+  "task_id": "T-003",
+  "base_revision": "handover-2026-12-24",
+  "target_parent_id": "kp_7a8332264ff6f1ad",
+  "parent_path": [
+    "Football Performance & Player Development",
+    "The Game",
+    "Phases & Moments of Play",
+    "Attacking Transition"
+  ],
+  "status": "proposed",
+  "draft_stage": "collaborative_in_progress",
+  "purpose": "Deepen the first phase following a change from defending to attacking. A counterattack is one possible response; transition may lead to more controlled possession.",
+  "scope": "Contextual game situations, not duplicate individual Transition Intelligence, universal space/time concepts or a fixed attacking sequence.",
+  "children": [
+    {
+      "draft_local_id": "D-003:regain-recognition",
+      "name": "Regain & Transition Recognition",
+      "status": "proposed",
+      "definition": "Recognise a change from defending to attacking and prepare for a new role; anticipation before regain is relevant but must not abandon defensive responsibility.",
+      "illustrative_subtopics": [
+        "Pre-Regain Readiness",
+        "Possession-State Recognition",
+        "Attacking Role Reorientation",
+        "Collective Transition Awareness"
+      ],
+      "discussion_status": "discussed; pending formal review",
+      "source_refs": [
+        "S-D003-01",
+        "S-D003-02"
+      ]
+    },
+    {
+      "draft_local_id": "D-003:opportunity-assessment",
+      "name": "Transitional Opportunity Assessment",
+      "status": "proposed",
+      "definition": "Identify viable opportunities and evaluate relative value, space, time, risk and support in a changing defensive structure.",
+      "illustrative_subtopics": [
+        "Defensive Disorganisation Recognition",
+        "Numerical & Positional Advantage Assessment",
+        "Space & Route Assessment",
+        "Support & Continuation Assessment",
+        "Opportunity Window & Risk Assessment"
+      ],
+      "discussion_status": "discussed; pending formal review",
+      "source_refs": [
+        "S-D003-01",
+        "S-D003-02"
+      ]
+    },
+    {
+      "draft_local_id": "D-003:first-response",
+      "name": "First Attacking Response",
+      "status": "proposed",
+      "definition": "Select and execute the immediate on-ball response following a controlled regain; backward connection can accelerate overall attacking progression.",
+      "illustrative_subtopics": [
+        "Immediate Progressive Release",
+        "Progressive Ball Carrying",
+        "Support-Based Connection",
+        "Possession Security",
+        "First-Action Timing"
+      ],
+      "discussion_status": "discussed; pending formal review",
+      "source_refs": [
+        "S-D003-01",
+        "S-D003-02",
+        "S-D003-04"
+      ]
+    },
+    {
+      "draft_local_id": "D-003:movement-support",
+      "name": "Transitional Movement & Support",
+      "status": "proposed",
+      "definition": "Create options and coordinate movement with the ball carrier as opposition recover.",
+      "illustrative_subtopics": [],
+      "discussion_status": "outline only; awaiting collaborative breakdown",
+      "source_refs": [
+        "S-D003-02",
+        "S-D003-04"
+      ]
+    },
+    {
+      "draft_local_id": "D-003:exploitation",
+      "name": "Exploitation & Attack Development",
+      "status": "proposed",
+      "definition": "Convert temporary advantages into meaningful attacking threats.",
+      "illustrative_subtopics": [],
+      "discussion_status": "outline only; awaiting collaborative breakdown",
+      "source_refs": [
+        "S-D003-02"
+      ]
+    },
+    {
+      "draft_local_id": "D-003:resolution",
+      "name": "Transition Resolution",
+      "status": "proposed",
+      "definition": "Complete the attack, establish controlled possession, or respond to the next turnover.",
+      "illustrative_subtopics": [],
+      "discussion_status": "outline only; awaiting collaborative breakdown",
+      "source_refs": [
+        "S-D003-01"
+      ]
+    }
+  ],
+  "candidate_edges": [
+    {
+      "edge_id": "D-003:regain-recognition:e1",
+      "from_draft_id": "D-003:regain-recognition",
+      "to_id": "kp_f1d3737cb9d3e7c5",
+      "relation": "related_to",
+      "direction": "bidirectional",
+      "rationale": "Contextual application: Anticipation & Prediction during Regain & Transition Recognition. Further justify before promotion.",
+      "status": "proposed",
+      "source_refs": [
+        "S-D003-01",
+        "S-D003-02"
+      ]
+    },
+    {
+      "edge_id": "D-003:regain-recognition:e2",
+      "from_draft_id": "D-003:regain-recognition",
+      "to_id": "kp_16438831d4f6725a",
+      "relation": "related_to",
+      "direction": "bidirectional",
+      "rationale": "Contextual application: Possession States during Regain & Transition Recognition. Further justify before promotion.",
+      "status": "proposed",
+      "source_refs": [
+        "S-D003-01",
+        "S-D003-02"
+      ]
+    },
+    {
+      "edge_id": "D-003:regain-recognition:e3",
+      "from_draft_id": "D-003:regain-recognition",
+      "to_id": "kp_de29bfa51170ce59",
+      "relation": "related_to",
+      "direction": "bidirectional",
+      "rationale": "Contextual application: Transition Intelligence during Regain & Transition Recognition. Further justify before promotion.",
+      "status": "proposed",
+      "source_refs": [
+        "S-D003-01",
+        "S-D003-02"
+      ]
+    },
+    {
+      "edge_id": "D-003:regain-recognition:e4",
+      "from_draft_id": "D-003:regain-recognition",
+      "to_id": "kp_a0da1b4e52dc692f",
+      "relation": "related_to",
+      "direction": "bidirectional",
+      "rationale": "Contextual application: Off-the-Ball Movement during Regain & Transition Recognition. Further justify before promotion.",
+      "status": "proposed",
+      "source_refs": [
+        "S-D003-01",
+        "S-D003-02"
+      ]
+    },
+    {
+      "edge_id": "D-003:opportunity-assessment:e1",
+      "from_draft_id": "D-003:opportunity-assessment",
+      "to_id": "kp_157b6daa1ae286cf",
+      "relation": "related_to",
+      "direction": "bidirectional",
+      "rationale": "Contextual application: Option Evaluation during Transitional Opportunity Assessment. Further justify before promotion.",
+      "status": "proposed",
+      "source_refs": [
+        "S-D003-01",
+        "S-D003-02"
+      ]
+    },
+    {
+      "edge_id": "D-003:opportunity-assessment:e2",
+      "from_draft_id": "D-003:opportunity-assessment",
+      "to_id": "kp_a1923fede65901b7",
+      "relation": "related_to",
+      "direction": "bidirectional",
+      "rationale": "Contextual application: Timing & Opportunity Windows during Transitional Opportunity Assessment. Further justify before promotion.",
+      "status": "proposed",
+      "source_refs": [
+        "S-D003-01",
+        "S-D003-02"
+      ]
+    },
+    {
+      "edge_id": "D-003:opportunity-assessment:e3",
+      "from_draft_id": "D-003:opportunity-assessment",
+      "to_id": "kp_e0ac757d0e73f166",
+      "relation": "related_to",
+      "direction": "bidirectional",
+      "rationale": "Contextual application: Control & Risk Management during Transitional Opportunity Assessment. Further justify before promotion.",
+      "status": "proposed",
+      "source_refs": [
+        "S-D003-01",
+        "S-D003-02"
+      ]
+    },
+    {
+      "edge_id": "D-003:opportunity-assessment:e4",
+      "from_draft_id": "D-003:opportunity-assessment",
+      "to_id": "kp_dc42fbc95046dbf4",
+      "relation": "related_to",
+      "direction": "bidirectional",
+      "rationale": "Contextual application: Spatial Coverage & Vulnerability during Transitional Opportunity Assessment. Further justify before promotion.",
+      "status": "proposed",
+      "source_refs": [
+        "S-D003-01",
+        "S-D003-02"
+      ]
+    },
+    {
+      "edge_id": "D-003:first-response:e1",
+      "from_draft_id": "D-003:first-response",
+      "to_id": "kp_4a2b60b96abd1f53",
+      "relation": "related_to",
+      "direction": "bidirectional",
+      "rationale": "Contextual application: Passing & Distribution during First Attacking Response. Further justify before promotion.",
+      "status": "proposed",
+      "source_refs": [
+        "S-D003-01",
+        "S-D003-02",
+        "S-D003-04"
+      ]
+    },
+    {
+      "edge_id": "D-003:first-response:e2",
+      "from_draft_id": "D-003:first-response",
+      "to_id": "kp_68abf1bfb89e81c1",
+      "relation": "related_to",
+      "direction": "bidirectional",
+      "rationale": "Contextual application: Action Timing during First Attacking Response. Further justify before promotion.",
+      "status": "proposed",
+      "source_refs": [
+        "S-D003-01",
+        "S-D003-02",
+        "S-D003-04"
+      ]
+    },
+    {
+      "edge_id": "D-003:first-response:e3",
+      "from_draft_id": "D-003:first-response",
+      "to_id": "kp_439dbf0df99b2602",
+      "relation": "related_to",
+      "direction": "bidirectional",
+      "rationale": "Contextual application: Synchronisation of Actions during First Attacking Response. Further justify before promotion.",
+      "status": "proposed",
+      "source_refs": [
+        "S-D003-01",
+        "S-D003-02",
+        "S-D003-04"
+      ]
+    },
+    {
+      "edge_id": "D-003:first-response:e4",
+      "from_draft_id": "D-003:first-response",
+      "to_id": "kp_e0ac757d0e73f166",
+      "relation": "related_to",
+      "direction": "bidirectional",
+      "rationale": "Contextual application: Control & Risk Management during First Attacking Response. Further justify before promotion.",
+      "status": "proposed",
+      "source_refs": [
+        "S-D003-01",
+        "S-D003-02",
+        "S-D003-04"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "S-D003-01",
+      "title": "Transition | How we Play",
+      "organisation": "The Football Association",
+      "url": "https://www.thefa.com/bootroom/resources/england-dna/how-we-play/transition",
+      "date_accessed": "2026-12-24",
+      "type": "coaching framework",
+      "supports": [
+        "Recognition and response after change of possession",
+        "Collective support of the initial response"
+      ],
+      "limitations": "England DNA coaching philosophy, not an empirical universal taxonomy."
+    },
+    {
+      "source_id": "S-D003-02",
+      "title": "The counter-attack",
+      "organisation": "FIFA Training Centre",
+      "url": "https://www.fifatrainingcentre.com/en/game/game-analysis/transition-to-attacking/the-counter-attack.php",
+      "date_accessed": "2026-12-24",
+      "type": "tactical analysis",
+      "supports": [
+        "Regain, forward progression, coordinated off-ball movement, timing of final pass"
+      ],
+      "limitations": "Focuses on fast direct counterattacks, not all attacking transitions; elite examples."
+    },
+    {
+      "source_id": "S-D003-03",
+      "title": "Game Insights Episode 2: Balls in behind the defence",
+      "organisation": "FIFA Training Centre",
+      "url": "https://www.fifatrainingcentre.com/en/game/game-insights/balls-in-behind-the-defence.php",
+      "date_accessed": "2026-12-24",
+      "type": "coaching analysis",
+      "supports": [
+        "Disguise can conceal intended pass from defenders",
+        "Coordinated runs and reading cues"
+      ],
+      "limitations": "Coaching interpretation, not evidence that disguise is always beneficial or teammate expectations can be inferred."
+    },
+    {
+      "source_id": "S-D003-04",
+      "title": "Dennis Hediger: Passing patterns for balls behind the defence",
+      "organisation": "FIFA Training Centre",
+      "url": "https://www.fifatrainingcentre.com/en/practice/elite-sessions/in-possession/hediger-balls-behind-the-defence.php",
+      "date_accessed": "2026-12-24",
+      "type": "coaching practice",
+      "supports": [
+        "Timing, coordination, pass weight and receiver movement"
+      ],
+      "limitations": "Practice examples; does not establish universal causal effect."
+    }
+  ],
+  "founder_inspired_analysis": [
+    {
+      "topic": "Disguise & Intent Communication; Anticipation vs Response Capability",
+      "description": "Founder asked whether a disguised pass can mislead the intended receiver as well as the defender, and when a readable pass can still succeed because the defender lacks the physical time or space to intervene.",
+      "distinction": "Deceive an opponent's prediction versus exceed the opponent's ability to respond. Teammate familiarity and common cues can support intentional disguise; a direct, readable pass may be preferable if a lane is usable and the defender cannot realistically reach it. No guarantee: weight, trajectory, offside, recoverability, opponent interception and teammate readiness matter.",
+      "candidate_related_concepts": [
+        "kp_4a2b60b96abd1f53",
+        "kp_f1d3737cb9d3e7c5",
+        "kp_426ce3c2ea84d5c2",
+        "kp_93d6016d7d530e15",
+        "kp_05cf8daaf81b4e28",
+        "kp_439dbf0df99b2602"
+      ],
+      "source_refs": [
+        "S-D003-03",
+        "S-D003-04"
+      ],
+      "status": "discussion-supported candidate analysis; no canonical node or relationship approved"
+    }
+  ],
+  "product_opportunity_candidates": [
+    {
+      "id": "D-003:PO-01",
+      "title": "Information-aware tactical visualisations",
+      "trigger": "Founder distinction between disguising intention and beating defender response capability.",
+      "player_problem": "A movement-only tactical diagram may explain the pass route but not why the defender or intended receiver can or cannot react in time.",
+      "possible_capability": "Extend the existing dynamic tactical scenario design with optional perspective/cue labels, anticipated versus actual path, defender reachable zones or qualitative response constraints, and alternative pass-timing outcomes. Explain which information each hypothetical player could plausibly access, not hidden thoughts or precise unsupported probabilities.",
+      "scope": "Extension to existing visual explanation, not a new feature requirement or implementation plan; investigate together before choosing complexity.",
+      "questions": [
+        "Can a minimal diagram show the difference between anticipation and interception ability without clutter?",
+        "Should player information and actual reachability be optional layers, toggled only when useful?"
+      ],
+      "status": "proposed; founder agreed to capture the candidate, not an engineering commitment"
+    }
+  ],
+  "overlap_notes": [
+    "Avoid making anticipation, timing, risk and passing new duplicates; link existing canonical capabilities and space-time nodes. Distinguish situation, perception and execution.",
+    "Product opportunity overlaps established adaptive tactical visualisations and should extend rather than duplicate those designs."
+  ],
+  "review_questions": [
+    "Complete remaining three child breakdowns before full review.",
+    "Review whether First-Action Timing should be a separate child or a cross-cutting link.",
+    "Review candidate links against existing in-possession and team concepts, and validate source provenance."
+  ],
+  "quality_check": {
+    "structure": "Static check: resolved target ID and all listed canonical relationship endpoints; draft incomplete.",
+    "content": "Coaching-informed synthesis, not validated final football taxonomy.",
+    "status": "No canonical changes; do not promote or merge before review.",
+    "known_test_note": "The baseline-specific test currently expects exactly D-001 and D-002 at the same canonical revision; engineering review must adapt that legacy baseline assertion for new draft-only work without weakening the test for unapproved promotion."
+  }
+}
