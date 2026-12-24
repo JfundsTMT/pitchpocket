@@ -1,0 +1,14 @@
+{
+  "name": "Strength",
+  "status": "defined",
+  "id": "kp_a97564e5343930cf",
+  "parent_id": "kp_53d0ef9589c4cb5a",
+  "child_ids": [
+    "kp_c47befe2cd6ee748",
+    "kp_6b4cd33a25a4ee78",
+    "kp_73eb1b260e2819b1",
+    "kp_95d9534a4c74c8db",
+    "kp_de5e6f73135cf071",
+    "kp_54dd9e4718a48854"
+  ]
+}

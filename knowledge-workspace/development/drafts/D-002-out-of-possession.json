@@ -1,0 +1,498 @@
+{
+  "draft_id": "D-002",
+  "base_revision": "handover-2026-12-24",
+  "task_id": "T-002",
+  "status": "proposed",
+  "target_parent_id": "kp_0bbc79711d2eac46",
+  "parent_path": [
+    "Football Performance & Player Development",
+    "The Game",
+    "Phases & Moments of Play",
+    "Out-of-Possession Play"
+  ],
+  "purpose": "Make established opposition possession intelligible by the football situation and threat being defended. Allow Echo to identify the relevant part of the game before investigating the individual capability, collective strategy or underlying principle.",
+  "scope": {
+    "includes": "Established opposition possession and possible regain/continuation",
+    "excludes": "Immediate loss-of-possession response (Defensive Transition); collective systems (Team & Opposition); isolated skills (The Player); reusable principles (Principles of Play). No rigid progression or requirement to pass through every situation."
+  },
+  "children": [
+    {
+      "draft_local_id": "D-002:defensive_organisation",
+      "name": "Defensive Organisation",
+      "status": "proposed",
+      "definition": "Establish and maintain a connected defensive structure once the opponent has established control. The immediate question is which spaces and options the defending team can afford to leave open.",
+      "boundary": "Covers settling roles, line spacing and collective orientation during established possession; cross-link recovery immediately after loss to Defensive Transition, and specific shapes to Team & Opposition.",
+      "illustrative_subtopics": [
+        "Re-establishing defensive relationships",
+        "Maintaining compactness and coverage",
+        "Adapting shape as possession moves"
+      ],
+      "example": "A winger tracks inward when an opposition midfielder moves between the lines, reducing access to that midfielder while remaining ready to defend a wide pass.",
+      "source_refs": [
+        "S-PILOT-01",
+        "S-PILOT-03"
+      ],
+      "source_status": "framework-supported synthesis; proposed PitchPocket taxonomy, not established standard",
+      "review_status": "not_expert_reviewed"
+    },
+    {
+      "draft_local_id": "D-002:opp_build_up",
+      "name": "Defending Opposition Build-Up",
+      "status": "proposed",
+      "definition": "Influence the opponent while they construct possession from deeper positions. Players may press, screen a route, delay, or wait for a credible trigger; the point is shaping the opponent's options, not automatically chasing the ball.",
+      "boundary": "The situation is opposition build-up; high/mid/low press are tactics that can be applied in context, not permanent subtypes of individual ability.",
+      "illustrative_subtopics": [
+        "Restricting the first progression",
+        "Directing the build-up",
+        "Coordinating pressure opportunities"
+      ],
+      "example": "A striker angles the approach toward the centre-back so the central pass becomes harder; a teammate can engage if the next pass goes wide and support is available.",
+      "source_refs": [
+        "S-PILOT-01",
+        "S-PILOT-02",
+        "S-PILOT-04"
+      ],
+      "source_status": "framework-supported synthesis; proposed PitchPocket taxonomy, not established standard",
+      "review_status": "not_expert_reviewed"
+    },
+    {
+      "draft_local_id": "D-002:opp_progression",
+      "name": "Defending Opposition Progression",
+      "status": "proposed",
+      "definition": "Restrict the opponent's attempts to advance through or beyond defensive lines. Decide which routes to deny, when to step and when to protect space behind.",
+      "boundary": "Focuses on stopping advancement; differs from attacking development near high-threat spaces and immediate goal defence.",
+      "illustrative_subtopics": [
+        "Denying line-breaking access",
+        "Defending carries and runs through lines",
+        "Protecting depth while applying pressure"
+      ],
+      "example": "A central midfielder can hold the passing lane to a number 10 instead of stepping toward a centre-back whose next action is unlikely to threaten the goal; if the midfield receiver is played in, pressure and cover may need to change.",
+      "source_refs": [
+        "S-PILOT-02",
+        "S-PILOT-03",
+        "S-PILOT-04"
+      ],
+      "source_status": "framework-supported synthesis; proposed PitchPocket taxonomy, not established standard",
+      "review_status": "not_expert_reviewed"
+    },
+    {
+      "draft_local_id": "D-002:opp_attacking_development",
+      "name": "Defending Attacking Development",
+      "status": "proposed",
+      "definition": "Manage attacking combinations, rotations and runners in threatening areas before an immediate final action. The objective is to interrupt the construction of a chance or narrow the viable options.",
+      "boundary": "Not every attacking movement is a shot threat; distinguish combination defence from emergency goal protection. Cross-link collective marking methods and individual tracking.",
+      "illustrative_subtopics": [
+        "Defending combinations and rotations",
+        "Managing wide and central threats",
+        "Preventing creation of clear chances"
+      ],
+      "example": "When an overlapping full-back draws a defender wide, the adjacent midfielder protects access to a cutback area instead of both following the same runner.",
+      "source_refs": [
+        "S-PILOT-01",
+        "S-PILOT-02"
+      ],
+      "source_status": "framework-supported synthesis; proposed PitchPocket taxonomy, not established standard",
+      "review_status": "not_expert_reviewed"
+    },
+    {
+      "draft_local_id": "D-002:goal_protection",
+      "name": "Goal & Penalty-Area Protection",
+      "status": "proposed",
+      "definition": "Respond to imminent scoring threats: protect high-value areas, contest delivery or finishing, block, intercept or clear as appropriate, and coordinate with the goalkeeper.",
+      "boundary": "Penalty-area organisation can occur before an imminent attempt; goal protection concerns the actual threat. Defending techniques remain in The Player.",
+      "illustrative_subtopics": [
+        "Defending deliveries and final passes",
+        "Defending shots and direct threats",
+        "Managing second balls and rebounds"
+      ],
+      "example": "A defender who cannot safely reach the ball carrier may protect the direct shooting lane while a teammate manages the passing option; the goalkeeper adapts to the resulting angle.",
+      "source_refs": [
+        "S-PILOT-02"
+      ],
+      "source_status": "framework-supported synthesis; proposed PitchPocket taxonomy, not established standard",
+      "review_status": "not_expert_reviewed"
+    },
+    {
+      "draft_local_id": "D-002:regain_continuity",
+      "name": "Regain Opportunities & Defensive Continuity",
+      "status": "proposed",
+      "definition": "Recognise moments when a controlled challenge, interception or collective pressure can restore possession; if it does not, remain connected and reassess rather than abandon the defensive task.",
+      "boundary": "Regains can arise in every out-of-possession situation. This is a cross-cutting endpoint and continuation concept, not a required final chronological phase. After controlled regain link Attacking Transition; unresolved contests link Contested & Unstable Play.",
+      "illustrative_subtopics": [
+        "Recognising regain opportunities",
+        "Securing or contesting the regain",
+        "Resetting after an unsuccessful attempt"
+      ],
+      "example": "An opponent's heavy receiving touch creates a possible interception. A player weighs closeness, cover and the risk of being bypassed before engaging. If the ball breaks loose, the contest is not yet a controlled regain.",
+      "source_refs": [
+        "S-PILOT-01",
+        "S-PILOT-02",
+        "S-PILOT-04"
+      ],
+      "source_status": "framework-supported synthesis; proposed PitchPocket taxonomy, not established standard",
+      "review_status": "not_expert_reviewed"
+    }
+  ],
+  "candidate_edges": [
+    {
+      "edge_id": "D-002:defensive_organisation:e1",
+      "from_draft_id": "D-002:defensive_organisation",
+      "to_id": "kp_de73855af4dfb8eb",
+      "relation": "related_to",
+      "direction": "bidirectional",
+      "rationale": "Defensive positioning in relation to the team structure",
+      "status": "proposed",
+      "source_refs": [
+        "S-PILOT-01",
+        "S-PILOT-03"
+      ],
+      "note": "Proposed contextual relationship; not a demonstrated causal effect."
+    },
+    {
+      "edge_id": "D-002:defensive_organisation:e2",
+      "from_draft_id": "D-002:defensive_organisation",
+      "to_id": "kp_178e0889b5d26823",
+      "relation": "related_to",
+      "direction": "bidirectional",
+      "rationale": "Compression changes the available central space",
+      "status": "proposed",
+      "source_refs": [
+        "S-PILOT-01",
+        "S-PILOT-03"
+      ],
+      "note": "Proposed contextual relationship; not a demonstrated causal effect."
+    },
+    {
+      "edge_id": "D-002:defensive_organisation:e3",
+      "from_draft_id": "D-002:defensive_organisation",
+      "to_id": "kp_92cec62749efb1bb",
+      "relation": "related_to",
+      "direction": "bidirectional",
+      "rationale": "Cover supports pressure or movement of a nearby defender",
+      "status": "proposed",
+      "source_refs": [
+        "S-PILOT-01",
+        "S-PILOT-03"
+      ],
+      "note": "Proposed contextual relationship; not a demonstrated causal effect."
+    },
+    {
+      "edge_id": "D-002:opp_build_up:e1",
+      "from_draft_id": "D-002:opp_build_up",
+      "to_id": "kp_b20e33d62bfb91c0",
+      "relation": "related_to",
+      "direction": "bidirectional",
+      "rationale": "Individual decision to engage, delay or screen",
+      "status": "proposed",
+      "source_refs": [
+        "S-PILOT-01",
+        "S-PILOT-02",
+        "S-PILOT-04"
+      ],
+      "note": "Proposed contextual relationship; not a demonstrated causal effect."
+    },
+    {
+      "edge_id": "D-002:opp_build_up:e2",
+      "from_draft_id": "D-002:opp_build_up",
+      "to_id": "kp_f5d125101172c8be",
+      "relation": "related_to",
+      "direction": "bidirectional",
+      "rationale": "Influencing the direction of play",
+      "status": "proposed",
+      "source_refs": [
+        "S-PILOT-01",
+        "S-PILOT-02",
+        "S-PILOT-04"
+      ],
+      "note": "Proposed contextual relationship; not a demonstrated causal effect."
+    },
+    {
+      "edge_id": "D-002:opp_build_up:e3",
+      "from_draft_id": "D-002:opp_build_up",
+      "to_id": "kp_b07d732aba46d78f",
+      "relation": "related_to",
+      "direction": "bidirectional",
+      "rationale": "Denying a passing route rather than covering all space",
+      "status": "proposed",
+      "source_refs": [
+        "S-PILOT-01",
+        "S-PILOT-02",
+        "S-PILOT-04"
+      ],
+      "note": "Proposed contextual relationship; not a demonstrated causal effect."
+    },
+    {
+      "edge_id": "D-002:opp_progression:e1",
+      "from_draft_id": "D-002:opp_progression",
+      "to_id": "kp_b07d732aba46d78f",
+      "relation": "related_to",
+      "direction": "bidirectional",
+      "rationale": "Access to progressive passing lanes",
+      "status": "proposed",
+      "source_refs": [
+        "S-PILOT-02",
+        "S-PILOT-03",
+        "S-PILOT-04"
+      ],
+      "note": "Proposed contextual relationship; not a demonstrated causal effect."
+    },
+    {
+      "edge_id": "D-002:opp_progression:e2",
+      "from_draft_id": "D-002:opp_progression",
+      "to_id": "kp_dc42fbc95046dbf4",
+      "relation": "related_to",
+      "direction": "bidirectional",
+      "rationale": "Stepping out may expose space that needs protection",
+      "status": "proposed",
+      "source_refs": [
+        "S-PILOT-02",
+        "S-PILOT-03",
+        "S-PILOT-04"
+      ],
+      "note": "Proposed contextual relationship; not a demonstrated causal effect."
+    },
+    {
+      "edge_id": "D-002:opp_progression:e3",
+      "from_draft_id": "D-002:opp_progression",
+      "to_id": "kp_f1d3737cb9d3e7c5",
+      "relation": "related_to",
+      "direction": "bidirectional",
+      "rationale": "Anticipate next progressive option",
+      "status": "proposed",
+      "source_refs": [
+        "S-PILOT-02",
+        "S-PILOT-03",
+        "S-PILOT-04"
+      ],
+      "note": "Proposed contextual relationship; not a demonstrated causal effect."
+    },
+    {
+      "edge_id": "D-002:opp_attacking_development:e1",
+      "from_draft_id": "D-002:opp_attacking_development",
+      "to_id": "kp_3a229e055229bae9",
+      "relation": "related_to",
+      "direction": "bidirectional",
+      "rationale": "Tracking runners and handing over responsibilities",
+      "status": "proposed",
+      "source_refs": [
+        "S-PILOT-01",
+        "S-PILOT-02"
+      ],
+      "note": "Proposed contextual relationship; not a demonstrated causal effect."
+    },
+    {
+      "edge_id": "D-002:opp_attacking_development:e2",
+      "from_draft_id": "D-002:opp_attacking_development",
+      "to_id": "kp_10cf3dd3154b8a41",
+      "relation": "related_to",
+      "direction": "bidirectional",
+      "rationale": "Which dangerous space is prioritised",
+      "status": "proposed",
+      "source_refs": [
+        "S-PILOT-01",
+        "S-PILOT-02"
+      ],
+      "note": "Proposed contextual relationship; not a demonstrated causal effect."
+    },
+    {
+      "edge_id": "D-002:opp_attacking_development:e3",
+      "from_draft_id": "D-002:opp_attacking_development",
+      "to_id": "kp_92cec62749efb1bb",
+      "relation": "related_to",
+      "direction": "bidirectional",
+      "rationale": "Supporting the defender who engages the wide player",
+      "status": "proposed",
+      "source_refs": [
+        "S-PILOT-01",
+        "S-PILOT-02"
+      ],
+      "note": "Proposed contextual relationship; not a demonstrated causal effect."
+    },
+    {
+      "edge_id": "D-002:goal_protection:e1",
+      "from_draft_id": "D-002:goal_protection",
+      "to_id": "kp_6531349c4291516b",
+      "relation": "related_to",
+      "direction": "bidirectional",
+      "rationale": "Available defensive execution techniques",
+      "status": "proposed",
+      "source_refs": [
+        "S-PILOT-02"
+      ],
+      "note": "Proposed contextual relationship; not a demonstrated causal effect."
+    },
+    {
+      "edge_id": "D-002:goal_protection:e2",
+      "from_draft_id": "D-002:goal_protection",
+      "to_id": "kp_d325e9f56ca2d46b",
+      "relation": "related_to",
+      "direction": "bidirectional",
+      "rationale": "Individual prioritisation of threats",
+      "status": "proposed",
+      "source_refs": [
+        "S-PILOT-02"
+      ],
+      "note": "Proposed contextual relationship; not a demonstrated causal effect."
+    },
+    {
+      "edge_id": "D-002:goal_protection:e3",
+      "from_draft_id": "D-002:goal_protection",
+      "to_id": "kp_10cf3dd3154b8a41",
+      "relation": "related_to",
+      "direction": "bidirectional",
+      "rationale": "Protecting high-value space",
+      "status": "proposed",
+      "source_refs": [
+        "S-PILOT-02"
+      ],
+      "note": "Proposed contextual relationship; not a demonstrated causal effect."
+    },
+    {
+      "edge_id": "D-002:regain_continuity:e1",
+      "from_draft_id": "D-002:regain_continuity",
+      "to_id": "kp_ab2c353310f57599",
+      "relation": "related_to",
+      "direction": "bidirectional",
+      "rationale": "Interception as an execution method",
+      "status": "proposed",
+      "source_refs": [
+        "S-PILOT-01",
+        "S-PILOT-02",
+        "S-PILOT-04"
+      ],
+      "note": "Proposed contextual relationship; not a demonstrated causal effect."
+    },
+    {
+      "edge_id": "D-002:regain_continuity:e2",
+      "from_draft_id": "D-002:regain_continuity",
+      "to_id": "kp_7a8332264ff6f1ad",
+      "relation": "related_to",
+      "direction": "bidirectional",
+      "rationale": "Controlled regain opens attacking-transition context",
+      "status": "proposed",
+      "source_refs": [
+        "S-PILOT-01",
+        "S-PILOT-02",
+        "S-PILOT-04"
+      ],
+      "note": "Proposed contextual relationship; not a demonstrated causal effect."
+    },
+    {
+      "edge_id": "D-002:regain_continuity:e3",
+      "from_draft_id": "D-002:regain_continuity",
+      "to_id": "kp_fcb47fb1835dfd78",
+      "relation": "related_to",
+      "direction": "bidirectional",
+      "rationale": "Loose-ball outcomes may remain contested",
+      "status": "proposed",
+      "source_refs": [
+        "S-PILOT-01",
+        "S-PILOT-02",
+        "S-PILOT-04"
+      ],
+      "note": "Proposed contextual relationship; not a demonstrated causal effect."
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "S-PILOT-01",
+      "title": "Out of possession principles of play",
+      "organisation": "England Football Learning",
+      "author": "Luke Saunders",
+      "date": "2024-10-30",
+      "url": "https://community.thefa.com/coaching/b/insights-analysis-blogs/posts/the-out-of-possession-principles-of-play",
+      "date_accessed": "2026-12-24",
+      "type": "coaching analysis",
+      "supports": [
+        "pressing, delay, compactness, cover and control work together",
+        "role and timing vary in changing play"
+      ],
+      "limitations": "Practitioner framework and examples, not a controlled intervention study."
+    },
+    {
+      "source_id": "S-PILOT-02",
+      "title": "Out of Possession | How we Play",
+      "organisation": "The Football Association",
+      "date": null,
+      "url": "https://www.thefa.com/bootroom/resources/england-dna/how-we-play/out-of-possession",
+      "date_accessed": "2026-12-24",
+      "type": "coaching framework",
+      "supports": [
+        "strategic pressure or delay and directional control",
+        "goal protection when threat is immediate",
+        "possession regain can occur at any stage"
+      ],
+      "limitations": "England DNA philosophy, not the only valid tactical system."
+    },
+    {
+      "source_id": "S-PILOT-03",
+      "title": "Controlling the game without the ball: The mid-block and compactness",
+      "organisation": "FIFA Training Centre",
+      "date": null,
+      "url": "https://www.fifatrainingcentre.com/en/fwc2022/technical-and-tactical-analysis/controlling-the-game-without-the-ball--the-mid-block-and-compactness.php",
+      "date_accessed": "2026-12-24",
+      "type": "tournament tactical analysis",
+      "supports": [
+        "distinguishes press and block at different heights",
+        "mid-block may restrict central penetration and guide opponents outside",
+        "FIFA has a distinct event/phase coding taxonomy"
+      ],
+      "limitations": "Elite tournament examples; coding categories are not mandatory educational taxonomy."
+    },
+    {
+      "source_id": "S-PILOT-04",
+      "title": "Out of possession",
+      "organisation": "FIFA Training Centre",
+      "date": "2021-11-04",
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/out-of-possession/index.php",
+      "date_accessed": "2026-12-24",
+      "type": "football-language framework",
+      "supports": [
+        "controlled opposition possession",
+        "roles include pressure, denying progress, defensive movement, regain attempts"
+      ],
+      "limitations": "General descriptive framework; not individual player assessment."
+    }
+  ],
+  "overlap_notes": [
+    "FIFA uses high/mid/low press, high/mid/low block, recovery, defensive transition and counter-press for operational game-phase coding. Use those as contextual strategies/linked phase labels rather than blindly reproduce the coding taxonomy here.",
+    "Defensive organisation and regain are cross-cutting; may overlap with other siblings. Make this explicit and review whether they should be additional cross-links rather than sibling nodes.",
+    "Pressing, compactness, delay, cover and defensive restraint belong in reusable principles; individual pressing/marking/cover already reside in The Player."
+  ],
+  "scenario": {
+    "label": "Central midfielder dragged out by pressing",
+    "type": "hypothetical",
+    "initial_state": "Opposition centre-back controls ball; their number 6 presents centrally, full-back is wide, your midfielder is screening the central route with another teammate nearby. The centre-back plays wide.",
+    "option_a": "If teammate can pressure the wide receiver and the central route remains covered, hold or adjust to maintain access restriction and support.",
+    "option_b": "If teammate cannot engage and a pass inside is imminent, coordinate or adjust; stepping may be appropriate with cover. If pressure is not viable, deny central progression and delay.",
+    "outcome": "Your impact can be preventing an option without winning the ball. The quality of the decision depends on teammate responsibilities, distances, receiver orientation and likely next passes."
+  },
+  "echo_example": {
+    "player": "I pressed all game but they kept playing straight through us.",
+    "question": "When you stepped towards the player with the ball, what happened to the space behind you? Did a teammate cover it, did their midfielder receive there, or did they play around you another way?",
+    "why": "This helps distinguish the quality of your individual pressure from the team's cover and the passing options your movement opened.",
+    "choices": [
+      "A teammate covered it",
+      "Their midfielder received behind me",
+      "They played around us wide",
+      "Not sure / another situation"
+    ],
+    "input_policy": "Optional multi-select, skip, free text or voice.",
+    "conditional_followup": "If the player reports the midfielder received behind them: explore initial positioning, angle of approach, available cover and whether teammate instructions mattered; do not conclude one cause from one account.",
+    "insight": "Your report suggests the problem might not be how hard you pressed but what your pressing movement left available. We need to understand the passing route and support before suggesting an adjustment."
+  },
+  "mastery_example": "Explore defensive impact without tackles: how screening, cover and triggers alter opponent options. Let player choose a node to explore, rather than assigning invented scores.",
+  "quality_check": {
+    "structural": "PASS: six unique proposed children; 18 candidate edge endpoints and all source references resolve; canonical tree unchanged",
+    "coverage": "Self-reviewed: six complementary purposes, no claim of completeness",
+    "citations": "Coaching sources checked; conceptual decomposition is proposed",
+    "scenario": "Conditional, role-specific, no fabricated real player data",
+    "risks": "No clinical content, no definitive diagnosis",
+    "expert_review": "Pending"
+  },
+  "review_questions": [
+    "Should Defensive Organisation and Regain Opportunities be independent nodes as cross-cutting moments, or cross-links only?",
+    "Does the six-part breakdown complement the pending in-possession structure without imposing a fixed sequence?"
+  ],
+  "next_task": "T-003 — Attacking Transition, once this pilot is reviewed; no automatic promotion."
+}

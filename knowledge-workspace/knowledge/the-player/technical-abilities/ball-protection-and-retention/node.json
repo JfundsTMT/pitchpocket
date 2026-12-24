@@ -1,0 +1,12 @@
+{
+  "name": "Ball Protection & Retention",
+  "status": "defined",
+  "id": "kp_69ff450298268430",
+  "parent_id": "kp_bb198beedaa2884e",
+  "child_ids": [
+    "kp_28fbba49cb9c44d6",
+    "kp_ce7959011bd9e583",
+    "kp_baa7a861a170677a",
+    "kp_6bb9f0aa939b70cd"
+  ]
+}

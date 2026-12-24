@@ -1,0 +1,14 @@
+{
+  "name": "Visual Scanning & Exploration",
+  "status": "defined",
+  "id": "kp_134642e2abbccdf3",
+  "parent_id": "kp_ad746c4a0d84f258",
+  "child_ids": [
+    "kp_9d8e3955f19bc5d9",
+    "kp_c9b9402b533d51ff",
+    "kp_bfea07274b0baa26",
+    "kp_d3fa8c52ec85dc18",
+    "kp_f2e3c1b9fcfda264",
+    "kp_de2b5285a77027cd"
+  ]
+}

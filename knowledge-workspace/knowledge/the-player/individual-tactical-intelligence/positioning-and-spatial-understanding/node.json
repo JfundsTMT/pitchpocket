@@ -1,0 +1,14 @@
+{
+  "name": "Positioning & Spatial Understanding",
+  "status": "defined",
+  "id": "kp_b52f5c4643d8c422",
+  "parent_id": "kp_7cba56e2635f7b38",
+  "child_ids": [
+    "kp_587d633bf112db96",
+    "kp_07812aa1c884bfd7",
+    "kp_eaf5466032ab71b6",
+    "kp_7910286fb4885a32",
+    "kp_db166ab8eb04c83f",
+    "kp_45547876de915068"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Attention & Awareness",
+  "status": "defined",
+  "id": "kp_48a6e1d06abeb437",
+  "parent_id": "kp_ad746c4a0d84f258",
+  "child_ids": [
+    "kp_e39117d5d03032b3",
+    "kp_d73ee89146977128",
+    "kp_76e4926fc869ecb0",
+    "kp_87ca1fab03c5de1f",
+    "kp_54841579251ed434",
+    "kp_759314a009f87520"
+  ]
+}

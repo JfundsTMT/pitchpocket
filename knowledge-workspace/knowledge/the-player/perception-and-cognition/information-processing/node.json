@@ -1,0 +1,14 @@
+{
+  "name": "Information Processing",
+  "status": "defined",
+  "id": "kp_64cdd4ed263a0ec9",
+  "parent_id": "kp_ad746c4a0d84f258",
+  "child_ids": [
+    "kp_7f07e93380e9def5",
+    "kp_aad0c7ed7083e9a6",
+    "kp_14fb7c923b03db1f",
+    "kp_649c0d02c3f14cc1",
+    "kp_305e026181de6ae7",
+    "kp_0064863104c7c964"
+  ]
+}

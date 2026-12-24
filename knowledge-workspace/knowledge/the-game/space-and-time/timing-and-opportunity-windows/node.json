@@ -1,0 +1,14 @@
+{
+  "name": "Timing & Opportunity Windows",
+  "status": "defined",
+  "id": "kp_a1923fede65901b7",
+  "parent_id": "kp_ec7cfb5c73b602b5",
+  "child_ids": [
+    "kp_144a20f576ab8a6e",
+    "kp_e8c970781196aa23",
+    "kp_68abf1bfb89e81c1",
+    "kp_439dbf0df99b2602",
+    "kp_197700cccee692c1",
+    "kp_b993385edf95d2d1"
+  ]
+}

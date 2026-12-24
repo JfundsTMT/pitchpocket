@@ -1,0 +1,14 @@
+{
+  "name": "Movement Variability & Adaptability",
+  "status": "defined",
+  "id": "kp_a0689b8e31811ecc",
+  "parent_id": "kp_cad8473b4a949c58",
+  "child_ids": [
+    "kp_3eca6005cc82156b",
+    "kp_5a02a07164950511",
+    "kp_599e39a19935d0f5",
+    "kp_e1db15eda696f98e",
+    "kp_d8f2c82e9066220b",
+    "kp_cdd5f9e0d77ae23d"
+  ]
+}

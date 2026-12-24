@@ -1,0 +1,14 @@
+{
+  "name": "Playing Style & Tendencies",
+  "status": "defined",
+  "id": "kp_8730e5acd753691c",
+  "parent_id": "kp_c1bd61ef736c4718",
+  "child_ids": [
+    "kp_f4bbe31409f1b218",
+    "kp_c72ccd88c68c0fd3",
+    "kp_e253e60e204ba212",
+    "kp_bc4d4178c656c332",
+    "kp_146f5b5bad957c1d",
+    "kp_2df4066c5cf69d23"
+  ]
+}

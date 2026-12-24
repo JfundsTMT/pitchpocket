@@ -1,0 +1,14 @@
+{
+  "name": "Competitiveness & Achievement Orientation",
+  "status": "defined",
+  "id": "kp_8527b8c2a4db00d1",
+  "parent_id": "kp_cb1b2cf00e9f864b",
+  "child_ids": [
+    "kp_74fef2334d17896e",
+    "kp_aced48d6c0792cc8",
+    "kp_309521e973e32375",
+    "kp_af804e5e6697949a",
+    "kp_10c42a9ffd2c5c5f",
+    "kp_86491969dd405319"
+  ]
+}

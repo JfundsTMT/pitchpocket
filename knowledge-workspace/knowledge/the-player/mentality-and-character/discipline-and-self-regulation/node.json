@@ -1,0 +1,14 @@
+{
+  "name": "Discipline & Self-Regulation",
+  "status": "defined",
+  "id": "kp_ce3cfd90b4168e21",
+  "parent_id": "kp_cb1b2cf00e9f864b",
+  "child_ids": [
+    "kp_e9dba5b591064360",
+    "kp_5a9b220e1356afb3",
+    "kp_4d5ef2dae604e7bc",
+    "kp_270f4454bb59eb21",
+    "kp_310a5f7587b25237",
+    "kp_4e2f684527ce8d05"
+  ]
+}

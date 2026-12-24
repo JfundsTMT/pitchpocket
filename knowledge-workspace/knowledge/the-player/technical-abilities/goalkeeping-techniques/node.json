@@ -1,0 +1,14 @@
+{
+  "name": "Goalkeeping Techniques",
+  "status": "defined",
+  "id": "kp_6b6e856e9a18c34a",
+  "parent_id": "kp_bb198beedaa2884e",
+  "child_ids": [
+    "kp_74bf39d913999e95",
+    "kp_ffba81bac638db03",
+    "kp_e465bae8829f1109",
+    "kp_d17cd8c61e99eea6",
+    "kp_55cc9095802531dd",
+    "kp_e6f902c552c38065"
+  ]
+}

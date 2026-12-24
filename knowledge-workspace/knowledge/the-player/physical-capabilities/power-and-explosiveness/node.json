@@ -1,0 +1,14 @@
+{
+  "name": "Power & Explosiveness",
+  "status": "defined",
+  "id": "kp_37ee28bc73ea4526",
+  "parent_id": "kp_53d0ef9589c4cb5a",
+  "child_ids": [
+    "kp_e0d44c2467ce283b",
+    "kp_21e9b20145493f02",
+    "kp_5108dda91c16375b",
+    "kp_9c5c0bd526876da3",
+    "kp_6fcff6187a3be95a",
+    "kp_02a4901199a673ed"
+  ]
+}

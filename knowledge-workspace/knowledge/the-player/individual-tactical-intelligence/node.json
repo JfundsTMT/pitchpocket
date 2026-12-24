@@ -1,0 +1,14 @@
+{
+  "name": "Individual Tactical Intelligence",
+  "status": "defined",
+  "id": "kp_7cba56e2635f7b38",
+  "parent_id": "kp_1dc32340e7683308",
+  "child_ids": [
+    "kp_b52f5c4643d8c422",
+    "kp_a0da1b4e52dc692f",
+    "kp_9fb6c8859a58f039",
+    "kp_c500c157fbf3e602",
+    "kp_de29bfa51170ce59",
+    "kp_70cee6d2173e240d"
+  ]
+}

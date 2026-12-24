@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "knowledge_revision": "handover-2026-12-24",
+  "workspace_revision": "filesystem-2026-12-24-v1",
+  "root_id": "kp_672e6aea46d41be2",
+  "status_legend": {
+    "defined": "Prior design or later conversation reconstruction; not source-validated or final",
+    "in progress": "Child taxonomy partially established",
+    "unfinished": "Reserved area, not yet developed",
+    "proposed": "Draft requiring review; use separate draft files for new proposals"
+  },
+  "note": "File layout migration only; no canonical concept promoted or removed. Permanent node IDs preserved."
+}

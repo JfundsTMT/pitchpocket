@@ -1,0 +1,14 @@
+{
+  "name": "Force Application & Movement Efficiency",
+  "status": "defined",
+  "id": "kp_3d9687bdb36e9b61",
+  "parent_id": "kp_cad8473b4a949c58",
+  "child_ids": [
+    "kp_fd6dcacb10b0e3e2",
+    "kp_e1bd5e26a68a6ef4",
+    "kp_03f3058635393d06",
+    "kp_f22949d93541db67",
+    "kp_3748b0ee009af0da",
+    "kp_b7e62e95811c564b"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Mobility & Flexibility",
+  "status": "defined",
+  "id": "kp_b123d5282b49b215",
+  "parent_id": "kp_53d0ef9589c4cb5a",
+  "child_ids": [
+    "kp_84cf2e75448142c0",
+    "kp_5342fc716112b73b",
+    "kp_ac185c5ef6fef36f",
+    "kp_9f15ac12bacedc40",
+    "kp_31213555cd4cc034",
+    "kp_4327acf4c89bbb24"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Competitive Psychological State",
+  "status": "defined",
+  "id": "kp_2bd6099db3373131",
+  "parent_id": "kp_653b90a0f8adc22e",
+  "child_ids": [
+    "kp_a581febb7c455a2d",
+    "kp_6441a2e22a26f491",
+    "kp_281ddcc218703623",
+    "kp_025023c858525440",
+    "kp_c32af4797d60687a",
+    "kp_6ace8b1abd1e95d2"
+  ]
+}

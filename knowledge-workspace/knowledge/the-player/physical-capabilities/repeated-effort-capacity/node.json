@@ -1,0 +1,14 @@
+{
+  "name": "Repeated-Effort Capacity",
+  "status": "defined",
+  "id": "kp_c8a53a78c723c734",
+  "parent_id": "kp_53d0ef9589c4cb5a",
+  "child_ids": [
+    "kp_8e3d43ef7b01ac0c",
+    "kp_2f8a64f4c4479137",
+    "kp_5c8fa2ddef486030",
+    "kp_aee6a6380dde708b",
+    "kp_c2c4f834205fd043",
+    "kp_b623958b27fa4d24"
+  ]
+}

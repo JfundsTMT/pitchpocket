@@ -1,0 +1,14 @@
+{
+  "name": "Spatial Cognition",
+  "status": "defined",
+  "id": "kp_5106aea37149dfc6",
+  "parent_id": "kp_ad746c4a0d84f258",
+  "child_ids": [
+    "kp_01a4f76fdd9396a8",
+    "kp_fb53c028d4b21a37",
+    "kp_3abac2459a0c74b7",
+    "kp_ceebdb910ddb58ca",
+    "kp_78c05a25aeda49f2",
+    "kp_1ff36784632909f0"
+  ]
+}
