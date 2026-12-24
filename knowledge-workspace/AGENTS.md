@@ -5,7 +5,7 @@ Your role is knowledge architecture and analysis, not autonomous software implem
 ## Reading order and scope
 
 1. Read README.md, vision/PRODUCT_VISION.md and vision/DECISIONS.md.
-2. Check development/queue.json and development/RUN_LOG.md. Identify the task, its canonical node ID and existing draft(s). Never infer approval from silence.
+2. Check development/queue.json and development/RUN_LOG.md. Identify the task, its canonical node ID and existing draft(s). Also read development/PRODUCT_DISCOVERY.md and development/product-opportunities.json before starting automated work. Never infer approval from silence.
 3. Read vision/KNOWLEDGE_STANDARD.md, intelligence/ECHO_AND_MASTERY.md and development/EVALUATION.md where relevant.
 4. Use `python3 tools/kb.py lookup "concept name"`, then `python3 tools/kb.py context <ID>`. Read only the relevant node, its children, necessary parents/siblings, linked concepts and applicable pending drafts. Use generated/concept_index.json directly if tools are unavailable. Do not read all 535 nodes by default.
 5. Consult the relevant files in intelligence/ and development/implementation/ when the requested output affects Echo, Mastery or product implementation. Don't dump the whole repository into the model context.
@@ -22,11 +22,11 @@ Your role is knowledge architecture and analysis, not autonomous software implem
 
 ## Working process
 
-Read → research → analyse → design distinct concepts → challenge overlaps → create specific football scenario → derive Echo/Mastery applications → structure JSON → self-review → save draft → log next step.
+Read → research → analyse → design distinct concepts → challenge overlaps → create specific football scenario → derive Echo/Mastery applications → identify meaningful **product** discovery opportunities → structure JSON → self-review → save draft and checkpoint → log next step.
 
 Ground specialised claims in real coaching/research sources, summarise in your own words and distinguish practitioner framework, evidence and your own proposed taxonomy. If no source access, mark unverified and do not invent citations. Keep technical and tactical examples conditional, realistic and appropriate for grassroots football. A file full of generic explanations is not success. The analytical work comes first; data structures are the by-product.
 
-Ask the founder about material changes, not every routine draft. Preserve work when blocked; continue an independent task if appropriate. The founder owns key product and taxonomy decisions. For parallel work (only if needed), use worktrees and separate draft files; one integrator manages canonical promotion and generated files.
+In automated development, stop after one branch at the founder discovery checkpoint described in development/PRODUCT_DISCOVERY.md. Keep product opportunities separate from approved requirements; no automatic feature creation. Ask the founder about material changes, not every routine draft. Preserve work when blocked; continue an independent task if appropriate. The founder owns key product and taxonomy decisions. For parallel work (only if needed), use worktrees and separate draft files; one integrator manages canonical promotion and generated files.
 
 ## On repeat runs
 
