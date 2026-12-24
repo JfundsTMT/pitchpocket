@@ -1,0 +1,14 @@
+{
+  "name": "Acceleration & Deceleration Mechanics",
+  "status": "defined",
+  "id": "kp_93d6016d7d530e15",
+  "parent_id": "kp_cad8473b4a949c58",
+  "child_ids": [
+    "kp_a5b166034660f966",
+    "kp_a8feaab6fa6ee320",
+    "kp_7430dd3d4230414c",
+    "kp_a867b1f44ecca404",
+    "kp_fa600c619175186b",
+    "kp_e7043c0e55e371f7"
+  ]
+}

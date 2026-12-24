@@ -1,0 +1,14 @@
+{
+  "name": "Endurance",
+  "status": "defined",
+  "id": "kp_87d06f13871b8687",
+  "parent_id": "kp_53d0ef9589c4cb5a",
+  "child_ids": [
+    "kp_ecd960f996a07e5c",
+    "kp_a686ac2db3f36984",
+    "kp_3cb717ac1ae8aa32",
+    "kp_a08faad7200dd3b1",
+    "kp_3e12a422b20c0aeb",
+    "kp_f94fb343e52b23b3"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Football Self-Concept",
+  "status": "defined",
+  "id": "kp_6383b3aff8bf450f",
+  "parent_id": "kp_c1bd61ef736c4718",
+  "child_ids": [
+    "kp_f32c7e206a298402",
+    "kp_0c28b9841433dbcb",
+    "kp_f56c1276cf6b3782",
+    "kp_83c31a0f7fca60aa",
+    "kp_fce5a347d40e069c",
+    "kp_233f6287d79b1549"
+  ]
+}

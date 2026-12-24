@@ -1,0 +1,14 @@
+{
+  "name": "Restriction & Protection of Space",
+  "status": "defined",
+  "id": "kp_092e51516aed1822",
+  "parent_id": "kp_ec7cfb5c73b602b5",
+  "child_ids": [
+    "kp_178203071d2df963",
+    "kp_178e0889b5d26823",
+    "kp_b07d732aba46d78f",
+    "kp_f5d125101172c8be",
+    "kp_10cf3dd3154b8a41",
+    "kp_dc42fbc95046dbf4"
+  ]
+}

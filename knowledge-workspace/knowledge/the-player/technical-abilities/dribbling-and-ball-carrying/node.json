@@ -1,0 +1,13 @@
+{
+  "name": "Dribbling & Ball Carrying",
+  "status": "defined",
+  "id": "kp_bbba61604f29cf85",
+  "parent_id": "kp_bb198beedaa2884e",
+  "child_ids": [
+    "kp_9391f2c45329f2c6",
+    "kp_54d557b2828ef5e3",
+    "kp_c2a85c9bc573d250",
+    "kp_73a24bd1e852e48a",
+    "kp_309ae0da97a823a8"
+  ]
+}

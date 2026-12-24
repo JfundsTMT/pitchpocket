@@ -1,0 +1,10 @@
+{
+  "name": "Rules of the Game",
+  "status": "defined",
+  "id": "kp_ccb39ed44e7ce543",
+  "parent_id": "kp_1d9702b0c71ec129",
+  "child_ids": [
+    "kp_580e116226a64637",
+    "kp_ee045278a88ed36c"
+  ]
+}

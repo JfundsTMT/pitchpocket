@@ -1,0 +1,16 @@
+{
+  "name": "Player Identity & Characteristics",
+  "status": "defined",
+  "id": "kp_c1bd61ef736c4718",
+  "parent_id": "kp_1dc32340e7683308",
+  "child_ids": [
+    "kp_8730e5acd753691c",
+    "kp_1a25115974a8ec0a",
+    "kp_d8c828ea635dd09c",
+    "kp_d7ec5b0e19af2496",
+    "kp_6383b3aff8bf450f",
+    "kp_d55a3bdd0629403f",
+    "kp_1a9ba4af23986e3c",
+    "kp_7ceaed5785551b40"
+  ]
+}

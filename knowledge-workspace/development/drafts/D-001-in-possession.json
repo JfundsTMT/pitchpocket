@@ -1,0 +1,40 @@
+{
+  "draft_id": "D-001",
+  "base_revision": "handover-2026-12-24",
+  "status": "proposed",
+  "target_parent_id": "kp_bda784db82ec5f9c",
+  "parent_path": [
+    "Football Performance & Player Development",
+    "The Game",
+    "Phases & Moments of Play",
+    "In-Possession Play"
+  ],
+  "children": [
+    {
+      "name": "Establishing Possession & Build-Up",
+      "status": "proposed"
+    },
+    {
+      "name": "Progression Through Opposition",
+      "status": "proposed"
+    },
+    {
+      "name": "Attacking Development",
+      "status": "proposed"
+    },
+    {
+      "name": "Chance Creation",
+      "status": "proposed"
+    },
+    {
+      "name": "Attack Completion",
+      "status": "proposed"
+    },
+    {
+      "name": "Attacking Continuity & Recycling",
+      "status": "proposed"
+    }
+  ],
+  "source": "Reconstructed from latest conversation; approval not recorded",
+  "review_required": "Check boundaries with Principles of Play, spatial concepts, and continuity; approve or revise before promotion. Not validated football content."
+}

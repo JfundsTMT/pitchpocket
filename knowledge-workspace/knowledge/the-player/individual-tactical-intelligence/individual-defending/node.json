@@ -1,0 +1,14 @@
+{
+  "name": "Individual Defending",
+  "status": "defined",
+  "id": "kp_c500c157fbf3e602",
+  "parent_id": "kp_7cba56e2635f7b38",
+  "child_ids": [
+    "kp_de73855af4dfb8eb",
+    "kp_3a229e055229bae9",
+    "kp_b20e33d62bfb91c0",
+    "kp_92cec62749efb1bb",
+    "kp_c1d5e4a45e88e3fa",
+    "kp_d325e9f56ca2d46b"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Possession & Control",
+  "status": "defined",
+  "id": "kp_56eefe8aea48ff07",
+  "parent_id": "kp_1d9702b0c71ec129",
+  "child_ids": [
+    "kp_16438831d4f6725a",
+    "kp_d5ff407f41d538d1",
+    "kp_e28ee19f901e594b",
+    "kp_7ae13f491f8b630f",
+    "kp_e41502006b1a810b",
+    "kp_f3b281dc572671a4",
+    "kp_97c7a6639e91297e",
+    "kp_e0ac757d0e73f166"
+  ]
+}

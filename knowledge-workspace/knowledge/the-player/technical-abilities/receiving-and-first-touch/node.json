@@ -1,0 +1,12 @@
+{
+  "name": "Receiving & First Touch",
+  "status": "defined",
+  "id": "kp_c5efc7bb7e8a1501",
+  "parent_id": "kp_bb198beedaa2884e",
+  "child_ids": [
+    "kp_d38586310252412f",
+    "kp_90f7550ade43abba",
+    "kp_54e1f84195d68ebc",
+    "kp_13163c95ba3cba86"
+  ]
+}

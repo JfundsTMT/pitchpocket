@@ -1,0 +1,12 @@
+{
+  "name": "Shooting & Finishing",
+  "status": "defined",
+  "id": "kp_1ca8fe22cf900441",
+  "parent_id": "kp_bb198beedaa2884e",
+  "child_ids": [
+    "kp_69e5772a9b384eeb",
+    "kp_9ef78ff084289740",
+    "kp_d7e9016ecbf23a36",
+    "kp_a0bfaac6959bf5ce"
+  ]
+}

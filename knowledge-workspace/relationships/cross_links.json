@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "approved_edges": [],
+  "candidate_edges": [],
+  "note": "No approved cross-link inventory was present in saved tree. Record proposed links during each branch pass; never mark them approved automatically."
+}

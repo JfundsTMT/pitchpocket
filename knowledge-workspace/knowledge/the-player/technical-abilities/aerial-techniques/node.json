@@ -1,0 +1,12 @@
+{
+  "name": "Aerial Techniques",
+  "status": "defined",
+  "id": "kp_3347b7643fed45a5",
+  "parent_id": "kp_bb198beedaa2884e",
+  "child_ids": [
+    "kp_4166ce9b51528741",
+    "kp_cc8a59e3e6212408",
+    "kp_4501842553b99a32",
+    "kp_8236e9ea2b5ed8c9"
+  ]
+}

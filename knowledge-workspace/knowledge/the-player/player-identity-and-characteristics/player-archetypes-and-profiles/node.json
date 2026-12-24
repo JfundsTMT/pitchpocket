@@ -1,0 +1,14 @@
+{
+  "name": "Player Archetypes & Profiles",
+  "status": "defined",
+  "id": "kp_d7ec5b0e19af2496",
+  "parent_id": "kp_c1bd61ef736c4718",
+  "child_ids": [
+    "kp_4aaa926f9e37c99c",
+    "kp_471b96fbe75954cd",
+    "kp_07423340d7530511",
+    "kp_1267b3520a72b519",
+    "kp_d4ae988b0d101b0a",
+    "kp_c9533963dfb92dae"
+  ]
+}

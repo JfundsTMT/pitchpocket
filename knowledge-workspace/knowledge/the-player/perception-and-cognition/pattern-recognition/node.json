@@ -1,0 +1,14 @@
+{
+  "name": "Pattern Recognition",
+  "status": "defined",
+  "id": "kp_8298deb852d4c7be",
+  "parent_id": "kp_ad746c4a0d84f258",
+  "child_ids": [
+    "kp_6e81129a5d681bf9",
+    "kp_7d026e1a55f81bf0",
+    "kp_690ea85ffea67770",
+    "kp_d07f09caa2bc3d87",
+    "kp_b2e8006f72faf75a",
+    "kp_29a0ceeabfb256e0"
+  ]
+}

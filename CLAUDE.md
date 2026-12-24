@@ -12,6 +12,19 @@
 
 Target user: aspiring players from Sunday league to academy level. Founder is a player himself — the product must pass the "would a 19-year-old chasing it actually use this after a wet Sunday match" test. //still deciding 
 
+## Sources of truth and precedence (founder decisions, 2026-12-24)
+
+Where this file and another document disagree, the rules below decide. Decisions are recorded in `knowledge-workspace/vision/DECISIONS.md` (F-01 to F-06).
+
+- **Product promise:** "Figure Out My Game" is the primary promise. "Organise your mind" (above) is a supporting benefit, not the full ambition, which is to help players understand, investigate and develop their football performance.
+- **Roles:** ChatGPT/OpenAI generates football knowledge, analysis, scenarios, Echo intelligence, Mastery and product specification. Claude Code does engineering: repository organisation, database/API integration, UI, testing, validation and Git. Claude Code does not author, expand, simplify or restructure football knowledge.
+- **Football knowledge:** `knowledge-workspace/` is the only source. The canonical concept is `knowledge-workspace/knowledge/**/node.json` (stable IDs, never regenerated). `generated/` is derived (rebuild with `python3 tools/kb.py build`, never hand-edit); `reference/` is read-only; `development/drafts/` are proposals, never canonical until the founder approves. Start with `knowledge-workspace/AGENTS.md`; retrieve with `tools/kb.py lookup` / `context` instead of loading the whole tree. Run `python3 tools/kb.py check` and the tests in `tests/` after any change there.
+- **Live Echo behaviour:** `docs/echo-framework.md` stays authoritative for the running app (voice, four layers, crisis override). `knowledge-workspace/intelligence/` holds evolving and future design. Workspace material reaches the live app only through a reviewed engineering change, never by copying it into the prompt directly.
+- **Mind Map:** the Football Knowledge Pyramid (general, interconnected knowledge) is separate from the Personal Player Map (the player's experiences, discoveries, strengths, interests, priorities and emerging patterns). Echo connects them and may suggest personal insights and relationships, but unconfirmed interpretations are never shown as fact or auto-saved as confirmed discoveries, and the player should not have to build or maintain the map by hand. This direction supersedes the "Mind map" rules below as the target design, but **existing live behaviour stays as it is** until the revised experience has its own implementation review.
+- **Implementation plans:** the 59 plans in `docs/implementation/` are stakeholder discussion documents, not proof of implementation. `docs/implementation/PLAN_REGISTER.json` links each plan to its workspace files, screens and code to audit; every plan has `code_verified: false` until an audit checks the code. Never implement plans in bulk, and never assume a documented feature exists.
+- **Screens:** `PitchPocket_15_Screens_Claude_Code_Pack/` is the visual reference for UI work (see its `00_GLOBAL_INSTRUCTIONS.md`).
+- **Personal data:** general knowledge stays separate from player data; never write player records into `knowledge-workspace/`.
+
 ## The product spine
 The atomic unit is the **match**, not the journal entry. The app runs on the player's real fixture and training calendar.
 

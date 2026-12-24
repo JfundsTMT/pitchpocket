@@ -1,0 +1,3307 @@
+{
+  "name": "Football Performance & Player Development",
+  "status": "in progress",
+  "id": "kp_672e6aea46d41be2",
+  "children": [
+    {
+      "name": "The Player",
+      "status": "defined",
+      "id": "kp_1dc32340e7683308",
+      "children": [
+        {
+          "name": "Technical Abilities",
+          "status": "defined",
+          "id": "kp_bb198beedaa2884e",
+          "children": [
+            {
+              "name": "Receiving & First Touch",
+              "status": "defined",
+              "id": "kp_c5efc7bb7e8a1501",
+              "children": [
+                {
+                  "name": "Ball Control",
+                  "status": "defined",
+                  "id": "kp_d38586310252412f",
+                  "children": []
+                },
+                {
+                  "name": "Directional First Touch",
+                  "status": "defined",
+                  "id": "kp_90f7550ade43abba",
+                  "children": []
+                },
+                {
+                  "name": "Receiving Techniques",
+                  "status": "defined",
+                  "id": "kp_54e1f84195d68ebc",
+                  "children": []
+                },
+                {
+                  "name": "Execution Mechanics",
+                  "status": "defined",
+                  "id": "kp_13163c95ba3cba86",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Passing & Distribution",
+              "status": "defined",
+              "id": "kp_4a2b60b96abd1f53",
+              "children": [
+                {
+                  "name": "Passing Techniques",
+                  "status": "defined",
+                  "id": "kp_600ba1a1e7d74d89",
+                  "children": []
+                },
+                {
+                  "name": "Passing Control",
+                  "status": "defined",
+                  "id": "kp_eda5506e7047a9a1",
+                  "children": []
+                },
+                {
+                  "name": "Passing Mechanics",
+                  "status": "defined",
+                  "id": "kp_21b00c6171f6ee5d",
+                  "children": []
+                },
+                {
+                  "name": "Ball Delivery",
+                  "status": "defined",
+                  "id": "kp_63599e88dd8559e1",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Dribbling & Ball Carrying",
+              "status": "defined",
+              "id": "kp_bbba61604f29cf85",
+              "children": [
+                {
+                  "name": "Close Ball Control",
+                  "status": "defined",
+                  "id": "kp_9391f2c45329f2c6",
+                  "children": []
+                },
+                {
+                  "name": "Ball Manipulation",
+                  "status": "defined",
+                  "id": "kp_54d557b2828ef5e3",
+                  "children": []
+                },
+                {
+                  "name": "Ball Carrying",
+                  "status": "defined",
+                  "id": "kp_c2a85c9bc573d250",
+                  "children": []
+                },
+                {
+                  "name": "1v1 Techniques",
+                  "status": "defined",
+                  "id": "kp_73a24bd1e852e48a",
+                  "children": []
+                },
+                {
+                  "name": "Execution Mechanics",
+                  "status": "defined",
+                  "id": "kp_309ae0da97a823a8",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Shooting & Finishing",
+              "status": "defined",
+              "id": "kp_1ca8fe22cf900441",
+              "children": [
+                {
+                  "name": "Striking Techniques",
+                  "status": "defined",
+                  "id": "kp_69e5772a9b384eeb",
+                  "children": []
+                },
+                {
+                  "name": "Shot Control",
+                  "status": "defined",
+                  "id": "kp_9ef78ff084289740",
+                  "children": []
+                },
+                {
+                  "name": "Finishing Techniques",
+                  "status": "defined",
+                  "id": "kp_d7e9016ecbf23a36",
+                  "children": []
+                },
+                {
+                  "name": "Execution Mechanics",
+                  "status": "defined",
+                  "id": "kp_a0bfaac6959bf5ce",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Defensive Techniques",
+              "status": "defined",
+              "id": "kp_6531349c4291516b",
+              "children": [
+                {
+                  "name": "Tackling",
+                  "status": "defined",
+                  "id": "kp_912f261811de6cd2",
+                  "children": []
+                },
+                {
+                  "name": "Jockeying & Containment",
+                  "status": "defined",
+                  "id": "kp_d31f8f957a168091",
+                  "children": []
+                },
+                {
+                  "name": "Interception",
+                  "status": "defined",
+                  "id": "kp_ab2c353310f57599",
+                  "children": []
+                },
+                {
+                  "name": "Blocking & Deflection",
+                  "status": "defined",
+                  "id": "kp_48f7704fa64d0237",
+                  "children": []
+                },
+                {
+                  "name": "Execution Mechanics",
+                  "status": "defined",
+                  "id": "kp_468665ebf91f300a",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Aerial Techniques",
+              "status": "defined",
+              "id": "kp_3347b7643fed45a5",
+              "children": [
+                {
+                  "name": "Heading",
+                  "status": "defined",
+                  "id": "kp_4166ce9b51528741",
+                  "children": []
+                },
+                {
+                  "name": "Aerial Ball Control",
+                  "status": "defined",
+                  "id": "kp_cc8a59e3e6212408",
+                  "children": []
+                },
+                {
+                  "name": "Aerial Contact & Timing",
+                  "status": "defined",
+                  "id": "kp_4501842553b99a32",
+                  "children": []
+                },
+                {
+                  "name": "Aerial Mechanics",
+                  "status": "defined",
+                  "id": "kp_8236e9ea2b5ed8c9",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Ball Protection & Retention",
+              "status": "defined",
+              "id": "kp_69ff450298268430",
+              "children": [
+                {
+                  "name": "Shielding",
+                  "status": "defined",
+                  "id": "kp_28fbba49cb9c44d6",
+                  "children": []
+                },
+                {
+                  "name": "Ball Security",
+                  "status": "defined",
+                  "id": "kp_ce7959011bd9e583",
+                  "children": []
+                },
+                {
+                  "name": "Turning & Escaping",
+                  "status": "defined",
+                  "id": "kp_baa7a861a170677a",
+                  "children": []
+                },
+                {
+                  "name": "Retention Mechanics",
+                  "status": "defined",
+                  "id": "kp_6bb9f0aa939b70cd",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Goalkeeping Techniques",
+              "status": "defined",
+              "id": "kp_6b6e856e9a18c34a",
+              "children": [
+                {
+                  "name": "Handling & Catching",
+                  "status": "defined",
+                  "id": "kp_74bf39d913999e95",
+                  "children": []
+                },
+                {
+                  "name": "Shot-Stopping",
+                  "status": "defined",
+                  "id": "kp_ffba81bac638db03",
+                  "children": []
+                },
+                {
+                  "name": "Goalkeeping Footwork",
+                  "status": "defined",
+                  "id": "kp_e465bae8829f1109",
+                  "children": []
+                },
+                {
+                  "name": "Distribution",
+                  "status": "defined",
+                  "id": "kp_d17cd8c61e99eea6",
+                  "children": []
+                },
+                {
+                  "name": "Aerial & Cross Management",
+                  "status": "defined",
+                  "id": "kp_55cc9095802531dd",
+                  "children": []
+                },
+                {
+                  "name": "1v1 Goalkeeping",
+                  "status": "defined",
+                  "id": "kp_e6f902c552c38065",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Individual Tactical Intelligence",
+          "status": "defined",
+          "id": "kp_7cba56e2635f7b38",
+          "children": [
+            {
+              "name": "Positioning & Spatial Understanding",
+              "status": "defined",
+              "id": "kp_b52f5c4643d8c422",
+              "children": [
+                {
+                  "name": "Spatial Relationships",
+                  "status": "defined",
+                  "id": "kp_587d633bf112db96",
+                  "children": []
+                },
+                {
+                  "name": "Space Recognition",
+                  "status": "defined",
+                  "id": "kp_07812aa1c884bfd7",
+                  "children": []
+                },
+                {
+                  "name": "Positional Awareness",
+                  "status": "defined",
+                  "id": "kp_eaf5466032ab71b6",
+                  "children": []
+                },
+                {
+                  "name": "Creating & Exploiting Space",
+                  "status": "defined",
+                  "id": "kp_7910286fb4885a32",
+                  "children": []
+                },
+                {
+                  "name": "Defensive Space Management",
+                  "status": "defined",
+                  "id": "kp_db166ab8eb04c83f",
+                  "children": []
+                },
+                {
+                  "name": "Positioning Adjustments",
+                  "status": "defined",
+                  "id": "kp_45547876de915068",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Off-the-Ball Movement",
+              "status": "defined",
+              "id": "kp_a0da1b4e52dc692f",
+              "children": [
+                {
+                  "name": "Supporting Movement",
+                  "status": "defined",
+                  "id": "kp_14916d341e71701e",
+                  "children": []
+                },
+                {
+                  "name": "Penetrative Runs",
+                  "status": "defined",
+                  "id": "kp_88930ae8f6008e67",
+                  "children": []
+                },
+                {
+                  "name": "Movement to Create Space",
+                  "status": "defined",
+                  "id": "kp_cb44d12a426b5bcd",
+                  "children": []
+                },
+                {
+                  "name": "Timing",
+                  "status": "defined",
+                  "id": "kp_08f9e7880dab5f17",
+                  "children": []
+                },
+                {
+                  "name": "Movement to Receive",
+                  "status": "defined",
+                  "id": "kp_8c8739490cb1d0ee",
+                  "children": []
+                },
+                {
+                  "name": "Adaptability",
+                  "status": "defined",
+                  "id": "kp_1e1217fbaf3fb90e",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "In-Possession Decisions",
+              "status": "defined",
+              "id": "kp_9fb6c8859a58f039",
+              "children": [
+                {
+                  "name": "Action Selection",
+                  "status": "defined",
+                  "id": "kp_bb085a2e7667f531",
+                  "children": []
+                },
+                {
+                  "name": "Risk & Reward",
+                  "status": "defined",
+                  "id": "kp_00d8649ae4a7432d",
+                  "children": []
+                },
+                {
+                  "name": "Timing",
+                  "status": "defined",
+                  "id": "kp_0d7614229962422e",
+                  "children": []
+                },
+                {
+                  "name": "Option Evaluation",
+                  "status": "defined",
+                  "id": "kp_157b6daa1ae286cf",
+                  "children": []
+                },
+                {
+                  "name": "Pressure Management",
+                  "status": "defined",
+                  "id": "kp_90abf47488072b87",
+                  "children": []
+                },
+                {
+                  "name": "Adaptability",
+                  "status": "defined",
+                  "id": "kp_8846e7a36928568e",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Individual Defending",
+              "status": "defined",
+              "id": "kp_c500c157fbf3e602",
+              "children": [
+                {
+                  "name": "Defensive Positioning",
+                  "status": "defined",
+                  "id": "kp_de73855af4dfb8eb",
+                  "children": []
+                },
+                {
+                  "name": "Marking & Tracking",
+                  "status": "defined",
+                  "id": "kp_3a229e055229bae9",
+                  "children": []
+                },
+                {
+                  "name": "Pressing Decisions",
+                  "status": "defined",
+                  "id": "kp_b20e33d62bfb91c0",
+                  "children": []
+                },
+                {
+                  "name": "Cover & Support",
+                  "status": "defined",
+                  "id": "kp_92cec62749efb1bb",
+                  "children": []
+                },
+                {
+                  "name": "Duelling Intelligence",
+                  "status": "defined",
+                  "id": "kp_c1d5e4a45e88e3fa",
+                  "children": []
+                },
+                {
+                  "name": "Defensive Prioritisation",
+                  "status": "defined",
+                  "id": "kp_d325e9f56ca2d46b",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Transition Intelligence",
+              "status": "defined",
+              "id": "kp_de29bfa51170ce59",
+              "children": [
+                {
+                  "name": "Transition Recognition",
+                  "status": "defined",
+                  "id": "kp_998b98f078b55787",
+                  "children": []
+                },
+                {
+                  "name": "Attacking Transition Decisions",
+                  "status": "defined",
+                  "id": "kp_167dc50831b07579",
+                  "children": []
+                },
+                {
+                  "name": "Defensive Transition Decisions",
+                  "status": "defined",
+                  "id": "kp_65498b90c1ba4f43",
+                  "children": []
+                },
+                {
+                  "name": "Transition Positioning",
+                  "status": "defined",
+                  "id": "kp_e7a99d31ec934f37",
+                  "children": []
+                },
+                {
+                  "name": "Timing & Urgency",
+                  "status": "defined",
+                  "id": "kp_3170fa99928ec760",
+                  "children": []
+                },
+                {
+                  "name": "Role Adaptation",
+                  "status": "defined",
+                  "id": "kp_838f261fe3bfb636",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Game Adaptability",
+              "status": "defined",
+              "id": "kp_70cee6d2173e240d",
+              "children": [
+                {
+                  "name": "Opponent Adaptation",
+                  "status": "defined",
+                  "id": "kp_44ef289d0ba3ca0e",
+                  "children": []
+                },
+                {
+                  "name": "Tactical Role Adaptation",
+                  "status": "defined",
+                  "id": "kp_707c6ce01e1f8071",
+                  "children": []
+                },
+                {
+                  "name": "Game-State Awareness",
+                  "status": "defined",
+                  "id": "kp_c91798e92c0a5d43",
+                  "children": []
+                },
+                {
+                  "name": "Tempo & Rhythm",
+                  "status": "defined",
+                  "id": "kp_95560f9e0479c67c",
+                  "children": []
+                },
+                {
+                  "name": "Situational Problem-Solving",
+                  "status": "defined",
+                  "id": "kp_6b697b37ffbc2bc6",
+                  "children": []
+                },
+                {
+                  "name": "In-Game Learning & Adjustment",
+                  "status": "defined",
+                  "id": "kp_b72a044f32aa5f79",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Perception & Cognition",
+          "status": "defined",
+          "id": "kp_ad746c4a0d84f258",
+          "children": [
+            {
+              "name": "Visual Scanning & Exploration",
+              "status": "defined",
+              "id": "kp_134642e2abbccdf3",
+              "children": [
+                {
+                  "name": "Scanning Frequency",
+                  "status": "defined",
+                  "id": "kp_9d8e3955f19bc5d9",
+                  "children": []
+                },
+                {
+                  "name": "Scanning Timing",
+                  "status": "defined",
+                  "id": "kp_c9b9402b533d51ff",
+                  "children": []
+                },
+                {
+                  "name": "Scanning Direction & Coverage",
+                  "status": "defined",
+                  "id": "kp_bfea07274b0baa26",
+                  "children": []
+                },
+                {
+                  "name": "Information Identification",
+                  "status": "defined",
+                  "id": "kp_d3fa8c52ec85dc18",
+                  "children": []
+                },
+                {
+                  "name": "Scanning Under Pressure",
+                  "status": "defined",
+                  "id": "kp_f2e3c1b9fcfda264",
+                  "children": []
+                },
+                {
+                  "name": "Information Updating",
+                  "status": "defined",
+                  "id": "kp_de2b5285a77027cd",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Attention & Awareness",
+              "status": "defined",
+              "id": "kp_48a6e1d06abeb437",
+              "children": [
+                {
+                  "name": "Selective Attention",
+                  "status": "defined",
+                  "id": "kp_e39117d5d03032b3",
+                  "children": []
+                },
+                {
+                  "name": "Divided Attention",
+                  "status": "defined",
+                  "id": "kp_d73ee89146977128",
+                  "children": []
+                },
+                {
+                  "name": "Attention Switching",
+                  "status": "defined",
+                  "id": "kp_76e4926fc869ecb0",
+                  "children": []
+                },
+                {
+                  "name": "Sustained Attention",
+                  "status": "defined",
+                  "id": "kp_87ca1fab03c5de1f",
+                  "children": []
+                },
+                {
+                  "name": "Situational Awareness",
+                  "status": "defined",
+                  "id": "kp_54841579251ed434",
+                  "children": []
+                },
+                {
+                  "name": "Attentional Control Under Pressure",
+                  "status": "defined",
+                  "id": "kp_759314a009f87520",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Pattern Recognition",
+              "status": "defined",
+              "id": "kp_8298deb852d4c7be",
+              "children": [
+                {
+                  "name": "Movement Patterns",
+                  "status": "defined",
+                  "id": "kp_6e81129a5d681bf9",
+                  "children": []
+                },
+                {
+                  "name": "Tactical Patterns",
+                  "status": "defined",
+                  "id": "kp_7d026e1a55f81bf0",
+                  "children": []
+                },
+                {
+                  "name": "Opponent Behaviour",
+                  "status": "defined",
+                  "id": "kp_690ea85ffea67770",
+                  "children": []
+                },
+                {
+                  "name": "Situational Patterns",
+                  "status": "defined",
+                  "id": "kp_d07f09caa2bc3d87",
+                  "children": []
+                },
+                {
+                  "name": "Cue Recognition",
+                  "status": "defined",
+                  "id": "kp_b2e8006f72faf75a",
+                  "children": []
+                },
+                {
+                  "name": "Learning & Refinement",
+                  "status": "defined",
+                  "id": "kp_29a0ceeabfb256e0",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Anticipation & Prediction",
+              "status": "defined",
+              "id": "kp_f1d3737cb9d3e7c5",
+              "children": [
+                {
+                  "name": "Action Prediction",
+                  "status": "defined",
+                  "id": "kp_b231379760f282c9",
+                  "children": []
+                },
+                {
+                  "name": "Movement Prediction",
+                  "status": "defined",
+                  "id": "kp_25afaf80804ecef6",
+                  "children": []
+                },
+                {
+                  "name": "Ball Trajectory",
+                  "status": "defined",
+                  "id": "kp_0a4bc48c503c3260",
+                  "children": []
+                },
+                {
+                  "name": "Situational Forecasting",
+                  "status": "defined",
+                  "id": "kp_d17fcaa3a8ac26a2",
+                  "children": []
+                },
+                {
+                  "name": "Predictive Cue Utilisation",
+                  "status": "defined",
+                  "id": "kp_3db8f2536a2360f5",
+                  "children": []
+                },
+                {
+                  "name": "Prediction Updating",
+                  "status": "defined",
+                  "id": "kp_0362ce31f3187bac",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Information Processing",
+              "status": "defined",
+              "id": "kp_64cdd4ed263a0ec9",
+              "children": [
+                {
+                  "name": "Perceptual Interpretation",
+                  "status": "defined",
+                  "id": "kp_7f07e93380e9def5",
+                  "children": []
+                },
+                {
+                  "name": "Processing Speed",
+                  "status": "defined",
+                  "id": "kp_aad0c7ed7083e9a6",
+                  "children": []
+                },
+                {
+                  "name": "Information Integration",
+                  "status": "defined",
+                  "id": "kp_14fb7c923b03db1f",
+                  "children": []
+                },
+                {
+                  "name": "Working Memory",
+                  "status": "defined",
+                  "id": "kp_649c0d02c3f14cc1",
+                  "children": []
+                },
+                {
+                  "name": "Information Prioritisation",
+                  "status": "defined",
+                  "id": "kp_305e026181de6ae7",
+                  "children": []
+                },
+                {
+                  "name": "Mental Model Updating",
+                  "status": "defined",
+                  "id": "kp_0064863104c7c964",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Decision-Making Processes",
+              "status": "defined",
+              "id": "kp_67c2646fa2d9f034",
+              "children": [
+                {
+                  "name": "Option Generation",
+                  "status": "defined",
+                  "id": "kp_5b6d7902fba1c56f",
+                  "children": []
+                },
+                {
+                  "name": "Option Evaluation",
+                  "status": "defined",
+                  "id": "kp_852c74e304a4b8ad",
+                  "children": []
+                },
+                {
+                  "name": "Decision Speed",
+                  "status": "defined",
+                  "id": "kp_3a638f6b53435f90",
+                  "children": []
+                },
+                {
+                  "name": "Decision Confidence & Commitment",
+                  "status": "defined",
+                  "id": "kp_dc29d10c8f22ce68",
+                  "children": []
+                },
+                {
+                  "name": "Inhibition",
+                  "status": "defined",
+                  "id": "kp_52802b5c2f9a4c18",
+                  "children": []
+                },
+                {
+                  "name": "Revision",
+                  "status": "defined",
+                  "id": "kp_d01af367f72b0900",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Spatial Cognition",
+              "status": "defined",
+              "id": "kp_5106aea37149dfc6",
+              "children": [
+                {
+                  "name": "Spatial Representation",
+                  "status": "defined",
+                  "id": "kp_01a4f76fdd9396a8",
+                  "children": []
+                },
+                {
+                  "name": "Distance & Angle Judgement",
+                  "status": "defined",
+                  "id": "kp_fb53c028d4b21a37",
+                  "children": []
+                },
+                {
+                  "name": "Spatial Updating",
+                  "status": "defined",
+                  "id": "kp_3abac2459a0c74b7",
+                  "children": []
+                },
+                {
+                  "name": "Movement & Space Projection",
+                  "status": "defined",
+                  "id": "kp_ceebdb910ddb58ca",
+                  "children": []
+                },
+                {
+                  "name": "Egocentric & Allocentric Awareness",
+                  "status": "defined",
+                  "id": "kp_78c05a25aeda49f2",
+                  "children": []
+                },
+                {
+                  "name": "Spatial Memory",
+                  "status": "defined",
+                  "id": "kp_1ff36784632909f0",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Cognitive Flexibility",
+              "status": "defined",
+              "id": "kp_54f4c3f65bbf817a",
+              "children": [
+                {
+                  "name": "Mental Set Shifting",
+                  "status": "defined",
+                  "id": "kp_a9c7746d4306bbb3",
+                  "children": []
+                },
+                {
+                  "name": "Response Flexibility",
+                  "status": "defined",
+                  "id": "kp_1dbf1e0d43c1c2a2",
+                  "children": []
+                },
+                {
+                  "name": "Perspective Switching",
+                  "status": "defined",
+                  "id": "kp_f8f38a9a031d9447",
+                  "children": []
+                },
+                {
+                  "name": "Expectation Adjustment",
+                  "status": "defined",
+                  "id": "kp_3bc93da70d032012",
+                  "children": []
+                },
+                {
+                  "name": "Flexibility Under Pressure",
+                  "status": "defined",
+                  "id": "kp_6fde041f24e3cc8b",
+                  "children": []
+                },
+                {
+                  "name": "Strategy Switching",
+                  "status": "defined",
+                  "id": "kp_8694e3fe702f4c6f",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Physical Capabilities",
+          "status": "defined",
+          "id": "kp_53d0ef9589c4cb5a",
+          "children": [
+            {
+              "name": "Speed",
+              "status": "defined",
+              "id": "kp_db25776059814baf",
+              "children": [
+                {
+                  "name": "Acceleration",
+                  "status": "defined",
+                  "id": "kp_6d05738d68038609",
+                  "children": []
+                },
+                {
+                  "name": "Maximum Sprinting Speed",
+                  "status": "defined",
+                  "id": "kp_ab1cda1f8975ad66",
+                  "children": []
+                },
+                {
+                  "name": "Sprint Speed Maintenance",
+                  "status": "defined",
+                  "id": "kp_ea29f63cc5c03b8c",
+                  "children": []
+                },
+                {
+                  "name": "Deceleration",
+                  "status": "defined",
+                  "id": "kp_3580c4943e0cb745",
+                  "children": []
+                },
+                {
+                  "name": "Speed Expression Under Constraints",
+                  "status": "defined",
+                  "id": "kp_52508a22b41404bb",
+                  "children": []
+                },
+                {
+                  "name": "Speed Consistency",
+                  "status": "defined",
+                  "id": "kp_f29a9b8730b9813d",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Agility & Change of Direction",
+              "status": "defined",
+              "id": "kp_c58f5bb204682c1a",
+              "children": [
+                {
+                  "name": "Change-of-Direction Speed",
+                  "status": "defined",
+                  "id": "kp_3b965e642c300a8d",
+                  "children": []
+                },
+                {
+                  "name": "Reactive Agility",
+                  "status": "defined",
+                  "id": "kp_e5d9394a6e0e2a4e",
+                  "children": []
+                },
+                {
+                  "name": "Deceleration Capacity",
+                  "status": "defined",
+                  "id": "kp_2faacc4457b2ec29",
+                  "children": []
+                },
+                {
+                  "name": "Reacceleration",
+                  "status": "defined",
+                  "id": "kp_8fe86817ba48658f",
+                  "children": []
+                },
+                {
+                  "name": "Multidirectional Movement",
+                  "status": "defined",
+                  "id": "kp_b191e8692aa0bc19",
+                  "children": []
+                },
+                {
+                  "name": "Movement Redirection Control",
+                  "status": "defined",
+                  "id": "kp_7229f0105b054e52",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Strength",
+              "status": "defined",
+              "id": "kp_a97564e5343930cf",
+              "children": [
+                {
+                  "name": "Maximum Strength",
+                  "status": "defined",
+                  "id": "kp_c47befe2cd6ee748",
+                  "children": []
+                },
+                {
+                  "name": "Relative Strength",
+                  "status": "defined",
+                  "id": "kp_6b4cd33a25a4ee78",
+                  "children": []
+                },
+                {
+                  "name": "Eccentric Strength",
+                  "status": "defined",
+                  "id": "kp_73eb1b260e2819b1",
+                  "children": []
+                },
+                {
+                  "name": "Isometric Strength",
+                  "status": "defined",
+                  "id": "kp_95d9534a4c74c8db",
+                  "children": []
+                },
+                {
+                  "name": "Unilateral Strength",
+                  "status": "defined",
+                  "id": "kp_de5e6f73135cf071",
+                  "children": []
+                },
+                {
+                  "name": "Strength Endurance",
+                  "status": "defined",
+                  "id": "kp_54dd9e4718a48854",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Power & Explosiveness",
+              "status": "defined",
+              "id": "kp_37ee28bc73ea4526",
+              "children": [
+                {
+                  "name": "Rate of Force Development",
+                  "status": "defined",
+                  "id": "kp_e0d44c2467ce283b",
+                  "children": []
+                },
+                {
+                  "name": "Lower-Body Power",
+                  "status": "defined",
+                  "id": "kp_21e9b20145493f02",
+                  "children": []
+                },
+                {
+                  "name": "Vertical Explosiveness",
+                  "status": "defined",
+                  "id": "kp_5108dda91c16375b",
+                  "children": []
+                },
+                {
+                  "name": "Horizontal Explosiveness",
+                  "status": "defined",
+                  "id": "kp_9c5c0bd526876da3",
+                  "children": []
+                },
+                {
+                  "name": "Reactive Strength",
+                  "status": "defined",
+                  "id": "kp_6fcff6187a3be95a",
+                  "children": []
+                },
+                {
+                  "name": "Explosive Action Repeatability",
+                  "status": "defined",
+                  "id": "kp_02a4901199a673ed",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Endurance",
+              "status": "defined",
+              "id": "kp_87d06f13871b8687",
+              "children": [
+                {
+                  "name": "Aerobic Capacity",
+                  "status": "defined",
+                  "id": "kp_ecd960f996a07e5c",
+                  "children": []
+                },
+                {
+                  "name": "Aerobic Efficiency & Thresholds",
+                  "status": "defined",
+                  "id": "kp_a686ac2db3f36984",
+                  "children": []
+                },
+                {
+                  "name": "Anaerobic Capacity",
+                  "status": "defined",
+                  "id": "kp_3cb717ac1ae8aa32",
+                  "children": []
+                },
+                {
+                  "name": "Muscular Endurance",
+                  "status": "defined",
+                  "id": "kp_a08faad7200dd3b1",
+                  "children": []
+                },
+                {
+                  "name": "Fatigue Resistance",
+                  "status": "defined",
+                  "id": "kp_3e12a422b20c0aeb",
+                  "children": []
+                },
+                {
+                  "name": "Football-Specific Endurance",
+                  "status": "defined",
+                  "id": "kp_f94fb343e52b23b3",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Mobility & Flexibility",
+              "status": "defined",
+              "id": "kp_b123d5282b49b215",
+              "children": [
+                {
+                  "name": "Joint Range of Motion",
+                  "status": "defined",
+                  "id": "kp_84cf2e75448142c0",
+                  "children": []
+                },
+                {
+                  "name": "Muscle-Tendon Extensibility",
+                  "status": "defined",
+                  "id": "kp_5342fc716112b73b",
+                  "children": []
+                },
+                {
+                  "name": "Active Mobility",
+                  "status": "defined",
+                  "id": "kp_ac185c5ef6fef36f",
+                  "children": []
+                },
+                {
+                  "name": "Dynamic Mobility",
+                  "status": "defined",
+                  "id": "kp_9f15ac12bacedc40",
+                  "children": []
+                },
+                {
+                  "name": "Mobility Under Load",
+                  "status": "defined",
+                  "id": "kp_31213555cd4cc034",
+                  "children": []
+                },
+                {
+                  "name": "Movement Range Adaptability",
+                  "status": "defined",
+                  "id": "kp_4327acf4c89bbb24",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Balance & Stability",
+              "status": "defined",
+              "id": "kp_ef3f3b04c0f32a56",
+              "children": [
+                {
+                  "name": "Static Balance",
+                  "status": "defined",
+                  "id": "kp_5ec33cdca5caf1c6",
+                  "children": []
+                },
+                {
+                  "name": "Dynamic Balance",
+                  "status": "defined",
+                  "id": "kp_d860c086d4490723",
+                  "children": []
+                },
+                {
+                  "name": "Postural Stability",
+                  "status": "defined",
+                  "id": "kp_b9a4014a0b49b359",
+                  "children": []
+                },
+                {
+                  "name": "Single-Leg Stability",
+                  "status": "defined",
+                  "id": "kp_ea18cbe9882ba19b",
+                  "children": []
+                },
+                {
+                  "name": "Reactive Balance",
+                  "status": "defined",
+                  "id": "kp_0ff32d1c8d1cf689",
+                  "children": []
+                },
+                {
+                  "name": "Balance Recovery",
+                  "status": "defined",
+                  "id": "kp_2f73e0154714e5f0",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Repeated-Effort Capacity",
+              "status": "defined",
+              "id": "kp_c8a53a78c723c734",
+              "children": [
+                {
+                  "name": "Repeated Sprint Ability",
+                  "status": "defined",
+                  "id": "kp_8e3d43ef7b01ac0c",
+                  "children": []
+                },
+                {
+                  "name": "High-Intensity Effort Repeatability",
+                  "status": "defined",
+                  "id": "kp_2f8a64f4c4479137",
+                  "children": []
+                },
+                {
+                  "name": "Between-Effort Recovery",
+                  "status": "defined",
+                  "id": "kp_5c8fa2ddef486030",
+                  "children": []
+                },
+                {
+                  "name": "Performance Decrement Resistance",
+                  "status": "defined",
+                  "id": "kp_aee6a6380dde708b",
+                  "children": []
+                },
+                {
+                  "name": "Intermittent Exercise Capacity",
+                  "status": "defined",
+                  "id": "kp_c2c4f834205fd043",
+                  "children": []
+                },
+                {
+                  "name": "Repeated-Effort Adaptability",
+                  "status": "defined",
+                  "id": "kp_b623958b27fa4d24",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Movement & Biomechanics",
+          "status": "defined",
+          "id": "kp_cad8473b4a949c58",
+          "children": [
+            {
+              "name": "Running & Sprint Mechanics",
+              "status": "defined",
+              "id": "kp_8c2faac8c47bfe99",
+              "children": [
+                {
+                  "name": "Running Posture & Alignment",
+                  "status": "defined",
+                  "id": "kp_4a002fbb02a37564",
+                  "children": []
+                },
+                {
+                  "name": "Stride Mechanics",
+                  "status": "defined",
+                  "id": "kp_2cce6828ef18d36c",
+                  "children": []
+                },
+                {
+                  "name": "Foot Strike & Ground Contact",
+                  "status": "defined",
+                  "id": "kp_695cbb8e5967d8f6",
+                  "children": []
+                },
+                {
+                  "name": "Lower-Limb Coordination",
+                  "status": "defined",
+                  "id": "kp_8fd17f34c95662a9",
+                  "children": []
+                },
+                {
+                  "name": "Arm Action & Upper-Body Coordination",
+                  "status": "defined",
+                  "id": "kp_cd1d4835b3313eab",
+                  "children": []
+                },
+                {
+                  "name": "Sprint Phase Mechanics",
+                  "status": "defined",
+                  "id": "kp_ca7e65359c7b89ed",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Acceleration & Deceleration Mechanics",
+              "status": "defined",
+              "id": "kp_93d6016d7d530e15",
+              "children": [
+                {
+                  "name": "Starting & Initial Step",
+                  "status": "defined",
+                  "id": "kp_a5b166034660f966",
+                  "children": []
+                },
+                {
+                  "name": "Acceleration Body Positioning",
+                  "status": "defined",
+                  "id": "kp_a8feaab6fa6ee320",
+                  "children": []
+                },
+                {
+                  "name": "Propulsive Force Application",
+                  "status": "defined",
+                  "id": "kp_7430dd3d4230414c",
+                  "children": []
+                },
+                {
+                  "name": "Braking Mechanics",
+                  "status": "defined",
+                  "id": "kp_a867b1f44ecca404",
+                  "children": []
+                },
+                {
+                  "name": "Deceleration Footwork",
+                  "status": "defined",
+                  "id": "kp_fa600c619175186b",
+                  "children": []
+                },
+                {
+                  "name": "Acceleration–Deceleration Transitions",
+                  "status": "defined",
+                  "id": "kp_e7043c0e55e371f7",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Change-of-Direction Mechanics",
+              "status": "defined",
+              "id": "kp_8c6f36e3c3e13b92",
+              "children": [
+                {
+                  "name": "Foot Placement & Plant Mechanics",
+                  "status": "defined",
+                  "id": "kp_4d6b266a3fd49804",
+                  "children": []
+                },
+                {
+                  "name": "Body Lean & Centre-of-Mass Control",
+                  "status": "defined",
+                  "id": "kp_301657a700ef8f82",
+                  "children": []
+                },
+                {
+                  "name": "Joint Positioning & Coordination",
+                  "status": "defined",
+                  "id": "kp_4062da566017c542",
+                  "children": []
+                },
+                {
+                  "name": "Braking-to-Propulsion",
+                  "status": "defined",
+                  "id": "kp_e41560ea64de95ad",
+                  "children": []
+                },
+                {
+                  "name": "Turning & Pivoting",
+                  "status": "defined",
+                  "id": "kp_02e4e3cb146132e5",
+                  "children": []
+                },
+                {
+                  "name": "Direction-Change Efficiency",
+                  "status": "defined",
+                  "id": "kp_012362337d67e2cd",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Jumping & Landing Mechanics",
+              "status": "defined",
+              "id": "kp_2453a03a46435d20",
+              "children": [
+                {
+                  "name": "Take-Off",
+                  "status": "defined",
+                  "id": "kp_3f6f64bbffe113d8",
+                  "children": []
+                },
+                {
+                  "name": "Single- & Double-Leg Jumping",
+                  "status": "defined",
+                  "id": "kp_726322ee22e0fe19",
+                  "children": []
+                },
+                {
+                  "name": "Aerial Body Control",
+                  "status": "defined",
+                  "id": "kp_b17d32a43d16e53b",
+                  "children": []
+                },
+                {
+                  "name": "Landing Mechanics",
+                  "status": "defined",
+                  "id": "kp_b720f593adb4ace3",
+                  "children": []
+                },
+                {
+                  "name": "Impact Absorption & Force Management",
+                  "status": "defined",
+                  "id": "kp_c10dc8adb4d1ab9b",
+                  "children": []
+                },
+                {
+                  "name": "Landing-to-Movement Transitions",
+                  "status": "defined",
+                  "id": "kp_aa633d276f7d718c",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Posture & Body Orientation",
+              "status": "defined",
+              "id": "kp_bfa572dc4c184a46",
+              "children": [
+                {
+                  "name": "Postural Alignment",
+                  "status": "defined",
+                  "id": "kp_ca8facf4c69adc56",
+                  "children": []
+                },
+                {
+                  "name": "Body Orientation",
+                  "status": "defined",
+                  "id": "kp_426ce3c2ea84d5c2",
+                  "children": []
+                },
+                {
+                  "name": "Centre-of-Mass Management",
+                  "status": "defined",
+                  "id": "kp_bb51bf0bcae082d1",
+                  "children": []
+                },
+                {
+                  "name": "Trunk & Pelvic Control",
+                  "status": "defined",
+                  "id": "kp_d8622c43f4008cfc",
+                  "children": []
+                },
+                {
+                  "name": "Postural Adjustments",
+                  "status": "defined",
+                  "id": "kp_bb6fd270a564c093",
+                  "children": []
+                },
+                {
+                  "name": "Orientation Transitions",
+                  "status": "defined",
+                  "id": "kp_4b8d222d7fed4e6a",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Coordination & Motor Control",
+              "status": "defined",
+              "id": "kp_f93a4c7295de244f",
+              "children": [
+                {
+                  "name": "Interlimb Coordination",
+                  "status": "defined",
+                  "id": "kp_560afde9f61e53d7",
+                  "children": []
+                },
+                {
+                  "name": "Intralimb Coordination",
+                  "status": "defined",
+                  "id": "kp_9c2ceac59a3685fa",
+                  "children": []
+                },
+                {
+                  "name": "Movement Timing & Sequencing",
+                  "status": "defined",
+                  "id": "kp_cbc3b00bfcb7d00c",
+                  "children": []
+                },
+                {
+                  "name": "Motor Precision & Control",
+                  "status": "defined",
+                  "id": "kp_13f384c3304f01a0",
+                  "children": []
+                },
+                {
+                  "name": "Sensorimotor Integration",
+                  "status": "defined",
+                  "id": "kp_ce3d822839eba340",
+                  "children": []
+                },
+                {
+                  "name": "Motor Adaptability",
+                  "status": "defined",
+                  "id": "kp_fcb395ecbdaf183e",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Force Application & Movement Efficiency",
+              "status": "defined",
+              "id": "kp_3d9687bdb36e9b61",
+              "children": [
+                {
+                  "name": "Force Direction & Orientation",
+                  "status": "defined",
+                  "id": "kp_fd6dcacb10b0e3e2",
+                  "children": []
+                },
+                {
+                  "name": "Force Transmission",
+                  "status": "defined",
+                  "id": "kp_e1bd5e26a68a6ef4",
+                  "children": []
+                },
+                {
+                  "name": "Ground Interaction",
+                  "status": "defined",
+                  "id": "kp_03f3058635393d06",
+                  "children": []
+                },
+                {
+                  "name": "Mechanical Efficiency",
+                  "status": "defined",
+                  "id": "kp_f22949d93541db67",
+                  "children": []
+                },
+                {
+                  "name": "Elastic Energy Utilisation",
+                  "status": "defined",
+                  "id": "kp_3748b0ee009af0da",
+                  "children": []
+                },
+                {
+                  "name": "Force Application Adaptability",
+                  "status": "defined",
+                  "id": "kp_b7e62e95811c564b",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Movement Variability & Adaptability",
+              "status": "defined",
+              "id": "kp_a0689b8e31811ecc",
+              "children": [
+                {
+                  "name": "Movement Pattern Variability",
+                  "status": "defined",
+                  "id": "kp_3eca6005cc82156b",
+                  "children": []
+                },
+                {
+                  "name": "Environmental Adaptation",
+                  "status": "defined",
+                  "id": "kp_5a02a07164950511",
+                  "children": []
+                },
+                {
+                  "name": "Task-Specific Adaptation",
+                  "status": "defined",
+                  "id": "kp_599e39a19935d0f5",
+                  "children": []
+                },
+                {
+                  "name": "Movement Under Constraints",
+                  "status": "defined",
+                  "id": "kp_e1db15eda696f98e",
+                  "children": []
+                },
+                {
+                  "name": "Movement Consistency & Robustness",
+                  "status": "defined",
+                  "id": "kp_d8f2c82e9066220b",
+                  "children": []
+                },
+                {
+                  "name": "Movement Reorganisation",
+                  "status": "defined",
+                  "id": "kp_cdd5f9e0d77ae23d",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Psychological Performance",
+          "status": "defined",
+          "id": "kp_653b90a0f8adc22e",
+          "children": [
+            {
+              "name": "Confidence & Self-Belief",
+              "status": "defined",
+              "id": "kp_3911f50c055d874e",
+              "children": [
+                {
+                  "name": "Football Self-Efficacy",
+                  "status": "defined",
+                  "id": "kp_ae10c064680673f1",
+                  "children": []
+                },
+                {
+                  "name": "Situational Confidence",
+                  "status": "defined",
+                  "id": "kp_fdce65cec1d7e12b",
+                  "children": []
+                },
+                {
+                  "name": "Decision Confidence",
+                  "status": "defined",
+                  "id": "kp_f0d103a63ba080f7",
+                  "children": []
+                },
+                {
+                  "name": "Confidence Stability",
+                  "status": "defined",
+                  "id": "kp_c9ce99a08c66baf7",
+                  "children": []
+                },
+                {
+                  "name": "Confidence Sources",
+                  "status": "defined",
+                  "id": "kp_ad1581c20e976780",
+                  "children": []
+                },
+                {
+                  "name": "Confidence Expression",
+                  "status": "defined",
+                  "id": "kp_ef76380cbe31a41c",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Emotional Regulation",
+              "status": "defined",
+              "id": "kp_0e2abd46f004d42b",
+              "children": [
+                {
+                  "name": "Emotional Awareness",
+                  "status": "defined",
+                  "id": "kp_9936045219d0a93c",
+                  "children": []
+                },
+                {
+                  "name": "Emotional Trigger Recognition",
+                  "status": "defined",
+                  "id": "kp_70cd870b2fbad3dd",
+                  "children": []
+                },
+                {
+                  "name": "Emotional Response Regulation",
+                  "status": "defined",
+                  "id": "kp_3706aa2a98eab4c0",
+                  "children": []
+                },
+                {
+                  "name": "Emotional Recovery",
+                  "status": "defined",
+                  "id": "kp_b261e4191a5d6b5f",
+                  "children": []
+                },
+                {
+                  "name": "Emotional Expression & Behaviour",
+                  "status": "defined",
+                  "id": "kp_39a934869244d83f",
+                  "children": []
+                },
+                {
+                  "name": "Emotion Regulation Strategies",
+                  "status": "defined",
+                  "id": "kp_9d79db3f1ddbd976",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Pressure & Performance Anxiety",
+              "status": "defined",
+              "id": "kp_f95038b7eb3c6234",
+              "children": [
+                {
+                  "name": "Perceived Performance Pressure",
+                  "status": "defined",
+                  "id": "kp_449c4c68c7a4a333",
+                  "children": []
+                },
+                {
+                  "name": "Fear of Failure & Evaluation",
+                  "status": "defined",
+                  "id": "kp_0f8839c3dc3f6500",
+                  "children": []
+                },
+                {
+                  "name": "Cognitive Anxiety",
+                  "status": "defined",
+                  "id": "kp_c29d7b292443875b",
+                  "children": []
+                },
+                {
+                  "name": "Somatic Anxiety",
+                  "status": "defined",
+                  "id": "kp_efcd9a158daf6cc2",
+                  "children": []
+                },
+                {
+                  "name": "Pressure Appraisal & Coping",
+                  "status": "defined",
+                  "id": "kp_37e20af549fe8f01",
+                  "children": []
+                },
+                {
+                  "name": "Performance Under Pressure",
+                  "status": "defined",
+                  "id": "kp_883591df53be4d1f",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Composure & Psychological Control",
+              "status": "defined",
+              "id": "kp_5666b7e23b45c0a9",
+              "children": [
+                {
+                  "name": "Behavioural Composure",
+                  "status": "defined",
+                  "id": "kp_e78f781681a0b172",
+                  "children": []
+                },
+                {
+                  "name": "Decision Composure",
+                  "status": "defined",
+                  "id": "kp_3884affc0aa14518",
+                  "children": []
+                },
+                {
+                  "name": "Execution Composure",
+                  "status": "defined",
+                  "id": "kp_68b7a036acd9153a",
+                  "children": []
+                },
+                {
+                  "name": "Attentional Control Under Pressure",
+                  "status": "defined",
+                  "id": "kp_0ae7a32f5a453871",
+                  "children": []
+                },
+                {
+                  "name": "Psychological Reset & Refocusing",
+                  "status": "defined",
+                  "id": "kp_7aebf9324137ab70",
+                  "children": []
+                },
+                {
+                  "name": "Composure Adaptability",
+                  "status": "defined",
+                  "id": "kp_1d48557e4d9523f4",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Focus & Mental Readiness",
+              "status": "defined",
+              "id": "kp_1919bdd9bdae43a3",
+              "children": [
+                {
+                  "name": "Pre-Performance Mental Preparation",
+                  "status": "defined",
+                  "id": "kp_30ffef827684bfeb",
+                  "children": []
+                },
+                {
+                  "name": "Task-Focused Mindset",
+                  "status": "defined",
+                  "id": "kp_0eff336b7e8dfaec",
+                  "children": []
+                },
+                {
+                  "name": "Concentration Maintenance",
+                  "status": "defined",
+                  "id": "kp_3cd0f8fe259549c1",
+                  "children": []
+                },
+                {
+                  "name": "Distraction Management",
+                  "status": "defined",
+                  "id": "kp_93e8486a18ab3eed",
+                  "children": []
+                },
+                {
+                  "name": "Mental Activation & Readiness",
+                  "status": "defined",
+                  "id": "kp_846daa01fd5707a4",
+                  "children": []
+                },
+                {
+                  "name": "Focus Recovery & Re-engagement",
+                  "status": "defined",
+                  "id": "kp_06bd844d1b76988a",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Response to Mistakes & Setbacks",
+              "status": "defined",
+              "id": "kp_193f5448f3a1bc48",
+              "children": [
+                {
+                  "name": "Mistake Recognition & Interpretation",
+                  "status": "defined",
+                  "id": "kp_1efaaae72242483b",
+                  "children": []
+                },
+                {
+                  "name": "Immediate Psychological Response",
+                  "status": "defined",
+                  "id": "kp_79589a038028164c",
+                  "children": []
+                },
+                {
+                  "name": "Performance Recovery",
+                  "status": "defined",
+                  "id": "kp_e804b3877f03882c",
+                  "children": []
+                },
+                {
+                  "name": "Setback Appraisal & Perspective",
+                  "status": "defined",
+                  "id": "kp_cf6ba537e7fc773c",
+                  "children": []
+                },
+                {
+                  "name": "Learning-Oriented Reflection",
+                  "status": "defined",
+                  "id": "kp_71a08d052d6e4437",
+                  "children": []
+                },
+                {
+                  "name": "Response Adaptability",
+                  "status": "defined",
+                  "id": "kp_9dea16d4e9cdcffe",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Self-Talk & Performance Thinking",
+              "status": "defined",
+              "id": "kp_9ce94cfbecdb5f78",
+              "children": [
+                {
+                  "name": "Internal Dialogue Awareness",
+                  "status": "defined",
+                  "id": "kp_0460c41b4f9ad862",
+                  "children": []
+                },
+                {
+                  "name": "Instructional Self-Talk",
+                  "status": "defined",
+                  "id": "kp_c2c8cfa8e20080a1",
+                  "children": []
+                },
+                {
+                  "name": "Motivational Self-Talk",
+                  "status": "defined",
+                  "id": "kp_475f8cde790e3533",
+                  "children": []
+                },
+                {
+                  "name": "Thought Patterns & Interpretation",
+                  "status": "defined",
+                  "id": "kp_80d37f1453350797",
+                  "children": []
+                },
+                {
+                  "name": "Cognitive Reframing",
+                  "status": "defined",
+                  "id": "kp_0116baf62d1c68bf",
+                  "children": []
+                },
+                {
+                  "name": "Thought Regulation & Flexibility",
+                  "status": "defined",
+                  "id": "kp_f9021e8e679696d8",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Competitive Psychological State",
+              "status": "defined",
+              "id": "kp_2bd6099db3373131",
+              "children": [
+                {
+                  "name": "Psychological Arousal",
+                  "status": "defined",
+                  "id": "kp_a581febb7c455a2d",
+                  "children": []
+                },
+                {
+                  "name": "Competitive Engagement",
+                  "status": "defined",
+                  "id": "kp_6441a2e22a26f491",
+                  "children": []
+                },
+                {
+                  "name": "Competitive Drive & Intensity",
+                  "status": "defined",
+                  "id": "kp_281ddcc218703623",
+                  "children": []
+                },
+                {
+                  "name": "Performance State Awareness",
+                  "status": "defined",
+                  "id": "kp_025023c858525440",
+                  "children": []
+                },
+                {
+                  "name": "Psychological State Regulation",
+                  "status": "defined",
+                  "id": "kp_c32af4797d60687a",
+                  "children": []
+                },
+                {
+                  "name": "Performance State Adaptability",
+                  "status": "defined",
+                  "id": "kp_6ace8b1abd1e95d2",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Mentality & Character",
+          "status": "defined",
+          "id": "kp_cb1b2cf00e9f864b",
+          "children": [
+            {
+              "name": "Growth Mindset & Learning Orientation",
+              "status": "defined",
+              "id": "kp_5e5bed41c14816d1",
+              "children": [
+                {
+                  "name": "Beliefs About Ability Development",
+                  "status": "defined",
+                  "id": "kp_58986944492a1ac1",
+                  "children": []
+                },
+                {
+                  "name": "Learning Goal Orientation",
+                  "status": "defined",
+                  "id": "kp_17102f6020e87910",
+                  "children": []
+                },
+                {
+                  "name": "Challenge-Seeking Orientation",
+                  "status": "defined",
+                  "id": "kp_0caed1a378be2583",
+                  "children": []
+                },
+                {
+                  "name": "Mistakes as Learning Information",
+                  "status": "defined",
+                  "id": "kp_e3d0a0d6ac38cc7c",
+                  "children": []
+                },
+                {
+                  "name": "Learning Curiosity & Exploration",
+                  "status": "defined",
+                  "id": "kp_d5a06e9526d99648",
+                  "children": []
+                },
+                {
+                  "name": "Reflective Learning Orientation",
+                  "status": "defined",
+                  "id": "kp_b8b3c2a7983b564e",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Discipline & Self-Regulation",
+              "status": "defined",
+              "id": "kp_ce3cfd90b4168e21",
+              "children": [
+                {
+                  "name": "Behavioural Self-Control",
+                  "status": "defined",
+                  "id": "kp_e9dba5b591064360",
+                  "children": []
+                },
+                {
+                  "name": "Habit Formation & Maintenance",
+                  "status": "defined",
+                  "id": "kp_5a9b220e1356afb3",
+                  "children": []
+                },
+                {
+                  "name": "Goal-Directed Self-Regulation",
+                  "status": "defined",
+                  "id": "kp_4d5ef2dae604e7bc",
+                  "children": []
+                },
+                {
+                  "name": "Consistency & Follow-Through",
+                  "status": "defined",
+                  "id": "kp_270f4454bb59eb21",
+                  "children": []
+                },
+                {
+                  "name": "Delayed Gratification & Prioritisation",
+                  "status": "defined",
+                  "id": "kp_310a5f7587b25237",
+                  "children": []
+                },
+                {
+                  "name": "Self-Monitoring & Adjustment",
+                  "status": "defined",
+                  "id": "kp_4e2f684527ce8d05",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Resilience & Perseverance",
+              "status": "defined",
+              "id": "kp_310c1b58deaf065b",
+              "children": [
+                {
+                  "name": "Adversity Response",
+                  "status": "defined",
+                  "id": "kp_06cf0154c4bac2d7",
+                  "children": []
+                },
+                {
+                  "name": "Goal Persistence",
+                  "status": "defined",
+                  "id": "kp_45a76ee7d20c26c5",
+                  "children": []
+                },
+                {
+                  "name": "Setback Recovery & Re-engagement",
+                  "status": "defined",
+                  "id": "kp_81102754d2bb7eaa",
+                  "children": []
+                },
+                {
+                  "name": "Adaptability Through Adversity",
+                  "status": "defined",
+                  "id": "kp_bb7170384c6d1736",
+                  "children": []
+                },
+                {
+                  "name": "Tolerance of Difficulty & Uncertainty",
+                  "status": "defined",
+                  "id": "kp_0f28ab6ce645cb7d",
+                  "children": []
+                },
+                {
+                  "name": "Support-Seeking & Resourcefulness",
+                  "status": "defined",
+                  "id": "kp_939d881ce1a9a28d",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Work Ethic & Commitment",
+              "status": "defined",
+              "id": "kp_1b8b54f7f189c63e",
+              "children": [
+                {
+                  "name": "Effort Investment",
+                  "status": "defined",
+                  "id": "kp_fe3a58c26ac62be4",
+                  "children": []
+                },
+                {
+                  "name": "Training Commitment",
+                  "status": "defined",
+                  "id": "kp_d2704a5266b8ba16",
+                  "children": []
+                },
+                {
+                  "name": "Deliberate Improvement Orientation",
+                  "status": "defined",
+                  "id": "kp_b7b70f9e71977d73",
+                  "children": []
+                },
+                {
+                  "name": "Preparation & Professional Standards",
+                  "status": "defined",
+                  "id": "kp_5bed93e17369755f",
+                  "children": []
+                },
+                {
+                  "name": "Commitment Consistency",
+                  "status": "defined",
+                  "id": "kp_72a1154fffcfc488",
+                  "children": []
+                },
+                {
+                  "name": "Team & Collective Commitment",
+                  "status": "defined",
+                  "id": "kp_0206ae0bfb364801",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Accountability & Responsibility",
+              "status": "defined",
+              "id": "kp_0243783251f98775",
+              "children": [
+                {
+                  "name": "Personal Accountability",
+                  "status": "defined",
+                  "id": "kp_e2bde7e5968d8ad9",
+                  "children": []
+                },
+                {
+                  "name": "Role & Responsibility Ownership",
+                  "status": "defined",
+                  "id": "kp_aacc17c9387b3dd0",
+                  "children": []
+                },
+                {
+                  "name": "Constructive Self-Evaluation",
+                  "status": "defined",
+                  "id": "kp_cacf207a891f5be3",
+                  "children": []
+                },
+                {
+                  "name": "Responsibility for Development",
+                  "status": "defined",
+                  "id": "kp_193c1c710306743c",
+                  "children": []
+                },
+                {
+                  "name": "Reliability & Trustworthiness",
+                  "status": "defined",
+                  "id": "kp_d8b2ab3b6f434131",
+                  "children": []
+                },
+                {
+                  "name": "Corrective Action & Accountability",
+                  "status": "defined",
+                  "id": "kp_0b6d55c0869e0ba2",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Competitiveness & Achievement Orientation",
+              "status": "defined",
+              "id": "kp_8527b8c2a4db00d1",
+              "children": [
+                {
+                  "name": "Competitive Drive",
+                  "status": "defined",
+                  "id": "kp_74fef2334d17896e",
+                  "children": []
+                },
+                {
+                  "name": "Achievement Goal Orientation",
+                  "status": "defined",
+                  "id": "kp_aced48d6c0792cc8",
+                  "children": []
+                },
+                {
+                  "name": "Personal Performance Standards",
+                  "status": "defined",
+                  "id": "kp_309521e973e32375",
+                  "children": []
+                },
+                {
+                  "name": "Success & Failure Interpretation",
+                  "status": "defined",
+                  "id": "kp_af804e5e6697949a",
+                  "children": []
+                },
+                {
+                  "name": "Competitive Challenge Orientation",
+                  "status": "defined",
+                  "id": "kp_10c42a9ffd2c5c5f",
+                  "children": []
+                },
+                {
+                  "name": "Ambition & Achievement Aspiration",
+                  "status": "defined",
+                  "id": "kp_86491969dd405319",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Coachability & Openness to Feedback",
+              "status": "defined",
+              "id": "kp_b4c89ff6cc0919df",
+              "children": [
+                {
+                  "name": "Feedback Receptiveness",
+                  "status": "defined",
+                  "id": "kp_76f96229a742036a",
+                  "children": []
+                },
+                {
+                  "name": "Feedback Interpretation",
+                  "status": "defined",
+                  "id": "kp_fc3f4e05e33f6753",
+                  "children": []
+                },
+                {
+                  "name": "Feedback Evaluation & Discernment",
+                  "status": "defined",
+                  "id": "kp_6e612cec18987425",
+                  "children": []
+                },
+                {
+                  "name": "Feedback Application",
+                  "status": "defined",
+                  "id": "kp_95b3f141a92a9081",
+                  "children": []
+                },
+                {
+                  "name": "Clarification & Dialogue",
+                  "status": "defined",
+                  "id": "kp_8bdc14fd043b1689",
+                  "children": []
+                },
+                {
+                  "name": "Learning from Multiple Perspectives",
+                  "status": "defined",
+                  "id": "kp_bad1c41d9df31ab0",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Leadership, Respect & Team Character",
+              "status": "defined",
+              "id": "kp_9a46d110965d133f",
+              "children": [
+                {
+                  "name": "Leadership & Positive Influence",
+                  "status": "defined",
+                  "id": "kp_e8c3dad3037cc0e2",
+                  "children": []
+                },
+                {
+                  "name": "Respect & Sportsmanship",
+                  "status": "defined",
+                  "id": "kp_54dfd02ec2d0ba02",
+                  "children": []
+                },
+                {
+                  "name": "Communication & Interpersonal Conduct",
+                  "status": "defined",
+                  "id": "kp_31adbcee785d9963",
+                  "children": []
+                },
+                {
+                  "name": "Teamwork & Collective Responsibility",
+                  "status": "defined",
+                  "id": "kp_5e31c4cd5fb9101f",
+                  "children": []
+                },
+                {
+                  "name": "Conflict Management & Resolution",
+                  "status": "defined",
+                  "id": "kp_08cf5b209a920b8b",
+                  "children": []
+                },
+                {
+                  "name": "Empathy & Social Awareness",
+                  "status": "defined",
+                  "id": "kp_5ea84579f992473e",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Ego & Competitive Identity",
+              "status": "defined",
+              "id": "kp_acc711b45865b3d8",
+              "children": [
+                {
+                  "name": "Competitive Self-Concept",
+                  "status": "defined",
+                  "id": "kp_4930b6702fdf416e",
+                  "children": []
+                },
+                {
+                  "name": "Individual Expression & Assertion",
+                  "status": "defined",
+                  "id": "kp_34a0b99d3a2b164b",
+                  "children": []
+                },
+                {
+                  "name": "Recognition & Status Orientation",
+                  "status": "defined",
+                  "id": "kp_708d3ad6e103911c",
+                  "children": []
+                },
+                {
+                  "name": "Ego Defensiveness",
+                  "status": "defined",
+                  "id": "kp_192f54a4140ccdf9",
+                  "children": []
+                },
+                {
+                  "name": "Ego Flexibility & Adaptability",
+                  "status": "defined",
+                  "id": "kp_bb08241b10b647e7",
+                  "children": []
+                },
+                {
+                  "name": "Individual–Collective Balance",
+                  "status": "defined",
+                  "id": "kp_5c1724a0c951fd2c",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Player Identity & Characteristics",
+          "status": "defined",
+          "id": "kp_c1bd61ef736c4718",
+          "children": [
+            {
+              "name": "Playing Style & Tendencies",
+              "status": "defined",
+              "id": "kp_8730e5acd753691c",
+              "children": [
+                {
+                  "name": "In-Possession Playing Tendencies",
+                  "status": "defined",
+                  "id": "kp_f4bbe31409f1b218",
+                  "children": []
+                },
+                {
+                  "name": "Off-the-Ball Playing Tendencies",
+                  "status": "defined",
+                  "id": "kp_c72ccd88c68c0fd3",
+                  "children": []
+                },
+                {
+                  "name": "Defensive Playing Tendencies",
+                  "status": "defined",
+                  "id": "kp_e253e60e204ba212",
+                  "children": []
+                },
+                {
+                  "name": "Risk & Creativity Preferences",
+                  "status": "defined",
+                  "id": "kp_bc4d4178c656c332",
+                  "children": []
+                },
+                {
+                  "name": "Tempo & Rhythm Preferences",
+                  "status": "defined",
+                  "id": "kp_146f5b5bad957c1d",
+                  "children": []
+                },
+                {
+                  "name": "Situational Style Adaptability",
+                  "status": "defined",
+                  "id": "kp_2df4066c5cf69d23",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Positional Identity & Role Preferences",
+              "status": "defined",
+              "id": "kp_1a25115974a8ec0a",
+              "children": [
+                {
+                  "name": "Positional Preferences",
+                  "status": "defined",
+                  "id": "kp_e9acf62ecbd0e5b9",
+                  "children": []
+                },
+                {
+                  "name": "Tactical Role Preferences",
+                  "status": "defined",
+                  "id": "kp_5d01651ea5bfafa4",
+                  "children": []
+                },
+                {
+                  "name": "Spatial & Operating Preferences",
+                  "status": "defined",
+                  "id": "kp_cc6d51b1df3e1866",
+                  "children": []
+                },
+                {
+                  "name": "Responsibility Preferences",
+                  "status": "defined",
+                  "id": "kp_678d141d54703cad",
+                  "children": []
+                },
+                {
+                  "name": "Positional & Role Suitability",
+                  "status": "defined",
+                  "id": "kp_0447668ca508f6a2",
+                  "children": []
+                },
+                {
+                  "name": "Positional & Role Aspirations",
+                  "status": "defined",
+                  "id": "kp_9968b3671373b948",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Strengths & Development Areas",
+              "status": "defined",
+              "id": "kp_d8c828ea635dd09c",
+              "children": [
+                {
+                  "name": "Established Strengths",
+                  "status": "defined",
+                  "id": "kp_c3de90507ec31892",
+                  "children": []
+                },
+                {
+                  "name": "Emerging Strengths",
+                  "status": "defined",
+                  "id": "kp_da78abac61f1b8d4",
+                  "children": []
+                },
+                {
+                  "name": "Performance Limitations",
+                  "status": "defined",
+                  "id": "kp_40897f732419a28c",
+                  "children": []
+                },
+                {
+                  "name": "Context-Dependent Capabilities",
+                  "status": "defined",
+                  "id": "kp_df710f97f21e0f01",
+                  "children": []
+                },
+                {
+                  "name": "Development Opportunities",
+                  "status": "defined",
+                  "id": "kp_16ffccfcef35a2d1",
+                  "children": []
+                },
+                {
+                  "name": "Perceived vs Demonstrated Ability",
+                  "status": "defined",
+                  "id": "kp_8249fb5121f968f9",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Player Archetypes & Profiles",
+              "status": "defined",
+              "id": "kp_d7ec5b0e19af2496",
+              "children": [
+                {
+                  "name": "Technical Profiles",
+                  "status": "defined",
+                  "id": "kp_4aaa926f9e37c99c",
+                  "children": []
+                },
+                {
+                  "name": "Tactical & Functional Profiles",
+                  "status": "defined",
+                  "id": "kp_471b96fbe75954cd",
+                  "children": []
+                },
+                {
+                  "name": "Physical & Movement Profiles",
+                  "status": "defined",
+                  "id": "kp_07423340d7530511",
+                  "children": []
+                },
+                {
+                  "name": "Cognitive & Behavioural Profiles",
+                  "status": "defined",
+                  "id": "kp_1267b3520a72b519",
+                  "children": []
+                },
+                {
+                  "name": "Hybrid & Multidimensional Profiles",
+                  "status": "defined",
+                  "id": "kp_d4ae988b0d101b0a",
+                  "children": []
+                },
+                {
+                  "name": "Profile Recognition & Evolution",
+                  "status": "defined",
+                  "id": "kp_c9533963dfb92dae",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Football Self-Concept",
+              "status": "defined",
+              "id": "kp_6383b3aff8bf450f",
+              "children": [
+                {
+                  "name": "Perceived Football Ability",
+                  "status": "defined",
+                  "id": "kp_f32c7e206a298402",
+                  "children": []
+                },
+                {
+                  "name": "Football Identity & Self-Definition",
+                  "status": "defined",
+                  "id": "kp_0c28b9841433dbcb",
+                  "children": []
+                },
+                {
+                  "name": "Perceived Potential",
+                  "status": "defined",
+                  "id": "kp_f56c1276cf6b3782",
+                  "children": []
+                },
+                {
+                  "name": "Ideal Football Self",
+                  "status": "defined",
+                  "id": "kp_83c31a0f7fca60aa",
+                  "children": []
+                },
+                {
+                  "name": "Socially Influenced Self-Concept",
+                  "status": "defined",
+                  "id": "kp_fce5a347d40e069c",
+                  "children": []
+                },
+                {
+                  "name": "Self-Concept Alignment & Revision",
+                  "status": "defined",
+                  "id": "kp_233f6287d79b1549",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Individual Attributes & Characteristics",
+              "status": "defined",
+              "id": "kp_d55a3bdd0629403f",
+              "children": [
+                {
+                  "name": "Physical & Anthropometric Characteristics",
+                  "status": "defined",
+                  "id": "kp_234dc282f159a77d",
+                  "children": []
+                },
+                {
+                  "name": "Laterality & Limb Dominance",
+                  "status": "defined",
+                  "id": "kp_214dad1a3b075118",
+                  "children": []
+                },
+                {
+                  "name": "Individual Movement Characteristics",
+                  "status": "defined",
+                  "id": "kp_5c2308b1eb5d2835",
+                  "children": []
+                },
+                {
+                  "name": "Individual Expression & Flair",
+                  "status": "defined",
+                  "id": "kp_0aeed5c3a6122984",
+                  "children": []
+                },
+                {
+                  "name": "Individual Learning Characteristics",
+                  "status": "defined",
+                  "id": "kp_7f9bad316e714c24",
+                  "children": []
+                },
+                {
+                  "name": "Characteristic Interactions & Individuality",
+                  "status": "defined",
+                  "id": "kp_f9b082ea4e74cb8b",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Versatility & Role Adaptability",
+              "status": "defined",
+              "id": "kp_1a9ba4af23986e3c",
+              "children": [
+                {
+                  "name": "Positional Versatility",
+                  "status": "defined",
+                  "id": "kp_43da45cbd6c02584",
+                  "children": []
+                },
+                {
+                  "name": "Functional & Role Versatility",
+                  "status": "defined",
+                  "id": "kp_dbbcb1fb0e9e2fe7",
+                  "children": []
+                },
+                {
+                  "name": "Tactical System Adaptability",
+                  "status": "defined",
+                  "id": "kp_c74a3b7c261321a5",
+                  "children": []
+                },
+                {
+                  "name": "Capability Transfer",
+                  "status": "defined",
+                  "id": "kp_873c103be850faec",
+                  "children": []
+                },
+                {
+                  "name": "Role Transition & Familiarisation",
+                  "status": "defined",
+                  "id": "kp_4398fd0a1c8a9d6e",
+                  "children": []
+                },
+                {
+                  "name": "Versatility Development & Specialisation",
+                  "status": "defined",
+                  "id": "kp_3719f5280ed6be35",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Identity Development & Evolution",
+              "status": "defined",
+              "id": "kp_7ceaed5785551b40",
+              "children": [
+                {
+                  "name": "Football Identity Formation",
+                  "status": "defined",
+                  "id": "kp_628783e48a17d9bf",
+                  "children": []
+                },
+                {
+                  "name": "Identity Continuity & Change",
+                  "status": "defined",
+                  "id": "kp_c941081d6b3b5cdd",
+                  "children": []
+                },
+                {
+                  "name": "Identity Exploration & Experimentation",
+                  "status": "defined",
+                  "id": "kp_0b7bf0e76ebeb949",
+                  "children": []
+                },
+                {
+                  "name": "Capability & Identity Expansion",
+                  "status": "defined",
+                  "id": "kp_cb686fe31efb91ad",
+                  "children": []
+                },
+                {
+                  "name": "Developmental Transitions",
+                  "status": "defined",
+                  "id": "kp_7534bcb8231a3d7c",
+                  "children": []
+                },
+                {
+                  "name": "Identity Integration & Future Direction",
+                  "status": "defined",
+                  "id": "kp_edc9e14b5f7c956c",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Game",
+      "status": "in progress",
+      "id": "kp_e154daaa6ad35862",
+      "children": [
+        {
+          "name": "Game Foundations & Logic",
+          "status": "defined",
+          "id": "kp_1d9702b0c71ec129",
+          "children": [
+            {
+              "name": "Game Objectives & Purpose",
+              "status": "defined",
+              "id": "kp_c7c3e1c962ad004a",
+              "children": [
+                {
+                  "name": "Competitive Objectives",
+                  "status": "defined",
+                  "id": "kp_eba9fbf2137c4dff",
+                  "children": []
+                },
+                {
+                  "name": "Objectives of Play",
+                  "status": "defined",
+                  "id": "kp_132c367bc572cf11",
+                  "children": []
+                },
+                {
+                  "name": "Purpose & Contribution of Football Actions",
+                  "status": "defined",
+                  "id": "kp_f333247bbcefebda",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Rules of the Game",
+              "status": "defined",
+              "id": "kp_ccb39ed44e7ce543",
+              "children": [
+                {
+                  "name": "Understanding the Rules",
+                  "status": "defined",
+                  "id": "kp_580e116226a64637",
+                  "children": []
+                },
+                {
+                  "name": "How Rules Shape the Game",
+                  "status": "defined",
+                  "id": "kp_ee045278a88ed36c",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Understanding the Pitch",
+              "status": "defined",
+              "id": "kp_dad05d6089c647f6",
+              "children": []
+            },
+            {
+              "name": "Possession & Control",
+              "status": "defined",
+              "id": "kp_56eefe8aea48ff07",
+              "children": [
+                {
+                  "name": "Possession States",
+                  "status": "defined",
+                  "id": "kp_16438831d4f6725a",
+                  "children": []
+                },
+                {
+                  "name": "Possession Retention & Loss",
+                  "status": "defined",
+                  "id": "kp_d5ff407f41d538d1",
+                  "children": []
+                },
+                {
+                  "name": "Possession Quality",
+                  "status": "defined",
+                  "id": "kp_e28ee19f901e594b",
+                  "children": []
+                },
+                {
+                  "name": "Possession Progression",
+                  "status": "defined",
+                  "id": "kp_7ae13f491f8b630f",
+                  "children": []
+                },
+                {
+                  "name": "Territorial Control",
+                  "status": "defined",
+                  "id": "kp_e41502006b1a810b",
+                  "children": []
+                },
+                {
+                  "name": "Tempo & Rhythm Control",
+                  "status": "defined",
+                  "id": "kp_f3b281dc572671a4",
+                  "children": []
+                },
+                {
+                  "name": "Control Without Possession",
+                  "status": "defined",
+                  "id": "kp_97c7a6639e91297e",
+                  "children": []
+                },
+                {
+                  "name": "Control & Risk Management",
+                  "status": "defined",
+                  "id": "kp_e0ac757d0e73f166",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Opposition & Competition",
+              "status": "defined",
+              "id": "kp_9b6cf4caa7c4e64c",
+              "children": [
+                {
+                  "name": "Opposing Objectives",
+                  "status": "defined",
+                  "id": "kp_fbbf3046d64fef6a",
+                  "children": []
+                },
+                {
+                  "name": "Opposition & Constraints",
+                  "status": "defined",
+                  "id": "kp_5a9ca97d78f2d292",
+                  "children": []
+                },
+                {
+                  "name": "Competitive Interactions",
+                  "status": "defined",
+                  "id": "kp_3d4b62a44628b266",
+                  "children": []
+                },
+                {
+                  "name": "Uncertainty & Unpredictability",
+                  "status": "defined",
+                  "id": "kp_ceebe68c7087ff10",
+                  "children": []
+                },
+                {
+                  "name": "Competitive Adaptation",
+                  "status": "defined",
+                  "id": "kp_7b7ce730b5e665a8",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Football Formats",
+              "status": "defined",
+              "id": "kp_4fbeac7e3a7009e6",
+              "children": [
+                {
+                  "name": "Game Formats & Characteristics",
+                  "status": "defined",
+                  "id": "kp_7f383bd951b34c06",
+                  "children": []
+                },
+                {
+                  "name": "Structural Constraints",
+                  "status": "defined",
+                  "id": "kp_469866f64bfb5e4f",
+                  "children": []
+                },
+                {
+                  "name": "Format-Specific Demands",
+                  "status": "defined",
+                  "id": "kp_4c04c8b916ec8dda",
+                  "children": []
+                },
+                {
+                  "name": "Transfer Between Formats",
+                  "status": "defined",
+                  "id": "kp_688ce414c119f5d0",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Space & Time",
+          "status": "defined",
+          "id": "kp_ec7cfb5c73b602b5",
+          "children": [
+            {
+              "name": "Nature & Value of Space",
+              "status": "defined",
+              "id": "kp_6ad905678c7ddb7a",
+              "children": [
+                {
+                  "name": "Available Space",
+                  "status": "defined",
+                  "id": "kp_c382ccc5c45cd713",
+                  "children": []
+                },
+                {
+                  "name": "Accessible Space",
+                  "status": "defined",
+                  "id": "kp_c0e879d286043cd9",
+                  "children": []
+                },
+                {
+                  "name": "Valuable Space",
+                  "status": "defined",
+                  "id": "kp_0cbf4d3bae137ce6",
+                  "children": []
+                },
+                {
+                  "name": "Spatial Relationships",
+                  "status": "defined",
+                  "id": "kp_dc91c94d60665627",
+                  "children": []
+                },
+                {
+                  "name": "Spatial Density & Distribution",
+                  "status": "defined",
+                  "id": "kp_c5025f5e4d251394",
+                  "children": []
+                },
+                {
+                  "name": "Dynamic Space",
+                  "status": "defined",
+                  "id": "kp_f124cf911f5f459b",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Creation & Manipulation of Space",
+              "status": "defined",
+              "id": "kp_459d242756e5d410",
+              "children": [
+                {
+                  "name": "Space Creation Through Movement",
+                  "status": "defined",
+                  "id": "kp_7c2ce3fc8d4d9062",
+                  "children": []
+                },
+                {
+                  "name": "Attraction & Displacement",
+                  "status": "defined",
+                  "id": "kp_b7c16d0962ca4bc3",
+                  "children": []
+                },
+                {
+                  "name": "Stretching & Separation",
+                  "status": "defined",
+                  "id": "kp_cfdfccfd871b4e22",
+                  "children": []
+                },
+                {
+                  "name": "Space Creation Through Ball Movement",
+                  "status": "defined",
+                  "id": "kp_4a4188357c51c269",
+                  "children": []
+                },
+                {
+                  "name": "Space Redistribution",
+                  "status": "defined",
+                  "id": "kp_b359a57de6ee9951",
+                  "children": []
+                },
+                {
+                  "name": "Creating Space for Self & Others",
+                  "status": "defined",
+                  "id": "kp_69d72004b8bf3194",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Occupation & Exploitation of Space",
+              "status": "defined",
+              "id": "kp_357bb4f5f399c627",
+              "children": [
+                {
+                  "name": "Spatial Occupation",
+                  "status": "defined",
+                  "id": "kp_4d08c9f8bcd92e92",
+                  "children": []
+                },
+                {
+                  "name": "Accessing Space",
+                  "status": "defined",
+                  "id": "kp_b81d5548ac416d96",
+                  "children": []
+                },
+                {
+                  "name": "Occupation Timing",
+                  "status": "defined",
+                  "id": "kp_846d67ba779d6397",
+                  "children": []
+                },
+                {
+                  "name": "Spatial Utilisation",
+                  "status": "defined",
+                  "id": "kp_4c77e82c40e234ad",
+                  "children": []
+                },
+                {
+                  "name": "Sequential Exploitation",
+                  "status": "defined",
+                  "id": "kp_53bebef37e65407d",
+                  "children": []
+                },
+                {
+                  "name": "Spatial Opportunity Trade-offs",
+                  "status": "defined",
+                  "id": "kp_6a25c155596ee878",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Restriction & Protection of Space",
+              "status": "defined",
+              "id": "kp_092e51516aed1822",
+              "children": [
+                {
+                  "name": "Space Denial",
+                  "status": "defined",
+                  "id": "kp_178203071d2df963",
+                  "children": []
+                },
+                {
+                  "name": "Spatial Compression",
+                  "status": "defined",
+                  "id": "kp_178e0889b5d26823",
+                  "children": []
+                },
+                {
+                  "name": "Access Restriction",
+                  "status": "defined",
+                  "id": "kp_b07d732aba46d78f",
+                  "children": []
+                },
+                {
+                  "name": "Directional Control",
+                  "status": "defined",
+                  "id": "kp_f5d125101172c8be",
+                  "children": []
+                },
+                {
+                  "name": "Spatial Protection & Prioritisation",
+                  "status": "defined",
+                  "id": "kp_10cf3dd3154b8a41",
+                  "children": []
+                },
+                {
+                  "name": "Spatial Coverage & Vulnerability",
+                  "status": "defined",
+                  "id": "kp_dc42fbc95046dbf4",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Time & Pressure",
+              "status": "defined",
+              "id": "kp_a2c1f471d1588324",
+              "children": [
+                {
+                  "name": "Available & Usable Time",
+                  "status": "defined",
+                  "id": "kp_d434c58b16cdcf37",
+                  "children": []
+                },
+                {
+                  "name": "Sources & Forms of Pressure",
+                  "status": "defined",
+                  "id": "kp_2f3469bc13c7011d",
+                  "children": []
+                },
+                {
+                  "name": "Time Creation",
+                  "status": "defined",
+                  "id": "kp_9801933d33a8c3af",
+                  "children": []
+                },
+                {
+                  "name": "Time Reduction",
+                  "status": "defined",
+                  "id": "kp_74073abbc938011a",
+                  "children": []
+                },
+                {
+                  "name": "Temporal Advantage",
+                  "status": "defined",
+                  "id": "kp_05cf8daaf81b4e28",
+                  "children": []
+                },
+                {
+                  "name": "Perceived vs Actual Time",
+                  "status": "defined",
+                  "id": "kp_333267095740c8db",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Timing & Opportunity Windows",
+              "status": "defined",
+              "id": "kp_a1923fede65901b7",
+              "children": [
+                {
+                  "name": "Opportunity Emergence",
+                  "status": "defined",
+                  "id": "kp_144a20f576ab8a6e",
+                  "children": []
+                },
+                {
+                  "name": "Opportunity Duration & Closure",
+                  "status": "defined",
+                  "id": "kp_e8c970781196aa23",
+                  "children": []
+                },
+                {
+                  "name": "Action Timing",
+                  "status": "defined",
+                  "id": "kp_68abf1bfb89e81c1",
+                  "children": []
+                },
+                {
+                  "name": "Synchronisation of Actions",
+                  "status": "defined",
+                  "id": "kp_439dbf0df99b2602",
+                  "children": []
+                },
+                {
+                  "name": "Temporal Sequencing",
+                  "status": "defined",
+                  "id": "kp_197700cccee692c1",
+                  "children": []
+                },
+                {
+                  "name": "Patience & Delayed Action",
+                  "status": "defined",
+                  "id": "kp_b993385edf95d2d1",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Space–Time Interactions",
+              "status": "defined",
+              "id": "kp_87cb820b1fc40138",
+              "children": [
+                {
+                  "name": "Space–Time Availability",
+                  "status": "defined",
+                  "id": "kp_ade4d9a63c53301a",
+                  "children": []
+                },
+                {
+                  "name": "Movement & Interception Dynamics",
+                  "status": "defined",
+                  "id": "kp_0bc5f7e477746746",
+                  "children": []
+                },
+                {
+                  "name": "Space–Time Trade-offs",
+                  "status": "defined",
+                  "id": "kp_656802aaa75164d6",
+                  "children": []
+                },
+                {
+                  "name": "Dynamic Spatial Advantage",
+                  "status": "defined",
+                  "id": "kp_bd9783edfd0558f8",
+                  "children": []
+                },
+                {
+                  "name": "Space–Time Coordination",
+                  "status": "defined",
+                  "id": "kp_c249966cf9eda3a4",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Phases & Moments of Play",
+          "status": "in progress",
+          "id": "kp_6423044c6805f739",
+          "children": [
+            {
+              "name": "In-Possession Play",
+              "status": "unfinished",
+              "id": "kp_bda784db82ec5f9c",
+              "children": []
+            },
+            {
+              "name": "Out-of-Possession Play",
+              "status": "unfinished",
+              "id": "kp_0bbc79711d2eac46",
+              "children": []
+            },
+            {
+              "name": "Attacking Transition",
+              "status": "unfinished",
+              "id": "kp_7a8332264ff6f1ad",
+              "children": []
+            },
+            {
+              "name": "Defensive Transition",
+              "status": "unfinished",
+              "id": "kp_02847af405605070",
+              "children": []
+            },
+            {
+              "name": "Contested & Unstable Play",
+              "status": "unfinished",
+              "id": "kp_fcb47fb1835dfd78",
+              "children": []
+            },
+            {
+              "name": "Restarts & Set-Piece Moments",
+              "status": "unfinished",
+              "id": "kp_9ff7f60e94550d06",
+              "children": []
+            },
+            {
+              "name": "Phase Interactions & Continuity",
+              "status": "unfinished",
+              "id": "kp_9c481b3a20c1c1a6",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Principles of Play",
+          "status": "unfinished",
+          "id": "kp_8b5a06261917e204",
+          "children": []
+        },
+        {
+          "name": "Game Dynamics & Interactions",
+          "status": "unfinished",
+          "id": "kp_5757a82214649136",
+          "children": []
+        },
+        {
+          "name": "Opportunities, Advantages & Threats",
+          "status": "unfinished",
+          "id": "kp_472fe08c98fe1f80",
+          "children": []
+        },
+        {
+          "name": "Game State & Context",
+          "status": "unfinished",
+          "id": "kp_10bac3a1f1c00f5a",
+          "children": []
+        },
+        {
+          "name": "Football Situations & Scenarios",
+          "status": "unfinished",
+          "id": "kp_048e1030fcedadab",
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Team & Opposition",
+      "status": "unfinished",
+      "id": "kp_112cbfae5ad04319",
+      "children": []
+    },
+    {
+      "name": "Performance Environment",
+      "status": "unfinished",
+      "id": "kp_4a0c09996e403585",
+      "children": []
+    },
+    {
+      "name": "Training & Development",
+      "status": "unfinished",
+      "id": "kp_f8de0b417c7705d4",
+      "children": []
+    },
+    {
+      "name": "Health & Readiness",
+      "status": "unfinished",
+      "id": "kp_c0ce8fc0d9d2086c",
+      "children": []
+    }
+  ],
+  "schema_version": 1,
+  "revision": "handover-2026-12-24",
+  "status_legend": {
+    "defined": "Prior design or later conversation reconstruction; not source-validated or final",
+    "in progress": "Child taxonomy partially established",
+    "unfinished": "Reserved area, not yet developed",
+    "proposed": "Draft requiring review; use separate draft files for new proposals"
+  }
+}

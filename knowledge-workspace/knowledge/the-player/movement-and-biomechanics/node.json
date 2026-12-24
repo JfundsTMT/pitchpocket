@@ -1,0 +1,16 @@
+{
+  "name": "Movement & Biomechanics",
+  "status": "defined",
+  "id": "kp_cad8473b4a949c58",
+  "parent_id": "kp_1dc32340e7683308",
+  "child_ids": [
+    "kp_8c2faac8c47bfe99",
+    "kp_93d6016d7d530e15",
+    "kp_8c6f36e3c3e13b92",
+    "kp_2453a03a46435d20",
+    "kp_bfa572dc4c184a46",
+    "kp_f93a4c7295de244f",
+    "kp_3d9687bdb36e9b61",
+    "kp_a0689b8e31811ecc"
+  ]
+}

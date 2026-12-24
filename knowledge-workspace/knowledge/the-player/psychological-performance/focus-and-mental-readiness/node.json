@@ -1,0 +1,14 @@
+{
+  "name": "Focus & Mental Readiness",
+  "status": "defined",
+  "id": "kp_1919bdd9bdae43a3",
+  "parent_id": "kp_653b90a0f8adc22e",
+  "child_ids": [
+    "kp_30ffef827684bfeb",
+    "kp_0eff336b7e8dfaec",
+    "kp_3cd0f8fe259549c1",
+    "kp_93e8486a18ab3eed",
+    "kp_846daa01fd5707a4",
+    "kp_06bd844d1b76988a"
+  ]
+}

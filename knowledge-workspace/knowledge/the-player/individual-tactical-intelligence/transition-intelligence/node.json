@@ -1,0 +1,14 @@
+{
+  "name": "Transition Intelligence",
+  "status": "defined",
+  "id": "kp_de29bfa51170ce59",
+  "parent_id": "kp_7cba56e2635f7b38",
+  "child_ids": [
+    "kp_998b98f078b55787",
+    "kp_167dc50831b07579",
+    "kp_65498b90c1ba4f43",
+    "kp_e7a99d31ec934f37",
+    "kp_3170fa99928ec760",
+    "kp_838f261fe3bfb636"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Coordination & Motor Control",
+  "status": "defined",
+  "id": "kp_f93a4c7295de244f",
+  "parent_id": "kp_cad8473b4a949c58",
+  "child_ids": [
+    "kp_560afde9f61e53d7",
+    "kp_9c2ceac59a3685fa",
+    "kp_cbc3b00bfcb7d00c",
+    "kp_13f384c3304f01a0",
+    "kp_ce3d822839eba340",
+    "kp_fcb395ecbdaf183e"
+  ]
+}

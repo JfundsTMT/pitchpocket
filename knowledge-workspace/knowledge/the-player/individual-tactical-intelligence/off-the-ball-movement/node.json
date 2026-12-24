@@ -1,0 +1,14 @@
+{
+  "name": "Off-the-Ball Movement",
+  "status": "defined",
+  "id": "kp_a0da1b4e52dc692f",
+  "parent_id": "kp_7cba56e2635f7b38",
+  "child_ids": [
+    "kp_14916d341e71701e",
+    "kp_88930ae8f6008e67",
+    "kp_cb44d12a426b5bcd",
+    "kp_08f9e7880dab5f17",
+    "kp_8c8739490cb1d0ee",
+    "kp_1e1217fbaf3fb90e"
+  ]
+}

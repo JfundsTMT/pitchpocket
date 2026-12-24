@@ -1,0 +1,12 @@
+{
+  "name": "Football Formats",
+  "status": "defined",
+  "id": "kp_4fbeac7e3a7009e6",
+  "parent_id": "kp_1d9702b0c71ec129",
+  "child_ids": [
+    "kp_7f383bd951b34c06",
+    "kp_469866f64bfb5e4f",
+    "kp_4c04c8b916ec8dda",
+    "kp_688ce414c119f5d0"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Game Adaptability",
+  "status": "defined",
+  "id": "kp_70cee6d2173e240d",
+  "parent_id": "kp_7cba56e2635f7b38",
+  "child_ids": [
+    "kp_44ef289d0ba3ca0e",
+    "kp_707c6ce01e1f8071",
+    "kp_c91798e92c0a5d43",
+    "kp_95560f9e0479c67c",
+    "kp_6b697b37ffbc2bc6",
+    "kp_b72a044f32aa5f79"
+  ]
+}

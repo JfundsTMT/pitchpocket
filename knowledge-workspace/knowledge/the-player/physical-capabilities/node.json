@@ -1,0 +1,16 @@
+{
+  "name": "Physical Capabilities",
+  "status": "defined",
+  "id": "kp_53d0ef9589c4cb5a",
+  "parent_id": "kp_1dc32340e7683308",
+  "child_ids": [
+    "kp_db25776059814baf",
+    "kp_c58f5bb204682c1a",
+    "kp_a97564e5343930cf",
+    "kp_37ee28bc73ea4526",
+    "kp_87d06f13871b8687",
+    "kp_b123d5282b49b215",
+    "kp_ef3f3b04c0f32a56",
+    "kp_c8a53a78c723c734"
+  ]
+}

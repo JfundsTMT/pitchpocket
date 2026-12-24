@@ -1,0 +1,14 @@
+{
+  "name": "Change-of-Direction Mechanics",
+  "status": "defined",
+  "id": "kp_8c6f36e3c3e13b92",
+  "parent_id": "kp_cad8473b4a949c58",
+  "child_ids": [
+    "kp_4d6b266a3fd49804",
+    "kp_301657a700ef8f82",
+    "kp_4062da566017c542",
+    "kp_e41560ea64de95ad",
+    "kp_02e4e3cb146132e5",
+    "kp_012362337d67e2cd"
+  ]
+}

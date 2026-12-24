@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "current_phase": "taxonomy_build",
+  "base_revision": "handover-2026-12-24",
+  "tasks": [
+    {
+      "id": "T-001",
+      "target_id": "kp_bda784db82ec5f9c",
+      "title": "Review pending in-possession breakdown",
+      "state": "awaiting_review",
+      "draft_id": "D-001"
+    },
+    {
+      "id": "T-002",
+      "target_id": "kp_0bbc79711d2eac46",
+      "title": "Draft Out-of-Possession Play",
+      "state": "awaiting_review",
+      "draft_id": "D-002",
+      "note": "Source-informed ChatGPT pilot; no recorded owner approval. Structural refs validated in prior turn."
+    },
+    {
+      "id": "T-003",
+      "target_id": "kp_7a8332264ff6f1ad",
+      "title": "Draft Attacking Transition",
+      "state": "ready",
+      "note": "Independent next branch; draft without promoting pending proposals."
+    },
+    {
+      "id": "T-004",
+      "target_id": "kp_02847af405605070",
+      "title": "Draft Defensive Transition",
+      "state": "queued"
+    },
+    {
+      "id": "T-005",
+      "target_id": "kp_fcb47fb1835dfd78",
+      "title": "Draft Contested & Unstable Play",
+      "state": "queued"
+    },
+    {
+      "id": "T-006",
+      "target_id": "kp_9ff7f60e94550d06",
+      "title": "Draft Restarts & Set-Piece Moments",
+      "state": "queued"
+    },
+    {
+      "id": "T-007",
+      "target_id": "kp_9c481b3a20c1c1a6",
+      "title": "Draft Phase Interactions & Continuity",
+      "state": "queued"
+    },
+    {
+      "id": "T-008",
+      "target_id": "kp_8b5a06261917e204",
+      "title": "Draft Principles of Play",
+      "state": "queued"
+    },
+    {
+      "id": "T-009",
+      "target_id": "kp_5757a82214649136",
+      "title": "Draft Game Dynamics & Interactions",
+      "state": "queued"
+    },
+    {
+      "id": "T-010",
+      "target_id": "kp_472fe08c98fe1f80",
+      "title": "Draft Opportunities, Advantages & Threats",
+      "state": "queued"
+    },
+    {
+      "id": "T-011",
+      "target_id": "kp_10bac3a1f1c00f5a",
+      "title": "Draft Game State & Context",
+      "state": "queued"
+    },
+    {
+      "id": "T-012",
+      "target_id": "kp_048e1030fcedadab",
+      "title": "Draft Football Situations & Scenarios",
+      "state": "queued"
+    },
+    {
+      "id": "T-013",
+      "target_id": "kp_112cbfae5ad04319",
+      "title": "Draft Team & Opposition",
+      "state": "queued"
+    },
+    {
+      "id": "T-014",
+      "target_id": "kp_4a0c09996e403585",
+      "title": "Draft Performance Environment",
+      "state": "queued"
+    },
+    {
+      "id": "T-015",
+      "target_id": "kp_f8de0b417c7705d4",
+      "title": "Draft Training & Development",
+      "state": "queued"
+    },
+    {
+      "id": "T-016",
+      "target_id": "kp_c0ce8fc0d9d2086c",
+      "title": "Draft Health & Readiness",
+      "state": "queued"
+    }
+  ],
+  "later_phases": [
+    "consolidation",
+    "cross_links",
+    "source_validation_and_enrichment",
+    "Echo_and_mastery_specification",
+    "implementation_handoff",
+    "evaluation"
+  ],
+  "policy": "Draft the next independent branch; pause on high-impact decisions only. Owner approval required to promote proposals."
+}

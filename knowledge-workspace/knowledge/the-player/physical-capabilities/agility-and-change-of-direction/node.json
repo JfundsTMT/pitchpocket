@@ -1,0 +1,14 @@
+{
+  "name": "Agility & Change of Direction",
+  "status": "defined",
+  "id": "kp_c58f5bb204682c1a",
+  "parent_id": "kp_53d0ef9589c4cb5a",
+  "child_ids": [
+    "kp_3b965e642c300a8d",
+    "kp_e5d9394a6e0e2a4e",
+    "kp_2faacc4457b2ec29",
+    "kp_8fe86817ba48658f",
+    "kp_b191e8692aa0bc19",
+    "kp_7229f0105b054e52"
+  ]
+}

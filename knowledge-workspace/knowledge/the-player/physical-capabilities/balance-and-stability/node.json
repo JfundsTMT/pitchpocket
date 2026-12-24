@@ -1,0 +1,14 @@
+{
+  "name": "Balance & Stability",
+  "status": "defined",
+  "id": "kp_ef3f3b04c0f32a56",
+  "parent_id": "kp_53d0ef9589c4cb5a",
+  "child_ids": [
+    "kp_5ec33cdca5caf1c6",
+    "kp_d860c086d4490723",
+    "kp_b9a4014a0b49b359",
+    "kp_ea18cbe9882ba19b",
+    "kp_0ff32d1c8d1cf689",
+    "kp_2f73e0154714e5f0"
+  ]
+}

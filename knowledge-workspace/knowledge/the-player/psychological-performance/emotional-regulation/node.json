@@ -1,0 +1,14 @@
+{
+  "name": "Emotional Regulation",
+  "status": "defined",
+  "id": "kp_0e2abd46f004d42b",
+  "parent_id": "kp_653b90a0f8adc22e",
+  "child_ids": [
+    "kp_9936045219d0a93c",
+    "kp_70cd870b2fbad3dd",
+    "kp_3706aa2a98eab4c0",
+    "kp_b261e4191a5d6b5f",
+    "kp_39a934869244d83f",
+    "kp_9d79db3f1ddbd976"
+  ]
+}
