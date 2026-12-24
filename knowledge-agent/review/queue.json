@@ -14,13 +14,14 @@
       "id": "T-002",
       "target_id": "kp_0bbc79711d2eac46",
       "title": "Draft Out-of-Possession Play",
-      "state": "ready"
+      "state": "awaiting_review",
+      "draft_id": "D-002"
     },
     {
       "id": "T-003",
       "target_id": "kp_7a8332264ff6f1ad",
       "title": "Draft Attacking Transition",
-      "state": "queued"
+      "state": "ready"
     },
     {
       "id": "T-004",

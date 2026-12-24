@@ -33,3 +33,11 @@ The rows summarise the founder/AI design conversation. "Direction agreed" is pro
 - Exact codebase paths, current data schema, actual feature implementation and future deployment not verified.
 
 Append new decisions: ID, date, proposer, decision, rationale, status, affected node IDs/files, approver (if applicable), evidence or owner reference. Never retroactively label a proposal approved without a recorded decision.
+
+## Decisions added after handover
+
+| ID | Date | Proposer | Decision | Rationale | Status | Affected | Approver | Evidence / reference |
+|---|---|---|---|---|---|---|---|---|
+| O-01 | 2026-12-24 | Owner | Knowledge agent works in the app repository on a dedicated branch (`agent-integration`, from `feature/investor-deck-build`), folder `knowledge-agent/`; `master` unchanged | Owner instruction. Differs from handover README, which recommends an independent repo and no write access to the app repo. Mitigation: agent writes only inside `knowledge-agent/`; no app code touched | Owner instruction recorded; confirm whether to keep long-term or split into a separate repo | knowledge-agent/* | Owner (instruction, 2026-12-24) | Owner messages in Claude Code session 2026-12-24 |
+| K-01 | 2026-12-24 | Agent | Structure Out-of-Possession Play by stage of the opponent's attack, plus a cross-cutting engagement-height child | Height-based split repeats the same stage problems at every height; FA three-part model merges distinct player questions | Proposed (D-002), awaiting owner review | kp_0bbc79711d2eac46, D-002 | — | D-002 structuring_rationale |
+| K-02 | 2026-12-24 | Agent | Hold new source records and candidate edges inside drafts until the draft is approved, rather than writing them to sources.json / cross_links.json | Keeps canonical registers limited to approved content during the pilot | Proposed; owner may allow source records to be added directly (AGENT.md permits it) | knowledge/sources.json, knowledge/cross_links.json | — | AGENT.md authority table |

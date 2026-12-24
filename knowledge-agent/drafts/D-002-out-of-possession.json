@@ -1,0 +1,267 @@
+{
+  "draft_id": "D-002",
+  "task_id": "T-002",
+  "base_revision": "handover-2026-12-24",
+  "status": "proposed",
+  "created": "2026-12-24",
+  "author": "knowledge agent (Claude Code), bounded run R-001",
+  "target_parent_id": "kp_0bbc79711d2eac46",
+  "parent_path": [
+    "Football Performance & Player Development",
+    "The Game",
+    "Phases & Moments of Play",
+    "Out-of-Possession Play"
+  ],
+  "parent_scope": {
+    "purpose": "How football works when the opposition has settled possession and your team is organised without the ball: what the phase is trying to achieve, the distinct moments it moves through, and how those moments end.",
+    "includes": [
+      "Settled/organised defending while the opponent has secure possession",
+      "The aims of the phase at each stage of the opponent's attack: stop them starting, stop them progressing, contain, protect dangerous space, protect the goal, win the ball back",
+      "The phase-level choice of where and how aggressively to engage (press vs. delay; high, mid or low)"
+    ],
+    "excludes": [
+      "The seconds immediately after losing the ball, including counter-pressing -> sibling Defensive Transition (kp_02847af405605070)",
+      "Loose, contested or 50/50 balls and second balls -> sibling Contested & Unstable Play (kp_fcb47fb1835dfd78)",
+      "Defending set pieces and restarts -> sibling Restarts & Set-Piece Moments (kp_9ff7f60e94550d06)",
+      "What the individual does or decides (tackling, jockeying, marking, pressing decisions) -> The Player > Defensive Techniques (kp_6531349c4291516b) and Individual Defending (kp_c500c157fbf3e602); linked, not duplicated",
+      "General spatial mechanics (compression, access restriction, directional control) -> Space & Time > Restriction & Protection of Space (kp_092e51516aed1822); linked, not duplicated",
+      "Collective systems: pressing schemes, zonal vs man-marking structures, block configurations, roles -> Team & Opposition (kp_112cbfae5ad04319, unfinished)",
+      "Generic defending principles (delay, depth, balance, compactness) as abstract rules -> Principles of Play (kp_8b5a06261917e204, unfinished)"
+    ],
+    "player_value": "Lets a player locate a defending problem in the right moment. 'We kept getting played through' and 'they kept getting in behind' sound similar but belong to different moments with different questions, so Echo can avoid treating every defensive frustration as an effort or marking issue."
+  },
+  "structuring_rationale": "Children follow the stage the opponent's attack has reached, mirroring the six stages in pending draft D-001 (In-Possession Play) so the two phases can be read against each other. One additional child captures the phase-level choice of engagement height and intent, which cuts across those stages: a team in a mid-block still has to defend chance creation, so height cannot be the primary split. The FA England DNA out-of-possession model (pressing; delaying, denying and dictating; emergency defending and goal protection) maps onto this split and was used to test it, but its three parts were not copied as the structure because 'delay, deny, dictate' spans three distinct player questions (progression, containment, dangerous-zone protection).",
+  "children": [
+    {
+      "draft_local_id": "d002_c1",
+      "name": "Defensive Approach & Engagement Height",
+      "status": "proposed",
+      "definition": "The phase-level choice of where on the pitch and how aggressively a team engages the opponent's possession: pressing to win the ball early, or holding shape and waiting to engage further back (often described as high, mid and low blocks or presses).",
+      "scope": {
+        "includes": ["Press-or-hold intent", "Engagement height (high / mid / low) as a phase characteristic", "How the approach can shift with game state, opponent and conditions"],
+        "excludes": ["The collective mechanics of a specific pressing scheme or block shape -> Team & Opposition", "An individual's decision to step out and press -> Pressing Decisions (kp_b20e33d62bfb91c0)"]
+      },
+      "player_value": "Many grassroots defending mistakes are mismatches between what one player is doing and what the team is doing (one player pressing a team that has dropped). Knowing the team's intent explains why the same action is right in one match and wrong in another.",
+      "examples": ["A side 2-0 up drops into a mid-block and stops pressing the centre-backs; a forward who keeps chasing alone leaves a gap behind him."],
+      "source_refs": ["src_d002_fa_oop", "src_d002_fa_midblock", "src_d002_fernandez_navarro_2020"],
+      "evidence_note": "FA England DNA names high, mid and low press strategies (practitioner framework). Fernandez-Navarro et al. found that, in 10 La Liga 2010/11 matches, teams that were winning gained the ball closer to their own goal and losing teams gained it further forward, and that stronger opponents made advanced ball gains less likely. That is an association in an elite sample, not evidence that grassroots teams should change height by score."
+    },
+    {
+      "draft_local_id": "d002_c2",
+      "name": "Contesting the Opposition's Build-Up",
+      "status": "proposed",
+      "definition": "Engaging the opponent while they try to establish and start their attack from deep, with the aim of forcing errors, long balls or early regains before they can organise.",
+      "scope": {
+        "includes": ["Pressing the first phase of the opponent's possession", "Forcing play into predictable or less valuable areas early", "Forcing hurried or long passes"],
+        "excludes": ["Counter-pressing right after your own loss -> Defensive Transition", "Pressing a goal kick or restart -> Restarts & Set-Piece Moments"]
+      },
+      "player_value": "Separates 'our press didn't work' from 'I pressed at the wrong time'; the former is about the moment and team intent, the latter about individual decisions.",
+      "examples": ["The striker curves his run to stop the centre-back passing to the other centre-back, so the next pass has to go towards the touchline where a teammate can step in."],
+      "source_refs": ["src_d002_fa_oop"]
+    },
+    {
+      "draft_local_id": "d002_c3",
+      "name": "Preventing Progression",
+      "status": "proposed",
+      "definition": "Stopping the opponent moving the ball forward through or past your lines, typically by staying compact, denying forward and between-the-lines passes, and steering play away from central routes.",
+      "scope": {
+        "includes": ["Denying passes into the space between and behind your lines", "Forcing play wide or backwards", "Keeping distances between players and lines tight enough that passes cannot split them"],
+        "excludes": ["The spatial mechanics themselves (compression, access restriction, directional control) -> Space & Time, linked"]
+      },
+      "player_value": "Answers 'how did they keep playing through us?' The useful questions are about distances, which pass was left open and when, rather than about effort.",
+      "examples": ["A midfield pair steps up together to follow a dropping forward and the pass goes into the space they left; the problem was spacing between the units, not who lost the duel."],
+      "source_refs": ["src_d002_fa_oop", "src_d002_fa_midblock"]
+    },
+    {
+      "draft_local_id": "d002_c4",
+      "name": "Containing & Delaying Developing Attacks",
+      "status": "proposed",
+      "definition": "Once the opponent has progressed into your half or past a line, slowing and limiting the attack: stopping forward momentum, channelling it into less dangerous areas and buying time for teammates to recover and outnumber.",
+      "scope": {
+        "includes": ["Delay and channelling of an established attack", "Buying time for recovery runs", "Limiting the attacker's options rather than lunging for the ball"],
+        "excludes": ["Jockeying technique -> Jockeying & Containment (kp_d31f8f957a168091)", "Recovery after your own loss -> Defensive Transition"]
+      },
+      "player_value": "Explains why the best action is sometimes not to win the ball yet. Helps a player who 'dives in' or 'backs off too much' see the purpose of the moment.",
+      "examples": ["A full-back faced 1v1 near halfway with no cover holds a position that shows the winger down the line and waits for the midfielder tracking back, instead of tackling and being beaten."],
+      "source_refs": ["src_d002_fa_oop"]
+    },
+    {
+      "draft_local_id": "d002_c5",
+      "name": "Defending Chance Creation & Dangerous Zones",
+      "status": "proposed",
+      "definition": "Protecting the spaces and moments where the opponent is trying to create a clear chance: the space behind the last line, the central zone in and around the box, crossing and cut-back areas, and dangerous unmarked runners.",
+      "scope": {
+        "includes": ["Protecting space in behind", "Defending crosses and cut-back zones", "Prioritising dangerous space and runners over the ball when needed"],
+        "excludes": ["The final block/save/clearance moment -> Goal Protection & Emergency Defending", "Defending set-piece deliveries -> Restarts & Set-Piece Moments"]
+      },
+      "player_value": "Helps a player see that a goal often traces back to the space that was left before the final pass, not only to the last tackle.",
+      "examples": ["The centre-back is drawn to the ball carrier near the edge of the box; the cut-back zone is now empty, and a midfielder ball-watching does not fill it."],
+      "source_refs": ["src_d002_fa_oop"]
+    },
+    {
+      "draft_local_id": "d002_c6",
+      "name": "Goal Protection & Emergency Defending",
+      "status": "proposed",
+      "definition": "Defending when the goal is most exposed and earlier defensive options have failed: blocking shots and crosses, last-ditch challenges, goalkeeper intervention, clearances and reacting to rebounds.",
+      "scope": {
+        "includes": ["Shot and cross blocking as a phase moment", "Goalkeeper's role in protecting the goal", "Clearances under threat", "Reacting to rebounds and saves"],
+        "excludes": ["Blocking technique -> Blocking & Deflection (kp_48f7704fa64d0237)", "Goalkeeping technique -> Goalkeeping Techniques (kp_6b6e856e9a18c34a)", "Who wins the loose ball after a clearance -> Contested & Unstable Play"]
+      },
+      "player_value": "Separates genuine last-ditch moments from situations that only became emergencies because of something earlier, so a player does not judge his defending only by blocks and clearances.",
+      "examples": ["A striker is through on goal after a ball over the top; the recovering defender's job now is to block the shooting angle without fouling, not to win the ball cleanly."],
+      "source_refs": ["src_d002_fa_oop"]
+    },
+    {
+      "draft_local_id": "d002_c7",
+      "name": "Regaining Possession",
+      "status": "proposed",
+      "definition": "How and where settled defending ends with the ball won back: interceptions, tackles, forced errors and recoveries, and how the location and manner of the regain shape what is possible next.",
+      "scope": {
+        "includes": ["Forms of regain in settled defending (interception, tackle, forced error, recovered clearance)", "Where on the pitch regains happen and why that matters for the next phase"],
+        "excludes": ["What the team then does with the ball -> Attacking Transition (kp_7a8332264ff6f1ad)", "Tackling and interception technique -> Defensive Techniques"]
+      },
+      "player_value": "Connects defending to attacking: winning the ball 30 metres further forward or cleanly by interception changes the attack that follows. Gives a player a reason to value regains that are not spectacular tackles.",
+      "examples": ["A midfielder who reads the pass and intercepts while facing forward starts an attack immediately; the same midfielder winning a sliding tackle may regain the ball but leave the team unable to attack."],
+      "source_refs": ["src_d002_fa_oop", "src_d002_barreira_2014"],
+      "evidence_note": "Barreira et al. (2010 World Cup semi-finalists, 1,619 attacks) found direct recoveries, especially interceptions, were the most frequent, recoveries were most often in defensive and mid-defensive central zones, and direct recovery in mid-defensive central zones was associated with attacking efficacy. Elite, four-team sample: illustrative for the concept, not a prescription for grassroots play."
+    }
+  ],
+  "source_records": [
+    {
+      "source_id": "src_d002_fa_oop",
+      "title": "Out of Possession | How we Play (England DNA)",
+      "authors_or_organisation": "The FA (England Football / The Boot Room)",
+      "publication_date": "unknown",
+      "url": "https://www.thefa.com/bootroom/resources/england-dna/how-we-play/out-of-possession",
+      "date_accessed": "2026-12-24",
+      "source_type": "practitioner framework (national federation coaching philosophy)",
+      "supported_claims": [
+        "Out-of-possession play can be described as pressing; delaying, denying and dictating; and emergency defending and goal protection",
+        "Pressing can be applied high, mid or low",
+        "Delay/deny/dictate aims to deny space, dictate direction and speed of play and channel attacks into areas of defensive strength",
+        "Emergency defending protects the goal when other defensive options have failed; goalkeeping is the main method of goal protection",
+        "Possession may be regained at any stage, prompting a transition"
+      ],
+      "population_context": "England national team development philosophy; applicable as a coaching framework, not an empirical finding",
+      "limitations": "One federation's philosophy; not evidence that this split is the only valid one",
+      "review_status": "source_checked (page read 2026-12-24)"
+    },
+    {
+      "source_id": "src_d002_fa_midblock",
+      "title": "What is defending in a mid-block?",
+      "authors_or_organisation": "Peter Glynn (The FA), interview with Paul Davis, FA national coach developer",
+      "publication_date": "2020-06-19",
+      "url": "https://www.thefa.com/bootroom/resources/coaching/what-is-defending-in-a-mid-block",
+      "date_accessed": "2026-12-24",
+      "source_type": "practitioner explanation",
+      "supported_claims": [
+        "A mid-block defends the middle section of the pitch to prevent the opposition playing through",
+        "Reasons can include protecting a lead, saving energy and setting up counter-attacks",
+        "The block pushes play wide, using the touchline as an extra defender"
+      ],
+      "population_context": "Coach-education content oriented to the elite game; principles discussed are general",
+      "limitations": "Does not define high/low block; distances quoted (last line about 20 yards from the box) are typical-use descriptions, not norms, and are deliberately not used as a benchmark here",
+      "review_status": "source_checked (page read 2026-12-24)"
+    },
+    {
+      "source_id": "src_d002_fernandez_navarro_2020",
+      "title": "Tactical Variables Related to Gaining the Ball in Advanced Zones of the Soccer Pitch: Analysis of Differences Among Elite Teams and the Effect of Contextual Variables",
+      "authors_or_organisation": "Fernandez-Navarro J, Ruiz-Ruiz C, Zubillaga A, Fradua L",
+      "publication_date": "2020-01-21 (Front. Psychol. vol 10, art. 3040)",
+      "url": "https://doi.org/10.3389/fpsyg.2019.03040",
+      "date_accessed": "2026-12-24",
+      "source_type": "peer-reviewed observational match analysis",
+      "supported_claims": [
+        "Teams differed in where defensive play ended in ball gains, from high pressure to defending close to their own goal",
+        "Winning teams gained more balls near their own goal; losing teams gained more in advanced zones",
+        "Higher opponent quality was associated with fewer advanced ball gains; venue and match period showed no effect"
+      ],
+      "population_context": "1,095 defensive sequences initiated in the opposing half, 10 matches, La Liga 2010/11, 13 teams",
+      "limitations": "Small elite sample from one league and season; observational association, not causation; transfer to grassroots unknown; limitations section not verified verbatim",
+      "review_status": "source_checked (abstract and methods read 2026-12-24)"
+    },
+    {
+      "source_id": "src_d002_barreira_2014",
+      "title": "Ball recovery patterns as a performance indicator in elite soccer",
+      "authors_or_organisation": "Barreira D, Garganta J, Guimarães P, Machado J, Anguera MT",
+      "publication_date": "2014-03 (online 2013-07-15); Proc IMechE Part P 228(1):61-72",
+      "url": "https://doi.org/10.1177/1754337113493083",
+      "date_accessed": "2026-12-24",
+      "source_type": "peer-reviewed observational match analysis",
+      "supported_claims": [
+        "Direct ball recovery, particularly interception, was the most frequent recovery type",
+        "The ball was most often regained in defensive and mid-defensive central zones",
+        "Direct recovery in mid-defensive central zones was associated with attacking efficacy"
+      ],
+      "population_context": "1,619 attacks by the four 2010 FIFA World Cup semi-finalists",
+      "limitations": "Abstract read via Crossref, full paper not read; four elite national teams; association only",
+      "review_status": "source_checked (abstract only, 2026-12-24)"
+    }
+  ],
+  "source_gaps": [
+    "No grassroots or amateur-level evidence found yet on out-of-possession phases; all empirical sources are elite.",
+    "No source checked for the specific boundary between settled defending and defensive transition (how long after a loss the phase becomes 'settled'). Treated as a design convention, not a fact.",
+    "Containment/delay and dangerous-zone protection are supported by practitioner frameworks only.",
+    "UEFA/FIFA Training Centre framing not read in full (session pages only partly accessible); worth a second source on the stage-based split."
+  ],
+  "candidate_edges": [
+    {"edge_id": "ce_d002_01", "from_id": "kp_b20e33d62bfb91c0", "to_id": "d002_c2", "relation": "applies_in", "rationale": "Individual pressing decisions are exercised mainly while contesting build-up; Echo can move from 'our press failed' to 'when did you decide to press?'", "direction": "directed", "source_refs": [], "status": "proposed"},
+    {"edge_id": "ce_d002_02", "from_id": "d002_c1", "to_id": "kp_b20e33d62bfb91c0", "relation": "constrains", "rationale": "The team's engagement intent sets whether an individual press is appropriate; the same press is right in a high press and exposing in a mid-block.", "conditions": "When the player's action and team intent differ", "direction": "directed", "source_refs": ["src_d002_fa_oop"], "status": "proposed"},
+    {"edge_id": "ce_d002_03", "from_id": "d002_c1", "to_id": "kp_10bac3a1f1c00f5a", "relation": "related_to", "rationale": "Engagement height is associated with score and opponent strength in elite data; game state is a useful line of questioning, not a rule.", "direction": "bidirectional", "source_refs": ["src_d002_fernandez_navarro_2020"], "status": "proposed"},
+    {"edge_id": "ce_d002_04", "from_id": "kp_178e0889b5d26823", "to_id": "d002_c3", "relation": "applies_in", "rationale": "Spatial compression is the main spatial mechanism behind preventing progression.", "direction": "directed", "source_refs": ["src_d002_fa_midblock"], "status": "proposed"},
+    {"edge_id": "ce_d002_05", "from_id": "kp_b07d732aba46d78f", "to_id": "d002_c3", "relation": "applies_in", "rationale": "Denying access to forward/between-line passes is the core action of the moment.", "direction": "directed", "source_refs": ["src_d002_fa_oop"], "status": "proposed"},
+    {"edge_id": "ce_d002_06", "from_id": "kp_f5d125101172c8be", "to_id": "d002_c3", "relation": "applies_in", "rationale": "Steering play wide or backwards; the touchline used as an extra defender.", "direction": "directed", "source_refs": ["src_d002_fa_midblock"], "status": "proposed"},
+    {"edge_id": "ce_d002_07", "from_id": "kp_d31f8f957a168091", "to_id": "d002_c4", "relation": "applies_in", "rationale": "Jockeying and containment are the individual technique that delivers delay in this moment.", "direction": "directed", "source_refs": [], "status": "proposed"},
+    {"edge_id": "ce_d002_08", "from_id": "kp_10cf3dd3154b8a41", "to_id": "d002_c5", "relation": "applies_in", "rationale": "Prioritising dangerous space over the ball is central to defending chance creation.", "direction": "directed", "source_refs": [], "status": "proposed"},
+    {"edge_id": "ce_d002_09", "from_id": "kp_3a229e055229bae9", "to_id": "d002_c5", "relation": "applies_in", "rationale": "Tracking runners into the box and behind is where marking decisions most often decide chances.", "direction": "directed", "source_refs": [], "status": "proposed"},
+    {"edge_id": "ce_d002_10", "from_id": "kp_d325e9f56ca2d46b", "to_id": "d002_c5", "relation": "applies_in", "rationale": "Choosing between ball, runner and space under threat.", "direction": "directed", "source_refs": [], "status": "proposed"},
+    {"edge_id": "ce_d002_11", "from_id": "kp_48f7704fa64d0237", "to_id": "d002_c6", "relation": "applies_in", "rationale": "Blocking technique is the individual means of goal protection.", "direction": "directed", "source_refs": ["src_d002_fa_oop"], "status": "proposed"},
+    {"edge_id": "ce_d002_12", "from_id": "kp_6b6e856e9a18c34a", "to_id": "d002_c6", "relation": "applies_in", "rationale": "The FA names goalkeeping as the main method of goal protection.", "direction": "directed", "source_refs": ["src_d002_fa_oop"], "status": "proposed"},
+    {"edge_id": "ce_d002_13", "from_id": "kp_ab2c353310f57599", "to_id": "d002_c7", "relation": "applies_in", "rationale": "Interception is the most frequent recovery type in the elite sample and a regain that often allows an immediate attack.", "direction": "directed", "source_refs": ["src_d002_barreira_2014"], "status": "proposed"},
+    {"edge_id": "ce_d002_14", "from_id": "kp_912f261811de6cd2", "to_id": "d002_c7", "relation": "applies_in", "rationale": "Tackling as a form of regain.", "direction": "directed", "source_refs": [], "status": "proposed"},
+    {"edge_id": "ce_d002_15", "from_id": "d002_c7", "to_id": "kp_7a8332264ff6f1ad", "relation": "enables", "rationale": "The location and manner of a regain shape the attacking transition that follows.", "conditions": "Association in elite data; not a guarantee", "direction": "directed", "source_refs": ["src_d002_barreira_2014"], "status": "proposed"},
+    {"edge_id": "ce_d002_16", "from_id": "kp_97c7a6639e91297e", "to_id": "d002_c1", "relation": "related_to", "rationale": "Choosing to hold a block and let the opponent have the ball in harmless areas is a form of control without possession.", "direction": "bidirectional", "source_refs": ["src_d002_fa_midblock"], "status": "proposed"}
+  ],
+  "overlap_notes": [
+    "Defensive Approach & Engagement Height (d002_c1) vs Team & Opposition: the strongest overlap risk. Proposed rule: the phase node holds the intent and why it changes; Team & Opposition will hold how a specific scheme or block is organised. Needs owner decision (Q1).",
+    "Preventing Progression (d002_c3) vs Space & Time > Restriction & Protection of Space: kept separate, since one is the moment and the other the spatial mechanism; linked by ce_d002_04 to 06 instead of duplicated.",
+    "Regaining Possession (d002_c7) vs Possession & Control > Possession States (kp_16438831d4f6725a) and Possession Retention & Loss (kp_d5ff407f41d538d1): those describe possession changing hands in general; this child is the defending phase's outcome. Possible consolidation candidate later.",
+    "No continuity/recycling child: D-001 has 'Attacking Continuity & Recycling'. The defending analogue (re-setting after a clearance or after the opponent recycles) appears to belong to Phase Interactions & Continuity (kp_9c481b3a20c1c1a6) or Contested & Unstable Play; left out deliberately (Q3).",
+    "Repeated-label check: no new label duplicates an existing node name."
+  ],
+  "scenario_example": {
+    "kind": "hypothetical",
+    "context": "Sunday league 11v11. Player is a central midfielder. 1-0 up with 20 minutes left. The manager has told the team to sit in.",
+    "situation": "The opposition centre-back has the ball unpressured. The player's striker suddenly sprints to press him alone. The player follows, stepping up to the opposition midfielder. The centre-back passes into the space behind the player to a dropping forward, who turns and runs at the back line.",
+    "player_report": "We kept getting cut open through the middle and I don't know what I'm meant to do.",
+    "echo_question": "When they got through, were you stepping up because the striker went, because you saw a chance to win it, or were you already caught out of position? Those point to different things: team intent, your pressing decision, or the distance between you and the defence.",
+    "echo_rationale": "The report fits three moments and concepts: a mismatch with the team's approach (d002_c1), an individual pressing decision (kp_b20e33d62bfb91c0), or spacing that failed to prevent progression (d002_c3). One question separates them without assuming a fault.",
+    "alternatives": ["If the player was following the manager's plan and the striker was not, the issue is team coordination, not the player.", "If the gap existed before anyone pressed, the question is about distances between lines."],
+    "assumptions": ["Self-report only; Echo cannot verify positions from voice."]
+  },
+  "review_questions": [
+    "Q1 (structural): Should 'Defensive Approach & Engagement Height' live here as a phase-level child, or should engagement height belong entirely to Team & Opposition, leaving this branch purely stage-based?",
+    "Q2 (structural, depends on D-001): The split mirrors D-001's six in-possession stages. If D-001 is revised, should D-002 be revised to keep the symmetry, or should the two phases be allowed to diverge?",
+    "Q3: Is it right to leave defensive re-organisation and continuity out of this branch and assign it to Phase Interactions & Continuity?",
+    "Q4: Naming. Is 'Goal Protection & Emergency Defending' the label you want (FA wording), or something plainer such as 'Last-Ditch Defending'?"
+  ],
+  "quality_check": {
+    "fits_parent_and_distinct_children": "pass. Each child answers a different player question (when to press, how they got through, why not tackle, where the chance came from, last-ditch, winning it back, team intent).",
+    "coverage_without_repetition": "pass, with flagged overlaps (see overlap_notes).",
+    "distinct_from_siblings_and_cross_domain": "needs owner decision on Q1; other boundaries stated with canonical IDs.",
+    "credible_conditional_football_language": "pass. Examples are conditional and avoid single correct answers.",
+    "claims_sourced_or_marked_unverified": "pass. Empirical claims are tied to elite samples with limitations; grassroots gap recorded.",
+    "echo_application_follows_evidence_and_player_control": "pass. Scenario question has a stated reason and does not assume fault.",
+    "navigable_no_duplicate_identities_or_scores": "pass. No scores or benchmarks; 20-yard figure deliberately not used.",
+    "practical_actions_safe": "n/a. No actions proposed in this draft.",
+    "no_change_to_accepted_structure": "pass. Canonical pyramid, cross_links.json and sources.json untouched; edges and sources held in this draft.",
+    "critique_pass_changes": [
+      "Rejected a height-based split (high/mid/low as children) because the same stage problems occur at every height.",
+      "Rejected copying the FA's three parts as children because 'delay, deny, dictate' merges three player questions.",
+      "Removed a proposed 'Defensive Reorganisation' child as overlapping siblings (now Q3).",
+      "Downgraded ce_d002_03 from 'influences' to 'related_to': the source shows association only.",
+      "Dropped a benchmark for block height (about 20 yards from the box) as a typical description, not a norm."
+    ],
+    "self_review_note": "Self-review only. Not expert-reviewed and not owner-approved."
+  }
+}
